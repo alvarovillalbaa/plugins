@@ -1,6 +1,6 @@
 # One-Off Documentation Reference
 
-Last updated: 2026-10-10
+Last updated: 2026-11-18
 
 One-off docs capture a specific decision, investigation, or event. Their value is historical context, not live policy ownership.
 
@@ -43,8 +43,11 @@ Write an ADR when:
 
 Choose the repo's existing convention:
 
-- the living `decisions/` owner, linked from the closest `ARCHITECTURE.md`
-- the dated AFS audit surface for historical investigation evidence
+- the living `decisions/` owner, linked from the closest owner `README.md`
+
+Historical investigation evidence stays in the dated AFS audit surface and
+links to the living decision; it is not a competing decision owner. Architecture
+guides may link to that same record rather than duplicating it inline.
 
 If the lasting rule becomes operational, also promote it into the relevant living doc.
 

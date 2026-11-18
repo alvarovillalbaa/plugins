@@ -1,6 +1,6 @@
 # Identity And Documentation Promotion
 
-Last updated: 2026-04-25
+Last updated: 2026-11-18
 
 Use learning artifacts to improve the right source of truth. Do not promote everything everywhere.
 
@@ -25,7 +25,7 @@ If the knowledge is useful only as session memory, stop at `learning/`.
 | `VISION.md` | Strategic direction for the workspace | When durable direction changes |
 | `GAPS.md` | Unresolved gaps in human or agent understanding | When a gap is worth tracking until closed |
 | `README.md` | Human-facing overview or usage facts | When a teammate would need it |
-| `ARC.md` | Structural decisions, ownership, boundaries | When architecture changed or was clarified |
+| `ARCHITECTURE.md` | Structural decisions, ownership, boundaries | When architecture changed or was clarified |
 | `TESTS.md` / `TESTING.md` | Durable test workflows and pitfalls | When test strategy or gotchas changed |
 | `SETUP.md` | Environment, setup, bootstrap behavior | When operational steps changed |
 | AFS log surface | Development log entries | After any meaningful code or doc change |
@@ -116,7 +116,7 @@ Promote there when the knowledge is for humans first, not just agents.
 - the change affects how to use, run, or understand the repo
 - a teammate would miss an important entry point without it
 
-### Promote to `ARC.md` when
+### Promote to `ARCHITECTURE.md` when
 
 - module ownership changed
 - a boundary or rationale was clarified
@@ -144,7 +144,7 @@ If new knowledge conflicts with existing docs:
 1. Check whether the old doc is stale.
 2. If stale, update in place.
 3. If the signal is still uncertain, keep it in `learning/` and record the open question in the episode or decision trace.
-4. Do not publish contradictory guidance into `AGENTS.md`, `README.md`, or `ARC.md`.
+4. Do not publish contradictory guidance into `AGENTS.md`, `README.md`, or `ARCHITECTURE.md`.
 
 ## Promotion hygiene
 

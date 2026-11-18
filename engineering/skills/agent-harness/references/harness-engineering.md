@@ -1,5 +1,7 @@
 # Harness Engineering
 
+Last updated: 2026-11-18
+
 Use this reference when the user asks to improve agent autonomy, audit repo readiness for coding agents, reduce repeated agent mistakes, or turn documented conventions into enforceable feedback loops.
 
 Core idea: humans steer, agents execute. When an agent fails, do not default to "try harder." Ask what capability, context, enforcement, or feedback loop is missing, then encode that improvement in the repository.
@@ -12,7 +14,7 @@ Score the repo against these dimensions before prescribing changes:
 |---|---|
 | Context architecture | Root `AGENTS.md`/`CLAUDE.md` is a short map, roughly 100 lines, pointing to versioned docs instead of embedding a manual. |
 | Execution harness | Timeouts, token budgets, stall/loop detection, HITL escalation, trace integrity, and signal telemetry are implemented and tested. |
-| Subsystem guidance | High-risk areas have local `AGENTS.md`, `ARC.md`, or README files with protocols, invariants, anti-patterns, debug steps, and required skills. |
+| Subsystem guidance | High-risk areas have local `AGENTS.md`, `ARCHITECTURE.md`, or README files with protocols, invariants, anti-patterns, debug steps, and required skills. |
 | Mechanical enforcement | Layer boundaries, file size, naming, logging, schema validation, doc links, and tool-spec completeness are checked by linters, structural tests, or CI. |
 | CI feedback | Feature-branch CI runs the checks agents need: lint, typecheck, tests, build, cycles/import boundaries, i18n/schema checks, and machine-readable failure output. |
 | Tests and evals | Unit/integration/e2e tests cover code behavior; evals cover agent behavior, tool-call quality, golden interactions, and harness correctness. |
@@ -302,7 +304,7 @@ Emit a quality-score diff vs. last week
 **DocGardeningAgent** (run after each merged PR):
 
 ```
-Check if changed files have corresponding service docs (README.md, ARC.md)
+Check if changed files have corresponding service docs (README.md, ARCHITECTURE.md)
 Check if today's daily log has an entry for the changed service
 Check if AGENTS.md references that now have a broken path
 Open a follow-up task or PR if gaps found
