@@ -1,6 +1,6 @@
 # Ingest Sources Playbook
 
-Last updated: 2026-10-10
+Last updated: 2026-11-18
 
 Use this reference for source-specific extraction. Read the parent
 [`brain contract`](../../brain/references/brain_contract.md) and applicable
@@ -17,6 +17,11 @@ SHA256, fetched date, source type, and unprocessed/processed/blocked status.
    ```
 3. Preserve originals unchanged. Tool examples below write derived captures into
    `$capture_dir`; this staging directory is not a canonical source store.
+   Before uploading originals or derivatives, inspect them for credentials and
+   secrets, including archive members and pasted payloads. Uninspectable or
+   flagged content stays local and blocked; do not upload it, execute it, or
+   silently redact bytes and claim an unchanged original. Report only sanitized
+   blockers. Root rules keep all credentials ephemeral.
 4. Upload originals and relevant captures through the authorized Drive connector.
    Verify remote download size and SHA256 before removing an explicitly migrated
    local original. Missing access is a blocker, not a local raw-folder fallback.
@@ -164,23 +169,46 @@ Preferred tool: `defuddle`
 
 `defuddle` extracts the main article body from a web page and outputs clean markdown.
 
+Keep the unmodified response body or an authorized provider/browser capture
+separate from the readable derivative. Catalog each object's own hash, size,
+capture time and relationship. A derivative alone is not original-byte proof;
+if the original capture is unavailable, record that preservation gap explicitly.
+Never include authorization headers or session credentials in the capture.
+Resolve `$ingestion_skill_dir` to this installed skill before running its owned
+helper. The helper adds URL context only to a separate HTML derivative. It
+preserves the first existing base element's meaning against the effective URL.
+Keep original and effective URLs in provenance; a base element does not restore
+Defuddle's site-specific API extractor context. Unsupported decoding or missing
+context remains an explicit extraction gap rather than proof of a full capture.
+
 ```sh
-# Basic URL capture
-defuddle parse "https://example.com/article" --md \
-  -o "$capture_dir"/web_slug.md
+# Preserve an authorized public response before deriving readable content.
+capture_base="$(mktemp -d "$capture_dir/web.XXXXXX")/capture" &&
+curl --fail --silent --show-error --location "https://example.com/article" \
+  --write-out '%{url_effective}' -o "$capture_base.original.html" \
+  > "$capture_base.effective-url.txt" &&
+python3 "$ingestion_skill_dir/scripts/prepare_web_capture.py" \
+  "$capture_base.original.html" "$capture_base.effective-url.txt" \
+  "$capture_base.context.html" &&
+defuddle parse "$capture_base.context.html" --md -o "$capture_base.md"
 
 # Multiple URLs from a list file
 while IFS= read -r url; do
-  slug=$(echo "$url" | sed 's|https\?://||;s|/|-|g' | cut -c1-60)
-  defuddle parse "$url" --md -o "$capture_dir/$(date +%F)_web_${slug}.md"
+  capture_base="$(mktemp -d "$capture_dir/web.XXXXXX")/capture" || continue
+  curl --fail --silent --show-error --location "$url" \
+    --write-out '%{url_effective}' -o "$capture_base.original.html" \
+    > "$capture_base.effective-url.txt" || continue
+  python3 "$ingestion_skill_dir/scripts/prepare_web_capture.py" \
+    "$capture_base.original.html" "$capture_base.effective-url.txt" \
+    "$capture_base.context.html" || continue
+  defuddle parse "$capture_base.context.html" --md -o "$capture_base.md"
 done < "$capture_dir/pending-urls.txt"
 ```
 
 Fallback when `defuddle` is unavailable:
 
 ```sh
-curl -s "https://example.com/article" | pandoc -f html -t markdown \
-  -o "$capture_dir"/web_slug.md
+pandoc -f html -t markdown "$capture_base.context.html" -o "$capture_base.md"
 ```
 
 For dynamic or authenticated pages use `agent-browser`:
@@ -379,18 +407,23 @@ tesseract screenshot.png "$capture_dir"/ocr_slug -l eng
 For `.md`, `.txt`, and `.rst` files already in `$capture_dir/`:
 
 - These are the simplest case — no extraction step needed.
-- Ensure the standard frontmatter block is present; add it if missing.
+- Keep the staged original byte-identical. Put frontmatter in a separate derived
+  capture or in `SOURCES.md`, and record the original/derivative relationship.
 - Proceed directly to the compile pass against `AGENTS.md`.
 
 For bulk file imports:
 
 ```sh
-# Add frontmatter to all .md files in $capture_dir/ that are missing it
+# Add frontmatter only to separate derivatives; originals are read-only inputs.
+derived_dir=$(mktemp -d "$capture_dir/derived.XXXXXX")
 for f in "$capture_dir"/*.md; do
-  head -1 "$f" | grep -q "^---" && continue
-  tmp=$(mktemp)
-  printf -- "---\nsource: import\nfetched: $(date +%F)\nstatus: unprocessed\n---\n\n" | cat - "$f" > "$tmp"
-  mv "$tmp" "$f"
+  [ -f "$f" ] || continue
+  if head -1 "$f" | grep -q "^---"; then
+    cp "$f" "$derived_dir/$(basename "$f")"
+  else
+    printf -- "---\nsource: import\nfetched: $(date +%F)\nstatus: unprocessed\n---\n\n" \
+      | cat - "$f" > "$derived_dir/$(basename "$f")"
+  fi
 done
 ```
 

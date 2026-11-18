@@ -5,7 +5,13 @@ argument-hint: "[URL, tweet ID, file path, or paste raw text]"
 allowed-tools: [Read, Write, Bash, WebFetch, AskUserQuestion, Skill]
 ---
 
-Last updated: 2026-10-10
+Last updated: 2026-11-18
+
+The `allowed-tools` field retains its existing built-in pre-approvals. In current
+Claude Code, unlisted connector tools still use the client's normal permission
+flow; this command grants no automatic Drive permission. Discover the connector
+and obtain any client-required approval before using it. A missing or denied
+capability blocks preservation; never bypass the client or account boundary.
 
 Use skill: **brain** — `skills/brain/SKILL.md`. Route source-specific extraction through `skills/ingestion/SKILL.md`.
 Also read:
@@ -35,6 +41,13 @@ Also read:
 3. **Fetch or extract the content**
 
    Use the appropriate tool from `skills/ingestion/references/ingest_sources.md`. If the tool is unavailable, fall back to the next option in that section and note the fallback used.
+
+   Check originals and derived captures for credentials and secrets before any
+   external upload, including local files, archives and pasted payloads. Inspect
+   archive members without executing them; if content cannot be inspected,
+   keep it blocked. Credentials must remain ephemeral under the root contract.
+   Do not upload a flagged original or silently redact it and call the result
+   unchanged. Retain the local source and report a sanitized blocker.
 
    If the source yields only metadata, a preview, a login wall, deleted media, unsupported binary data, or unreadable text, save or update the raw entry with `status: blocked` and `blocked_reason`. Do not promote it to canonical knowledge.
 

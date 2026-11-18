@@ -84,8 +84,54 @@ def parse_frontmatter(path: Path) -> dict[str, str]:
     return fields
 
 
+def scope_chain(root: Path) -> list[Path]:
+    """Follow lexical ancestors to the nearest repository boundary, never siblings."""
+    chain = []
+    for directory in (root, *root.parents):
+        chain.append(directory)
+        if (directory / ".git").exists():
+            break
+    return chain
+
+
+def guidance_candidates(root: Path) -> list[Path]:
+    inherited = [directory / "AGENTS.md" for directory in reversed(scope_chain(root))]
+    candidates = [*inherited, *sorted(iter_files(root, {"AGENTS.md"}))]
+    return list(dict.fromkeys(path for path in candidates if path.exists() or path.is_symlink()))
+
+
 def instruction_files(root: Path) -> list[Path]:
-    return sorted(iter_files(root, {"AGENTS.md"}))
+    return [path for path in guidance_candidates(root) if admitted_guidance(path, root)]
+
+
+def admitted_guidance(path: Path, root: Path) -> bool:
+    if not path.is_symlink():
+        return path.is_file()
+    boundary = scope_chain(root)[-1]
+    if not (boundary / ".git").exists():
+        boundary = root
+    try:
+        target = path.resolve(strict=True)
+        return target.is_relative_to(boundary) and target.is_file()
+    except (OSError, RuntimeError):
+        return False
+
+
+def declared_mode(text: str) -> str:
+    for pattern in (
+        r"(?m)^\s*(?:-\s*)?mode\s*:\s*[\"'`]?([a-z-]+)[\"'`]?\s*(?:#.*)?$",
+        r"(?m)^\s*\|\s*mode\s*\|\s*[\"'`]?([a-z-]+)[\"'`]?\s*\|\s*$",
+    ):
+        match = re.search(pattern, text)
+        if match and match.group(1) in {"native", "partial-afs", "strict-afs"}:
+            return match.group(1)
+    if "partial-afs" in text or "partial afs" in text:
+        return "partial-afs"
+    if "strict-afs" in text or "strict afs" in text:
+        return "strict-afs"
+    if re.search(r"\bnative(?: company)? (?:mode|standard)\b", text):
+        return "native"
+    return "undeclared"
 
 
 def infer_mode(root: Path) -> str:
@@ -96,18 +142,17 @@ def infer_mode(root: Path) -> str:
     strict and partial requires knowing the AFS taxonomy, which only `use-afs`
     is allowed to define.
     """
-    guidance = root / "AGENTS.md"
-    if not guidance.is_file():
-        return "missing"
-
-    text = read_prefix(guidance).lower()
-    if "partial-afs" in text or "partial afs" in text:
-        return "partial-afs"
-    if "strict-afs" in text or "strict afs" in text:
-        return "strict-afs"
-    if re.search(r"\bnative(?: company)? (?:mode|standard)\b", text):
-        return "native"
-    return "undeclared"
+    found = False
+    for directory in scope_chain(root):
+        guidance = directory / "AGENTS.md"
+        if guidance.is_symlink() and not admitted_guidance(guidance, root):
+            return "unresolved"
+        if admitted_guidance(guidance, root):
+            found = True
+            mode = declared_mode(read_prefix(guidance).lower())
+            if mode != "undeclared":
+                return mode
+    return "undeclared" if found else "missing"
 
 
 def detect_shell(root: Path) -> tuple[Path, str]:
@@ -185,6 +230,8 @@ def intake_inventory(root: Path) -> dict[str, object]:
     total = 0
 
     for path in sorted(p for p in iter_files(root) if p.is_file()):
+        if path.name == "AGENTS.md":
+            continue  # Guidance is not raw intake; do not follow linked instructions here.
         if path.suffix.lower() not in {".md", ".markdown", ".txt", ".json"}:
             continue
         fields = parse_frontmatter(path)
@@ -227,6 +274,10 @@ def build_inventory(root: Path, include_memory: bool) -> dict[str, object]:
     data: dict[str, object] = {
         "target_root": str(root),
         "instruction_files": [str(path) for path in guidance],
+        "unresolved_guidance": [
+            {"path": str(path), "reason": "External, broken or cyclic guidance link requires explicit owner resolution; target not read."}
+            for path in guidance_candidates(root) if path.is_symlink() and not admitted_guidance(path, root)
+        ],
         "workspace_root": str(root),
         "mode": infer_mode(root),
         "shell_root": str(shell_root),
@@ -252,6 +303,8 @@ def print_text(data: dict[str, object]) -> None:
     print("Applicable scope guidance (nested files do not select a new workspace):")
     for path in data["instruction_files"]:  # type: ignore[index]
         print(f"  - {path}")
+    for item in data["unresolved_guidance"]:  # type: ignore[index]
+        print(f"  unresolved: {item['path']} ({item['reason']})")
     print(f"Workspace root: {data['workspace_root']}")
     print(f"Mode: {data['mode']}")
     print(f"Install profile: {data['install_profile']} (shell: {data['shell_root']})")

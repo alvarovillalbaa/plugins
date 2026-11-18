@@ -8,7 +8,7 @@ description: >-
 
 # Raw Ingestion
 
-Last updated: 2026-10-10
+Last updated: 2026-11-18
 
 This child skill owns Drive source ingestion, transcript or artifact parsing, canonical page promotion, unreadable-source preservation, and AGENTS.md-guided cleanup. It carries the detailed assets for this lane after the corrected fragmentation split.
 
@@ -30,6 +30,9 @@ This child skill owns Drive source ingestion, transcript or artifact parsing, ca
 
 - `references/` contains lane-specific guidance moved from the original parent skill.
 - `scripts/` contains executable helpers owned by this lane.
+- `scripts/prepare_web_capture.py` adds an effective HTTP(S) URL/base context to
+  a separate UTF-8 HTML derivative without fetching, rewriting the original or
+  granting provider access. Use it before local-file web extraction.
 - `templates/` contains reusable output or implementation templates for this lane.
 - `examples/` contains sample inputs, outputs, or usage artifacts.
 
