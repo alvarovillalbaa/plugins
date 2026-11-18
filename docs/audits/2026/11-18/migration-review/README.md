@@ -64,6 +64,34 @@ decoding or unavailable extraction remains a stated gap.
 
 ## Verification and limits
 
+Integration remains blocked. The final privacy diff-classifier still
+blocks six reviewed source paths: deleted `BRAIN.md`, root `GAPS.md`,
+`REFERENCES.md`, `SOURCES.md`, and the two changed canonical Cursor manifests.
+The root names lack source classification, while a broad `.cursor` runtime
+substring wins before the existing manifest-source allowance. This is not a
+reason to skip the gate. Because expanding source classification changes a
+privacy boundary, the user must authorize the exact policy correction first.
+
+The [unapplied proposal](classifier-source-scope-proposal.patch) restricts both
+exceptions to the tool's own source root outside runtime/cache paths. It keeps
+private-content checks and default denials, and recognizes only registered
+department Cursor manifests. Its [local candidate verification](classifier-proposal-verification.json)
+passes 26 synthetic positive/negative cases and classifies the 65 already
+reviewed source changes in an isolated in-memory module. The active classifier
+and its unit file are byte-identical to the original versions; no policy change
+has been applied, no gate disabled, and no merge is authorized by this artifact.
+The [proposal generator](prepare_classifier_proposal.py) records its exact
+inputs and does not modify active product code. Applying the proposal requires
+fresh native checks, exact-head CI and review before integration.
+
+**The first proposal is rejected, not approved for application.** Independent
+review found three missing negative controls: a runtime symlink alias to a
+registered source manifest; a copied tool under `.agents`; and removed or
+unreadable source content escaping the worktree-only secret scan. The 26 cases
+above establish only their stated coverage. The unchanged active gate remains
+in force. A revised proposal must inspect the actual base/head Git bytes and
+preserve lexical runtime/alias boundaries before any policy decision.
+
 - [Baseline regressions](baseline-regressions.json) preserve six expected failures
   across nine test methods/subcases on the old source, with zero test errors.
   The old module was loaded only in the verifier process; source files were

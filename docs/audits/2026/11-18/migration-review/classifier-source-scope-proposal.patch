@@ -1,0 +1,85 @@
+--- a/scripts/skillctl.py
++++ b/scripts/skillctl.py
+@@ -83,6 +83,7 @@
+ )
+ EXTERNAL_SKILL_REQUIRED_FIELDS = {"owner", "repo", "ref", "path", "install_name", "homepage", "domain"}
+ EXTERNAL_SOURCE_REQUIRED_FIELDS = {"owner", "repo", "ref", "homepage", "domain"}
++CANONICAL_AFS_SOURCE_FILES = {"BRAIN.md", "GAPS.md", "REFERENCES.md", "SOURCES.md"}
+ ROOT_ALLOWED_PATTERNS = (
+     ".claude-plugin/**",
+     ".github/workflows/**",
+@@ -763,14 +764,18 @@
+ 
+ def classify_path(path: Path, root: Path) -> Classification:
+     path = path.expanduser()
+-    if is_runtime_path(path):
+-        return Classification(path.as_posix(), "generated-runtime", "runtime install or cache path")
+-
+     resolved = path.resolve() if path.exists() else (root / path).resolve()
+     root_rel = relative_to_root(resolved, root)
++    source_owner = root.resolve() == ROOT.resolve() and not is_runtime_path(root)
++    cursor_manifest = source_owner and root_rel in {
++        f"{department.name}/.cursor-plugin/plugin.json" for department in department_dirs(root)
++    }
++    if is_runtime_path(path) and not cursor_manifest:
++        return Classification(path.as_posix(), "generated-runtime", "runtime install or cache path")
++
+     if matches_any(root_rel, list(LOCAL_ONLY_PATTERNS)):
+         return Classification(root_rel, "local-private", "matches local-only path")
+-    if matches_any(root_rel, list(ROOT_ALLOWED_PATTERNS)):
++    if matches_any(root_rel, list(ROOT_ALLOWED_PATTERNS)) or (source_owner and root_rel in CANONICAL_AFS_SOURCE_FILES):
+         if has_private_signal(resolved):
+             return Classification(root_rel, "local-private", "likely secret or private data")
+         return Classification(root_rel, "upstream-safe", "allowed repo source path")
+--- a/scripts/tests/test_skillctl.py
++++ b/scripts/tests/test_skillctl.py
+@@ -5,6 +5,7 @@
+ import sys
+ import tempfile
+ import unittest
++from unittest import mock
+ from contextlib import redirect_stderr, redirect_stdout
+ from io import StringIO
+ from pathlib import Path
+@@ -106,6 +107,41 @@
+                 classification = skillctl.classify_path(self.tmp / name, self.tmp)
+                 self.assertEqual(classification.kind, "upstream-safe")
+ 
++    def test_owned_afs_records_keep_private_signal_checks(self) -> None:
++        for name in ("BRAIN.md", "GAPS.md", "REFERENCES.md", "SOURCES.md"):
++            with self.subTest(name=name), mock.patch.object(skillctl, "ROOT", self.tmp):
++                path = self.tmp / name
++                path.write_text("Public source contract\n", encoding="utf-8")
++                self.assertEqual(skillctl.classify_path(path, self.tmp).kind, "upstream-safe")
++                path.write_text("api" + "_key: " + "x" * 24, encoding="utf-8")
++                self.assertEqual(skillctl.classify_path(path, self.tmp).kind, "local-private")
++
++    def test_project_afs_records_remain_private_without_source_ownership(self) -> None:
++        for name in ("BRAIN.md", "GAPS.md", "REFERENCES.md", "SOURCES.md"):
++            with self.subTest(name=name):
++                path = self.tmp / name
++                path.write_text("Project-only context\n", encoding="utf-8")
++                self.assertEqual(skillctl.classify_path(path, self.tmp).kind, "local-private")
++
++    def test_registered_cursor_manifest_keeps_content_and_runtime_gates(self) -> None:
++        department = self.tmp / "engineering"
++        (department / "profile.yaml").write_text("slug: engineering\n", encoding="utf-8")
++        claude = department / ".claude-plugin"
++        claude.mkdir(exist_ok=True)
++        (claude / "plugin.json").write_text("{}", encoding="utf-8")
++        cursor = department / ".cursor-plugin"
++        cursor.mkdir(exist_ok=True)
++        manifest = cursor / "plugin.json"
++        manifest.write_text("{}", encoding="utf-8")
++        with mock.patch.object(skillctl, "ROOT", self.tmp):
++            self.assertEqual(skillctl.classify_path(manifest, self.tmp).kind, "upstream-safe")
++            manifest.write_text("api" + "_key: " + "x" * 24, encoding="utf-8")
++            self.assertEqual(skillctl.classify_path(manifest, self.tmp).kind, "local-private")
++            runtime = self.tmp / ".cursor" / "cache" / "plugin.json"
++            runtime.parent.mkdir(parents=True)
++            runtime.write_text("{}", encoding="utf-8")
++            self.assertEqual(skillctl.classify_path(runtime, self.tmp).kind, "generated-runtime")
++
+     def test_render_overlays_replaces_known_placeholders(self) -> None:
+         template = self.skill / "left-to-personalize" / "voice.md"
+         values = self.tmp / "values.yml"
