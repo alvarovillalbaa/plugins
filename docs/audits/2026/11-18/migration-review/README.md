@@ -164,3 +164,25 @@ lenses; it does not claim that external pipeline ran. Its documented optional
 installation command is
 `python3 scripts/install-external-skills.py --skill no-mistakes --agent codex`.
 No skill or dependency was installed for this cleanup.
+
+## Harness failure registers: source fix prepared
+
+The backend AFS follow-up exposed a separate source-owned auditor mismatch:
+failure-tracking points recognized only root REGRESSIONS/FRICTION, ignoring
+populated GAPS and docs/fixes. The narrow source correction recognizes the
+current owners, retains legacy behavior and the single two-point maximum,
+reuses placeholder filtering and excludes records resolving outside the owner.
+Only the reusable auditor and its focused tests change; no backend vendored,
+installed cache, sync script, CI gate or privacy classifier was edited.
+
+[Verification](harness-failure-tracking-followup.json) records 11 new behavior
+cases, 16 focused harness methods and the complete 26-file/368-method plugin
+run, with graph/discovery and whitespace checks passing. Two modern-owner
+cases fail against the original auditor loaded in memory and pass against the
+fixed source. Owned fixtures were removed. Read-only peer reviews found no
+introduced blocker at confidence 80 or above.
+
+This correction is local and unpublished. The existing privacy approval hold
+and exact v7 proposal remain unchanged. Backend distribution still needs a
+reviewed mapping from legacy skill names that preserves local corrections;
+no blind synchronization, install or backend readiness score is claimed.

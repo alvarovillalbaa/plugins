@@ -1,0 +1,51 @@
+{
+  "at": "2026-11-18T21:32:01.878Z",
+  "source_parent": "0163544e6f12a74a9ac69875e59e6191981a5ddb",
+  "owner": "engineering/skills/agent-harness",
+  "trigger": "Backend AFS migration PR339 retired failure-register roots; the reusable auditor ignored current GAPS.md and docs/fixes owners",
+  "source_hashes": {
+    "harness_auditor": "5d3fc386710c6931f06174f01d89258e0b6cacf80cc6b748a4a5d3706a9bac5a",
+    "harness_tests": "f3560eeda40f5d60b6551bba70114d4f4b67d08f47bca2c461a7083a67e6a1a5",
+    "active_classifier": "745b7df1b4becd8d82cd2db067d186511ff5ad51437c2f7083add6536e85e0ba",
+    "active_classifier_tests": "03394d99aa1f3b562b9f452470a8c0c8606c11f56c1112f2e183888d9db11a6b",
+    "unapplied_v7_patch": "6f9cbcd7c1bd74da229ea692436f9981ee82bcf2d43738ebfbc17f59339945a5",
+    "owned_fixture_prefix_remaining": 0
+  },
+  "behavior": "Recognizes populated modern failure records alongside legacy files with one shared two-point maximum; existing placeholder rules and pruned walk are reused; other scoring dimensions unchanged",
+  "focused_harness_tests": {
+    "files": 2,
+    "methods": 16,
+    "new_methods": 11,
+    "passed": true
+  },
+  "required_plugin_tests": {
+    "command": "python3 -B scripts/run_skill_tests.py .",
+    "files": 26,
+    "methods": 368,
+    "passed": true
+  },
+  "component_graph_build_check": true,
+  "discovery_catalog_check": true,
+  "whitespace_check": true,
+  "ablation": {
+    "source_parent": "0163544e6f12a74a9ac69875e59e6191981a5ddb",
+    "ablation": "Original auditor loaded in memory; active source never overwritten",
+    "reproduced_cases": [
+      "test_populated_root_gaps_awards_two_points",
+      "test_populated_dated_fix_awards_two_points"
+    ],
+    "original_failures": 2,
+    "original_errors": 0,
+    "fixed_passed": 2
+  },
+  "read_only_peer_reviews": {
+    "bugs_and_test_comment_accuracy": "no introduced findings at confidence >=80",
+    "rules_and_compliance": "no blockers at confidence >=80"
+  },
+  "installed_or_vendored_distribution": false,
+  "backend_tests_or_commands_executed": false,
+  "new_install_build_database_or_checkout": false,
+  "privacy_v7_applied": false,
+  "privacy_change_approval_pending": true,
+  "publication": "Local source candidate only; existing privacy gate must be satisfied before PR publication. Backend distribution remains a separate no-loss owner update."
+}

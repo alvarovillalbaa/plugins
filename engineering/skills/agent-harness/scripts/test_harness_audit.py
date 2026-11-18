@@ -1,0 +1,143 @@
+from __future__ import annotations
+
+import tempfile
+import unittest
+from pathlib import Path
+
+import harness_audit
+
+
+FAILURE_RECORD = (
+    "A retry dropped the original source path after a failed copy. Preserve the "
+    "source until destination bytes are verified, and record the destination "
+    "checksum before retiring the original. The focused retry check passes.\n"
+)
+
+
+class MemoryQualityTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory(prefix="codex-afs-peer-harness-")
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name) / "repo"
+        self.root.mkdir()
+
+    def write(self, relative: str, text: str = FAILURE_RECORD) -> Path:
+        path = self.root / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        return path
+
+    def score(self) -> harness_audit.Dimension:
+        return harness_audit.score_memory_quality(self.root, [])
+
+    def test_missing_failure_records_award_no_points(self) -> None:
+        self.assertEqual(self.score().score, 0)
+
+    def test_populated_root_gaps_awards_two_points(self) -> None:
+        self.write("GAPS.md")
+
+        result = self.score()
+
+        self.assertEqual(result.score, 2)
+        self.assertEqual(result.evidence, ["Populated failure-tracking files: GAPS.md"])
+
+    def test_populated_dated_fix_awards_two_points(self) -> None:
+        self.write("docs/fixes/2026/11-18/retry-source-preservation.md")
+        self.write("docs/fixes/index.md", "# Fixes\n\nTODO\n")
+
+        result = self.score()
+
+        self.assertEqual(result.score, 2)
+        self.assertEqual(
+            result.evidence,
+            ["Populated failure-tracking files: docs/fixes/2026/11-18/retry-source-preservation.md"],
+        )
+
+    def test_legacy_failure_files_keep_their_award(self) -> None:
+        for name in ("REGRESSIONS.md", "FRICTION.md"):
+            with self.subTest(name=name):
+                path = self.write(name)
+                result = self.score()
+                self.assertEqual(result.score, 2)
+                self.assertEqual(result.evidence, [f"Populated failure-tracking files: {name}"])
+                path.unlink()
+
+    def test_empty_legacy_files_keep_their_gap(self) -> None:
+        for name in ("REGRESSIONS.md", "FRICTION.md"):
+            with self.subTest(name=name):
+                path = self.write(name, "# Failure records\n\nTODO\n")
+                result = self.score()
+                self.assertEqual(result.score, 0)
+                self.assertIn(f"{name} exists but appears empty.", result.gaps)
+                path.unlink()
+
+    def test_placeholder_only_modern_docs_award_no_points(self) -> None:
+        self.write("GAPS.md", "# Known gaps\n\nTODO\n")
+        self.write("docs/fixes/index.md", "")
+        self.write("docs/fixes/2026/11-18/blank.md", " \n\t\n")
+        self.write("docs/fixes/2026/11-18/headings.md", "# Placeholder heading\n" * 20)
+        self.write("docs/fixes/2026/11-18/todo.md", "# Follow-up\n\nTODO\n")
+
+        result = self.score()
+
+        self.assertEqual(result.score, 0)
+        self.assertEqual(result.evidence, [])
+        self.assertIn("GAPS.md exists but appears empty.", result.gaps)
+
+    def test_modern_and_legacy_records_share_one_two_point_award(self) -> None:
+        for name in (
+            "REGRESSIONS.md",
+            "FRICTION.md",
+            "GAPS.md",
+            "docs/fixes/2026/11-18/first.md",
+            "docs/fixes/2026/11-18/second.md",
+        ):
+            self.write(name)
+
+        result = self.score()
+
+        self.assertEqual(result.score, 2)
+        self.assertEqual(len(result.evidence), 1)
+        self.assertIn("GAPS.md", result.evidence[0])
+        self.assertIn("docs/fixes/2026/11-18/second.md", result.evidence[0])
+
+    def test_pruned_fix_files_and_markdown_named_directories_do_not_count(self) -> None:
+        self.write("docs/fixes/.venv/generated.md")
+        (self.root / "docs/fixes/directory.md").mkdir()
+
+        self.assertEqual(self.score().score, 0)
+
+    def test_failure_file_symlinks_cannot_credit_another_owner(self) -> None:
+        outside = Path(self.tmp.name) / "other-owner.md"
+        outside.write_text(FAILURE_RECORD, encoding="utf-8")
+        for name in ("REGRESSIONS.md", "FRICTION.md", "GAPS.md", "docs/fixes/external.md"):
+            with self.subTest(name=name):
+                path = self.root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.symlink_to(outside)
+                try:
+                    self.assertEqual(self.score().score, 0)
+                finally:
+                    path.unlink()
+
+    def test_fix_directory_symlinks_cannot_credit_another_owner(self) -> None:
+        outside = Path(self.tmp.name) / "other-owner"
+        outside.mkdir()
+        (outside / "fix.md").write_text(FAILURE_RECORD, encoding="utf-8")
+        (self.root / "docs").mkdir()
+        (self.root / "docs/fixes").symlink_to(outside, target_is_directory=True)
+
+        self.assertEqual(self.score().score, 0)
+
+    def test_symlink_to_an_in_repo_fix_keeps_the_single_award(self) -> None:
+        fix = self.write("docs/fixes/2026/11-18/retry.md")
+        (self.root / "GAPS.md").symlink_to(fix)
+
+        result = self.score()
+
+        self.assertEqual(result.score, 2)
+        self.assertIn("GAPS.md", result.evidence[0])
+
+
+if __name__ == "__main__":
+    unittest.main()
