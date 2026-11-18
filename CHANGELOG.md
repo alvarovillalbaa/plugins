@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### AFS ingestion correction — system and engineering 3.2.0
+
+- Preserve original Markdown and captured web responses separately from derived
+  content; inspect secrets before preservation and include scoped legacy intake.
+- Inherit applicable workspace guidance and explicit mode declarations while
+  reporting external guidance links unresolved. Keep Drive client permissions
+  unchanged; align architecture/decision owners and the PaaS asset inventory.
+- Update all Claude/Codex/Cursor manifests and discovery metadata for both
+  affected plugins. See the [review evidence](docs/audits/2026/11-18/migration-review/README.md).
+
 ### Added
 
 - **First-party project installer** – `scripts/plugins install` now interactively

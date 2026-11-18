@@ -1,6 +1,6 @@
 {
   "name": "system",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "Skills, memory, knowledge, learning, transparent explanations, personalization, brain ingestion, and loop workflows for Codex.",
   "skills": "./skills/",
   "author": {

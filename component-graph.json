@@ -8444,7 +8444,7 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:22"
+        "engineering/rules/defaults.md:24"
       ]
     },
     {
@@ -8453,7 +8453,7 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:16"
+        "engineering/rules/defaults.md:18"
       ]
     },
     {
@@ -8462,7 +8462,7 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:23"
+        "engineering/rules/defaults.md:25"
       ]
     },
     {
@@ -8471,7 +8471,7 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:16"
+        "engineering/rules/defaults.md:18"
       ]
     },
     {
@@ -8480,7 +8480,7 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:20"
+        "engineering/rules/defaults.md:22"
       ]
     },
     {
@@ -8489,7 +8489,7 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:19"
+        "engineering/rules/defaults.md:21"
       ]
     },
     {
@@ -8498,8 +8498,8 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:18",
-        "engineering/rules/defaults.md:38"
+        "engineering/rules/defaults.md:20",
+        "engineering/rules/defaults.md:40"
       ]
     },
     {
@@ -8508,7 +8508,7 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:23"
+        "engineering/rules/defaults.md:25"
       ]
     },
     {
@@ -8517,7 +8517,7 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:26"
+        "engineering/rules/defaults.md:28"
       ]
     },
     {
@@ -8526,7 +8526,7 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:27"
+        "engineering/rules/defaults.md:29"
       ]
     },
     {
@@ -8535,7 +8535,7 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:24"
+        "engineering/rules/defaults.md:26"
       ]
     },
     {
@@ -8544,7 +8544,7 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:29"
+        "engineering/rules/defaults.md:31"
       ]
     },
     {
@@ -8553,7 +8553,7 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:21"
+        "engineering/rules/defaults.md:23"
       ]
     },
     {
@@ -8562,7 +8562,7 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:15"
+        "engineering/rules/defaults.md:17"
       ]
     },
     {
@@ -8571,7 +8571,7 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:28"
+        "engineering/rules/defaults.md:30"
       ]
     },
     {
@@ -8580,7 +8580,7 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:28"
+        "engineering/rules/defaults.md:30"
       ]
     },
     {
@@ -8589,7 +8589,7 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:21"
+        "engineering/rules/defaults.md:23"
       ]
     },
     {
@@ -8598,7 +8598,7 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:28"
+        "engineering/rules/defaults.md:30"
       ]
     },
     {
@@ -8607,7 +8607,7 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:28"
+        "engineering/rules/defaults.md:30"
       ]
     },
     {
@@ -8616,7 +8616,7 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:15"
+        "engineering/rules/defaults.md:17"
       ]
     },
     {
@@ -8625,7 +8625,7 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:28"
+        "engineering/rules/defaults.md:30"
       ]
     },
     {
@@ -8634,7 +8634,7 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:34"
+        "engineering/rules/defaults.md:36"
       ]
     },
     {
@@ -8643,7 +8643,7 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:25"
+        "engineering/rules/defaults.md:27"
       ]
     },
     {
@@ -8652,7 +8652,7 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:23"
+        "engineering/rules/defaults.md:25"
       ]
     },
     {
@@ -8661,7 +8661,7 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:17"
+        "engineering/rules/defaults.md:19"
       ]
     },
     {
@@ -8670,7 +8670,7 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:25"
+        "engineering/rules/defaults.md:27"
       ]
     },
     {
@@ -8679,7 +8679,7 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:21"
+        "engineering/rules/defaults.md:23"
       ]
     },
     {
@@ -8688,7 +8688,7 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:31"
+        "engineering/rules/defaults.md:33"
       ]
     },
     {
@@ -8697,9 +8697,9 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:21",
-        "engineering/rules/defaults.md:22",
-        "engineering/rules/defaults.md:36"
+        "engineering/rules/defaults.md:23",
+        "engineering/rules/defaults.md:24",
+        "engineering/rules/defaults.md:38"
       ]
     },
     {
@@ -8708,7 +8708,7 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:31"
+        "engineering/rules/defaults.md:33"
       ]
     },
     {
@@ -8717,7 +8717,7 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:28"
+        "engineering/rules/defaults.md:30"
       ]
     },
     {
@@ -8726,10 +8726,10 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:17",
-        "engineering/rules/defaults.md:18",
         "engineering/rules/defaults.md:19",
-        "engineering/rules/defaults.md:20"
+        "engineering/rules/defaults.md:20",
+        "engineering/rules/defaults.md:21",
+        "engineering/rules/defaults.md:22"
       ]
     },
     {
@@ -8738,77 +8738,12 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:22"
+        "engineering/rules/defaults.md:24"
       ]
     },
     {
       "from": "rule:engineering/defaults",
-      "to": "skill:engineering/pentest",
-      "relation": "routes-to",
-      "execution": "parallel",
-      "origins": [
-        "engineering/rules/defaults.md:29"
-      ]
-    },
-    {
-      "from": "rule:engineering/defaults",
-      "to": "skill:engineering/performance",
-      "relation": "routes-to",
-      "execution": "parallel",
-      "origins": [
-        "engineering/rules/defaults.md:22"
-      ]
-    },
-    {
-      "from": "rule:engineering/defaults",
-      "to": "skill:engineering/prompt-engineering",
-      "relation": "routes-to",
-      "execution": "parallel",
-      "origins": [
-        "engineering/rules/defaults.md:23"
-      ]
-    },
-    {
-      "from": "rule:engineering/defaults",
-      "to": "skill:engineering/prs",
-      "relation": "routes-to",
-      "execution": "parallel",
-      "origins": [
-        "engineering/rules/defaults.md:33"
-      ]
-    },
-    {
-      "from": "rule:engineering/defaults",
-      "to": "skill:engineering/quality-assurance",
-      "relation": "routes-to",
-      "execution": "parallel",
-      "origins": [
-        "engineering/rules/defaults.md:30",
-        "engineering/rules/defaults.md:31",
-        "engineering/rules/defaults.md:32"
-      ]
-    },
-    {
-      "from": "rule:engineering/defaults",
-      "to": "skill:engineering/release-landing",
-      "relation": "routes-to",
-      "execution": "parallel",
-      "origins": [
-        "engineering/rules/defaults.md:33"
-      ]
-    },
-    {
-      "from": "rule:engineering/defaults",
-      "to": "skill:engineering/resources",
-      "relation": "routes-to",
-      "execution": "parallel",
-      "origins": [
-        "engineering/rules/defaults.md:28"
-      ]
-    },
-    {
-      "from": "rule:engineering/defaults",
-      "to": "skill:engineering/security",
+      "to": "skill:engineering/paas-ops",
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
@@ -8817,7 +8752,72 @@
     },
     {
       "from": "rule:engineering/defaults",
-      "to": "skill:engineering/simplify",
+      "to": "skill:engineering/pentest",
+      "relation": "routes-to",
+      "execution": "parallel",
+      "origins": [
+        "engineering/rules/defaults.md:31"
+      ]
+    },
+    {
+      "from": "rule:engineering/defaults",
+      "to": "skill:engineering/performance",
+      "relation": "routes-to",
+      "execution": "parallel",
+      "origins": [
+        "engineering/rules/defaults.md:24"
+      ]
+    },
+    {
+      "from": "rule:engineering/defaults",
+      "to": "skill:engineering/prompt-engineering",
+      "relation": "routes-to",
+      "execution": "parallel",
+      "origins": [
+        "engineering/rules/defaults.md:25"
+      ]
+    },
+    {
+      "from": "rule:engineering/defaults",
+      "to": "skill:engineering/prs",
+      "relation": "routes-to",
+      "execution": "parallel",
+      "origins": [
+        "engineering/rules/defaults.md:35"
+      ]
+    },
+    {
+      "from": "rule:engineering/defaults",
+      "to": "skill:engineering/quality-assurance",
+      "relation": "routes-to",
+      "execution": "parallel",
+      "origins": [
+        "engineering/rules/defaults.md:32",
+        "engineering/rules/defaults.md:33",
+        "engineering/rules/defaults.md:34"
+      ]
+    },
+    {
+      "from": "rule:engineering/defaults",
+      "to": "skill:engineering/release-landing",
+      "relation": "routes-to",
+      "execution": "parallel",
+      "origins": [
+        "engineering/rules/defaults.md:35"
+      ]
+    },
+    {
+      "from": "rule:engineering/defaults",
+      "to": "skill:engineering/resources",
+      "relation": "routes-to",
+      "execution": "parallel",
+      "origins": [
+        "engineering/rules/defaults.md:30"
+      ]
+    },
+    {
+      "from": "rule:engineering/defaults",
+      "to": "skill:engineering/security",
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
@@ -8826,11 +8826,20 @@
     },
     {
       "from": "rule:engineering/defaults",
+      "to": "skill:engineering/simplify",
+      "relation": "routes-to",
+      "execution": "parallel",
+      "origins": [
+        "engineering/rules/defaults.md:34"
+      ]
+    },
+    {
+      "from": "rule:engineering/defaults",
       "to": "skill:engineering/tech-debt",
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:16"
+        "engineering/rules/defaults.md:18"
       ]
     },
     {
@@ -8839,8 +8848,8 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:29",
-        "engineering/rules/defaults.md:31"
+        "engineering/rules/defaults.md:31",
+        "engineering/rules/defaults.md:33"
       ]
     },
     {
@@ -8849,7 +8858,7 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:29"
+        "engineering/rules/defaults.md:31"
       ]
     },
     {
@@ -8858,7 +8867,7 @@
       "relation": "routes-to",
       "execution": "parallel",
       "origins": [
-        "engineering/rules/defaults.md:38"
+        "engineering/rules/defaults.md:40"
       ]
     },
     {

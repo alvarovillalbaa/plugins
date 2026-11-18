@@ -43,7 +43,7 @@
     {
       "id": "engineering",
       "name": "engineering",
-      "version": "3.1.0",
+      "version": "3.2.0",
       "mission": "Own architecture, multi-agent execution, AI evaluation, delivery, quality, documentation, cloud operations, security testing, and technical risk.",
       "platforms": [
         "claude",
@@ -800,7 +800,7 @@
           "name": "defaults",
           "install_name": "defaults",
           "qualified_name": "engineering/defaults",
-          "description": "Runtime-neutral policy for the engineering plugin. These rules apply to every engineering skill and agent. Platform safety requirements and the user's explicitly authorized scope take precedence; narrower skills may add compatible implementation detail but may not relax the authorization gates or contradict the ownership boundaries below.",
+          "description": "Last updated: 2026-11-18",
           "path": "engineering/rules/defaults.md",
           "url": "https://github.com/alvarovillalbaa/plugins/blob/main/engineering/rules/defaults.md",
           "raw_url": "https://raw.githubusercontent.com/alvarovillalbaa/plugins/main/engineering/rules/defaults.md"
@@ -2323,7 +2323,7 @@
     {
       "id": "system",
       "name": "system",
-      "version": "3.1.0",
+      "version": "3.2.0",
       "mission": "Maintain plugins, skills, memory, knowledge, learning, brain ingestion, personalization, auditable work explanations, and repeatable improvement loops.",
       "platforms": [
         "claude",

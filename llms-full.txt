@@ -40,7 +40,7 @@
 
 Own architecture, multi-agent execution, AI evaluation, delivery, quality, documentation, cloud operations, security testing, and technical risk.
 
-- Version: `3.1.0`
+- Version: `3.2.0`
 - Platforms declared by profile: `claude`, `codex`, `cursor`
 - [Plugin source](https://github.com/alvarovillalbaa/plugins/tree/main/engineering)
 - [Profile](https://github.com/alvarovillalbaa/plugins/blob/main/engineering/profile.yaml)
@@ -127,7 +127,7 @@ Own architecture, multi-agent execution, AI evaluation, delivery, quality, docum
 
 #### Rule sets (1)
 
-- [`defaults`](https://github.com/alvarovillalbaa/plugins/blob/main/engineering/rules/defaults.md) (`engineering/defaults`) — Runtime-neutral policy for the engineering plugin. These rules apply to every engineering skill and agent. Platform safety requirements and the user's explicitly authorized scope take precedence; narrower skills may add compatible implementation detail but may not relax the authorization gates or contradict the ownership boundaries below.
+- [`defaults`](https://github.com/alvarovillalbaa/plugins/blob/main/engineering/rules/defaults.md) (`engineering/defaults`) — Last updated: 2026-11-18
 
 ### `finances`
 
@@ -367,7 +367,7 @@ Run go-to-market, pipeline, outreach, launches, virality, and revenue growth wor
 
 Maintain plugins, skills, memory, knowledge, learning, brain ingestion, personalization, auditable work explanations, and repeatable improvement loops.
 
-- Version: `3.1.0`
+- Version: `3.2.0`
 - Platforms declared by profile: `claude`, `codex`, `cursor`
 - [Plugin source](https://github.com/alvarovillalbaa/plugins/tree/main/system)
 - [Profile](https://github.com/alvarovillalbaa/plugins/blob/main/system/profile.yaml)
