@@ -72,25 +72,54 @@ substring wins before the existing manifest-source allowance. This is not a
 reason to skip the gate. Because expanding source classification changes a
 privacy boundary, the user must authorize the exact policy correction first.
 
-The [unapplied proposal](classifier-source-scope-proposal.patch) restricts both
-exceptions to the tool's own source root outside runtime/cache paths. It keeps
-private-content checks and default denials, and recognizes only registered
-department Cursor manifests. Its [local candidate verification](classifier-proposal-verification.json)
-passes 26 synthetic positive/negative cases and classifies the 65 already
-reviewed source changes in an isolated in-memory module. The active classifier
-and its unit file are byte-identical to the original versions; no policy change
-has been applied, no gate disabled, and no merge is authorized by this artifact.
-The [proposal generator](prepare_classifier_proposal.py) records its exact
-inputs and does not modify active product code. Applying the proposal requires
-fresh native checks, exact-head CI and review before integration.
+The current [unapplied proposal, v7](classifier-git-scope-proposal-v7.patch)
+changes only `scripts/skillctl.py` and `scripts/tests/test_skillctl.py`. It admits
+the four named AFS records and registered Cursor manifests only in this tool's
+own source checkout, with matching Git top-level and exact canonical origin
+`alvarovillalbaa/plugins`, independent of runtime-derived package identity.
+Runtime copies, source aliases, missing provenance and unreadable inputs fail
+closed. This is local provenance checking, not remote ownership attestation.
 
-**The first proposal is rejected, not approved for application.** Independent
-review found three missing negative controls: a runtime symlink alias to a
-registered source manifest; a copied tool under `.agents`; and removed or
-unreadable source content escaping the worktree-only secret scan. The 26 cases
-above establish only their stated coverage. The unchanged active gate remains
-in force. A revised proposal must inspect the actual base/head Git bytes and
-preserve lexical runtime/alias boundaries before any policy decision.
+It also scans both compared Git blobs for every otherwise admitted changed
+source path. Disabling rename collapsing includes both old and new paths, so
+removed secrets cannot disappear behind a public destination or working copy.
+Existing private-content patterns and ordinary source/provenance classification
+remain in place. These patterns are a heuristic, not a comprehensive secret or
+personal-data detector.
+
+[V7 verification](classifier-git-proposal-verification-v7.json) passes 27
+synthetic positive/negative cases and seven proposed unit methods, including
+deleted/renamed credentials, copied-tool missing/wrong origins and fresh copied
+CLI startup. It classifies
+all 74 compared source endpoints at `8e7248e` against the pinned main above;
+subsequent audit-only changes require a fresh final check after authorization.
+The exact patch SHA-256 is
+`6f9cbcd7c1bd74da229ea692436f9981ee82bcf2d43738ebfbc17f59339945a5`.
+The active classifier and unit file remain byte-identical to their recorded
+inputs. Neither application, publication nor integration bypasses the existing
+privacy gate. This patch requires explicit user authorization under the current
+AGENTS safety gate for security changes, then native checks and exact-head CI.
+The [generator](prepare_classifier_proposal.py) executes the candidate in memory
+and disposable source fixtures, which it cleans; it never edits active code.
+Apply zero-context hunks only with `--unidiff-zero` and exact input hashes.
+
+Earlier experiments remain evidence, not approved alternatives:
+
+| Version | Result and retained evidence |
+| --- | --- |
+| 1 | [Rejected](classifier-proposal-verification.json): runtime aliases, copied tools and removed/unreadable bytes escaped its 26-case coverage. Exact raw patch is base64 in that record and commit `8e7248e`; its blank unified-diff context was format data. |
+| 2 | [Superseded](classifier-git-proposal-verification-v2.json): Git-byte scan added; proposed test coverage then expanded. |
+| 3 | [Rejected](classifier-git-proposal-verification-v3.json): rename detection omitted removed source bytes. |
+| 4 | [Rejected](classifier-git-proposal-verification-v4.json): renamed bytes covered, but executable location alone admitted a copied tool in an unrelated repository. |
+| 5 | [Rejected](classifier-git-proposal-rejected-v5.json): missing Git/origin raised an uncaught process error in the six-method run. The next candidate catches that failure and denies classification. |
+| 6 | [Rejected](classifier-git-proposal-verification-v6.json): its origin allowlist derived the expected owner from the same runtime origin being checked. V7 binds these exceptions to the fixed package owner. |
+
+Each numbered `.patch` preserves its exact candidate. None was applied.
+The [fresh-process ablation](classifier-copied-startup-ablation-v7.json)
+reproduces the v6 defect by changing only the fixed owner to a runtime-derived
+identity: the unrelated copied CLI then exits zero and admits its source record.
+V7 exits one and blocks it. Both owned fixtures were removed; active code was
+never overwritten.
 
 - [Baseline regressions](baseline-regressions.json) preserve six expected failures
   across nine test methods/subcases on the old source, with zero test errors.
