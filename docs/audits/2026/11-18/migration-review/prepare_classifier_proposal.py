@@ -393,7 +393,7 @@ def main():
               'synthetic_cases': cases, 'actual_reviewed_source_changes': actual,
               'proposed_unit_methods_passed': unit_result.testsRun,
               'active_script_and_tests_unchanged': True,
-              'method': 'In-memory candidate only; base/head Git blobs inspected using task-owned temporary Git fixtures, all torn down. Active CLI publication policy remains unchanged.'}
+              'method': 'Candidate executed in memory and disposable source fixtures, including fresh copied CLI startup; base/head Git blobs inspected using task-owned temporary Git fixtures, all torn down. Active CLI publication policy remains unchanged.'}
     write_new(HERE / 'classifier-git-proposal-verification-v7.json', record)
     print(json.dumps({'proposal_applied': False, 'synthetic_cases_passed': len(cases),
                       'actual_reviewed_paths_candidate_admits': len(actual), 'patch_sha256': record['patch_sha256']}))

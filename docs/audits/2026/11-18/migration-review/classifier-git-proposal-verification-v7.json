@@ -545,5 +545,6 @@
   ],
   "proposed_unit_methods_passed": 7,
   "active_script_and_tests_unchanged": true,
-  "method": "In-memory candidate only; base/head Git blobs inspected using task-owned temporary Git fixtures, all torn down. Active CLI publication policy remains unchanged."
+  "method": "Candidate executed in memory and disposable source fixtures, including fresh copied CLI startup; base/head Git blobs inspected using task-owned temporary Git fixtures, all torn down. Active CLI publication policy remains unchanged.",
+  "method_description_correction": "The original method label said In-memory candidate only; corrected to include disposable source fixtures. Recorded results, inputs and patch hashes are unchanged."
 }
