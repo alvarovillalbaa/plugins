@@ -1,0 +1,2 @@
+- Corrected AFS inventory inheritance/modes, instruction-link ownership and original-byte capture, restored legacy queue migration, and aligned architecture/decision owners and system/engineering 3.2.0 metadata; [review evidence](../../../audits/2026/11-18/migration-review/README.md).
+  Existing command permissions, primary checkouts, private data and historical audits stay preserved; focused failures and bundled contract results distinguish source proof from live-client/provider acceptance.

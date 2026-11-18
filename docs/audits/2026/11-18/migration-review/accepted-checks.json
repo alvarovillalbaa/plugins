@@ -1,0 +1,35 @@
+{
+  "at": "2026-11-18T18:56:22.086997+00:00",
+  "checks": [
+    {
+      "command": "python3 -B scripts/validate_skills.py .",
+      "exit_code": 0,
+      "stdout": "Validated 147 skill metadata file(s).\nValidated structure for 7 department plugin(s).\nValidated conflicts for 147 skill(s), 49 command(s), and 26 agent(s).\nAudited 7 plugin(s), 147 skill(s), 1 hook registration(s), and 186 script asset(s).\nengineering: 46/46 skills covered across 2 rule file(s)\nfinances: 10/10 skills covered across 2 rule file(s)\nmarketing: 23/23 skills covered across 2 rule file(s)\nproduct: 17/17 skills covered across 2 rule file(s)\nproductivity: 16/16 skills covered across 2 rule file(s)\nsales: 18/18 skills covered across 2 rule file(s)\nsystem: 17/17 skills covered across 2 rule file(s)\nValidated 7 plugin rule set(s) with complete routing coverage.\nengineering: 17/17 commands cataloged\nfinances: 5/5 commands cataloged\nmarketing: 6/6 commands cataloged\nproduct: 1/1 commands cataloged\nproductivity: 3/3 commands cataloged\nsales: 5/5 commands cataloged\nsystem: 12/12 commands cataloged\nValidated 49 command capability contract(s) across 7 plugin(s).\nengineering: 46/46 skills covered by 7 agent(s)\nfinances: 10/10 skills covered by 3 agent(s)\nmarketing: 23/23 skills covered by 1 agent(s)\nproduct: 17/17 skills covered by 2 agent(s)\nproductivity: 16/16 skills covered by 5 agent(s)\nsales: 18/18 skills covered by 4 agent(s)\nsystem: 17/17 skills covered by 4 agent(s)\nValidated 26 agent contract(s) across 7 plugin(s).\nValidated 147 skill file(s).\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 -B scripts/generate_discovery_catalog.py --check",
+      "exit_code": 0,
+      "stdout": "Discoverability artifacts are current: catalog.json, llms.txt, llms-full.txt, context7.json\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 -B scripts/component_graph.py build --check",
+      "exit_code": 0,
+      "stdout": "Generated component graph is current with 319 node(s), 1435 edge(s), and 179 preserved cycle edge(s).\n",
+      "stderr": ""
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "all_passed": true,
+  "contract_suite": "final-verification.json",
+  "contract_files": 25,
+  "reported_test_methods": 357,
+  "tested_code_hashes_unchanged": true,
+  "generated_outputs_regenerated": true
+}

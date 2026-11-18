@@ -1,0 +1,67 @@
+{
+  "at": "2026-11-18T18:45:01.524009+00:00",
+  "checks": [
+    {
+      "command": "python3 -B scripts/skillctl.py structure check --root .",
+      "exit_code": 0,
+      "stdout": "Validated structure for 7 department plugin(s).\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 -B scripts/skillctl.py meta check --root . --require-all",
+      "exit_code": 0,
+      "stdout": "Validated 147 skill metadata file(s).\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 -B scripts/skillctl.py conflicts check --root .",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "CHANGELOG.md:13: Markdown references missing local link `docs/audits/2026/11-18/migration-review/README.md`\n"
+    },
+    {
+      "command": "python3 -B scripts/validate_skills.py .",
+      "exit_code": 1,
+      "stdout": "Validated 147 skill metadata file(s).\nValidated structure for 7 department plugin(s).\n",
+      "stderr": "CHANGELOG.md:13: Markdown references missing local link `docs/audits/2026/11-18/migration-review/README.md`\n"
+    },
+    {
+      "command": "python3 -B scripts/audit_agents.py .",
+      "exit_code": 0,
+      "stdout": "engineering: 46/46 skills covered by 7 agent(s)\nfinances: 10/10 skills covered by 3 agent(s)\nmarketing: 23/23 skills covered by 1 agent(s)\nproduct: 17/17 skills covered by 2 agent(s)\nproductivity: 16/16 skills covered by 5 agent(s)\nsales: 18/18 skills covered by 4 agent(s)\nsystem: 17/17 skills covered by 4 agent(s)\nValidated 26 agent contract(s) across 7 plugin(s).\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 -B scripts/audit_hooks_scripts.py .",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "system/skills/ingestion/scripts/prepare_web_capture.py: runnable script is not executable\nHook/script audit failed with 1 issue(s).\n"
+    },
+    {
+      "command": "python3 -B scripts/generate_discovery_catalog.py --check",
+      "exit_code": 0,
+      "stdout": "Discoverability artifacts are current: catalog.json, llms.txt, llms-full.txt, context7.json\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 -B scripts/component_graph.py build --check",
+      "exit_code": 0,
+      "stdout": "Generated component graph is current with 319 node(s), 1434 edge(s), and 179 preserved cycle edge(s).\n",
+      "stderr": ""
+    },
+    {
+      "command": "bash -n engineering/skills/code-documentation/scripts/find-docs.sh",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "initial_metadata_attempt_reported_four_old_Codex_Cursor_versions": true,
+  "those_four_manifests_now_aligned": true
+}
