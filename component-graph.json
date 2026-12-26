@@ -8743,6 +8743,15 @@
     },
     {
       "from": "rule:engineering/defaults",
+      "to": "skill:engineering/paas-ops",
+      "relation": "routes-to",
+      "execution": "parallel",
+      "origins": [
+        "engineering/rules/defaults.md:28"
+      ]
+    },
+    {
+      "from": "rule:engineering/defaults",
       "to": "skill:engineering/pentest",
       "relation": "routes-to",
       "execution": "parallel",

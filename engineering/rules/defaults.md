@@ -25,7 +25,7 @@ Pick the **narrowest** owning skill. When a request spans lanes, chain rather th
 | Data/ML pipelines or computer-vision systems | `data-ml-pipelines`, `computer-vision` |
 | AI scenarios, datasets, graders, calibration, experiments, and release gates | `ai-evals` |
 | Production AI traces, score monitoring, drift signals, and debugging telemetry | `ai-evals-observability` |
-| Cloud resources, delivery pipelines, incidents, or provider operations | `resources`, `cicd`, `cloud-incidents`, `aws-ops`, `azure-ops`, `gcp-ops` through `cloud` |
+| Cloud resources, delivery pipelines, incidents, or provider operations | `resources`, `cicd`, `cloud-incidents`, `aws-ops`, `azure-ops`, `gcp-ops`, `paas-ops` through `cloud` |
 | Authorized offensive testing | `pentest` and its children (`web-vuln-validation`, `api-pentest`); use `testing` for business-logic and race tests |
 | Defensive security review and threat reduction | `security` through `quality-assurance` |
 | Test strategy, backend suites, frontend E2E, coverage, and flakes | `testing`, `frontend-e2e`, `flake` through `quality-assurance` |
