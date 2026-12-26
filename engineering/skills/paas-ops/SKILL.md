@@ -16,14 +16,13 @@ This child skill owns Vercel, Heroku, and Railway platform operations — deploy
 
 - The request is primarily about Vercel, Heroku, or Railway operations: deploys, env vars, domains, previews, add-ons, logs, or CLI troubleshooting.
 - The parent router [`../cloud/SKILL.md`](../cloud/SKILL.md) selects this child.
-- The work needs this lane's references, scripts, examples, or templates.
+- The work needs this lane's references, examples, or templates.
 - The repo mixes a PaaS provider with a hyperscaler (e.g. Vercel frontend + AWS backend) — this skill owns the PaaS side while `aws-ops`/`azure-ops`/`gcp-ops` own the rest; see [`../cloud-architecture/references/provider-selection.md`](../cloud-architecture/references/provider-selection.md) for how the concerns split.
 
 ## Assets
 
 - `references/vercel-cli-playbook.md`, `references/heroku-cli-playbook.md`, `references/railway-cli-playbook.md` — per-provider CLI operating guides.
 - `references/paas-selection-guide.md` — when a PaaS provider is the right call versus AWS, Azure, or GCP.
-- `scripts/` contains executable helpers owned by this lane.
 - `templates/` contains reusable output or implementation templates for this lane.
 - `examples/` contains sample inputs, outputs, or usage artifacts.
 
