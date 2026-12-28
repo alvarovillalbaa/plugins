@@ -1,5 +1,9 @@
 # Agent Company
 
+<!-- project-family:start -->
+> **Project family:** [Agent Infrastructure](https://github.com/alvarovillalbaa#agent-infrastructure) · **Area:** Agent workflows
+<!-- project-family:end -->
+
 This repository is a company package with department-level plugins and a
 runtime-neutral project installer for Claude, Codex, Cursor, OpenClaw, and other
 agents that read the shared `.agents` standard.

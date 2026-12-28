@@ -1,5 +1,14 @@
 # AFS migration review and source preservation
 
+On 2026-12-28 Alvaro approved the v7 privacy-classifier proposal below. The
+reconciliation incorporates current `main` and applies the proposal with one
+portability correction. The classifier reads the canonical URL from CodeMeta and
+checks its pinned SHA-256 digest before comparing the Git remote. This keeps the
+source boundary independent of runtime origin, environment overrides and altered
+metadata. The November receipts and their approval hold are historical evidence.
+The approval covers the source classifier. Existing client permissions still
+govern Drive, and the final checks use only isolated source and fixtures.
+
 Reviewed migration head: `4cb656d62ebc66191c760a963267be371f778d41`.
 Fresh remote main: `4ae3173eda48bb58e5ed5cc7eebc4fc2eebfdbb9`.
 The isolated migration checkout owns these corrections. Existing primary and

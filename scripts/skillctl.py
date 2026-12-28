@@ -14,7 +14,7 @@ import sys
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 
 try:
     from scripts import component_graph, generate_discovery_catalog, project_installer, runtime_context
@@ -30,6 +30,8 @@ except ImportError:  # Support direct execution and spec-based test imports.
 
 ROOT = Path(__file__).resolve().parents[1]
 CANONICAL_REPO = generate_discovery_catalog.REPOSITORY
+# Pin CodeMeta's canonical URL independently of runtime origin and environment overrides.
+SOURCE_REPOSITORY_URL_SHA256 = "c083ebc408700255b9032ce02cda3ecb265e1d17a4ff40cffd6ef267911813ea"
 RUNTIME_MARKERS = (
     ".codex/skills",
     ".cursor",
@@ -894,13 +896,111 @@ def patch_changed_files(root: Path, base: str, head: str) -> list[str]:
     return [line for line in result.stdout.splitlines() if line.strip()]
 
 
+def owned_source_origins(root: Path) -> set[str]:
+    metadata_path = root / "codemeta.json"
+    if metadata_path.is_symlink() or not metadata_path.is_file():
+        raise ValueError("Missing or unsafe source repository metadata")
+    metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+    url = metadata.get("codeRepository") if isinstance(metadata, dict) else None
+    if not isinstance(url, str) or hashlib.sha256(url.encode()).hexdigest() != SOURCE_REPOSITORY_URL_SHA256:
+        raise ValueError("Source repository URL does not match the package identity")
+    parsed = urlsplit(url)
+    ssh_host = f"git@{parsed.netloc}"
+    origins = (url, f"{ssh_host}:{parsed.path.lstrip('/')}", f"ssh://{ssh_host}{parsed.path}")
+    return {origin + suffix for origin in origins for suffix in ("", ".git")}
+
+
+def classify_owned_source_diff(relative: str, root: Path, base: str, head: str) -> Classification | None:
+    """Classify only committed own-package AFS records and registered Cursor manifests.
+
+    Source exceptions inspect both Git versions, including removed bytes. They
+    never trust runtime aliases, copied tools, or unreadable/missing Git inputs.
+    Other paths retain the existing classifier and its provenance checks.
+    """
+    names = {"BRAIN.md", "GAPS.md", "REFERENCES.md", "SOURCES.md"}
+    parts = Path(relative).parts
+    if Path(relative).is_absolute() or ".." in parts:
+        return None
+    manifests = {f"{department.name}/.cursor-plugin/plugin.json" for department in department_dirs(root)}
+    if relative not in names and relative not in manifests:
+        return None
+    if root.resolve() != ROOT.resolve():
+        return None
+    if is_runtime_path(root) or ".agents" in root.parts or ".agents" in root.resolve().parts:
+        return Classification(relative, "generated-runtime", "runtime copy is not the source owner")
+    try:
+        top = run(["git", "rev-parse", "--show-toplevel"], cwd=root).stdout.strip()
+        origin = run(["git", "config", "--get", "remote.origin.url"], cwd=root).stdout.strip()
+        if Path(top).resolve() != root.resolve() or origin not in owned_source_origins(root):
+            return Classification(relative, "local-private", "source repository provenance does not match canonical owner")
+        lexical = root.resolve() / relative
+        if lexical.is_symlink() or lexical.resolve() != lexical:
+            return Classification(relative, "local-private", "source alias is not an admitted regular path")
+        if lexical.exists() and not lexical.is_file():
+            return Classification(relative, "local-private", "source path is not a regular file")
+    except (SkillctlError, OSError, ValueError, RuntimeError, subprocess.CalledProcessError):
+        return Classification(relative, "local-private", "cannot verify source path identity")
+    blocker = compared_source_blocker(relative, root, base, head, strict_text=True)
+    if blocker:
+        return Classification(relative, "local-private", blocker)
+    return Classification(relative, "upstream-safe", "own-package source; both Git versions inspected")
+
+
+def compared_source_blocker(relative: str, root: Path, base: str, head: str, strict_text: bool = False) -> str | None:
+    """Inspect the bytes exported by both Git endpoints, including removals."""
+    try:
+        seen = False
+        for ref in dict.fromkeys((base, head)):
+            commit = run(["git", "rev-parse", "--verify", "--end-of-options", f"{ref}^{{commit}}"], cwd=root).stdout.strip()
+            if not re.fullmatch(r"[0-9a-f]{40,64}", commit):
+                raise ValueError("Invalid commit identity")
+            entries = run(["git", "ls-tree", "-z", commit, "--", relative], cwd=root).stdout
+            if not entries:
+                continue
+            entry, terminator, remainder = entries.partition("\0")
+            metadata, separator, name = entry.partition("\t")
+            fields = metadata.split()
+            if not terminator or remainder or not separator or name != relative or len(fields) != 3:
+                raise ValueError("Unexpected Git entry")
+            mode, kind, oid = fields
+            if not re.fullmatch(r"[0-9a-f]{40,64}", oid):
+                raise ValueError("Invalid Git object identity")
+            if not strict_text and mode == "160000" and kind == "commit":
+                seen = True  # A gitlink exports its object id, not nested file bytes.
+                continue
+            modes = {"100644", "100755"} if strict_text else {"100644", "100755", "120000"}
+            if mode not in modes or kind != "blob":
+                raise ValueError("Unexpected Git source entry")
+            raw = subprocess.run(["git", "cat-file", "blob", oid], cwd=str(root), check=True, capture_output=True).stdout
+            text = raw.decode("utf-8", errors="strict" if strict_text else "ignore")
+            if strict_text and "\0" in text:
+                raise ValueError("Source Git blob is not readable text")
+            if any(re.search(pattern, text) for pattern in PRIVATE_PATTERNS):
+                return "private signal in compared Git source bytes"
+            seen = True
+        if not seen:
+            raise ValueError("No committed source bytes")
+        return None
+    except (SkillctlError, OSError, ValueError, UnicodeError, RuntimeError, subprocess.CalledProcessError):
+        return "cannot verify compared source Git bytes"
+
+
 def diff_classify(args: argparse.Namespace) -> int:
     root = root_path(args.root)
     files = list(args.file or [])
-    files.extend(git_changed_files(root, args.base, args.head))
+    files.extend(run(["git", "diff", "--no-renames", "--name-only", args.base, args.head], cwd=root).stdout.splitlines())
     files = sorted(dict.fromkeys(files))
 
-    classifications = [classify_path(root / file, root) for file in files]
+    classifications = []
+    for file in files:
+        classification = classify_owned_source_diff(file, root, args.base, args.head)
+        if classification is None:
+            classification = classify_path(root / file, root)
+            if classification.kind in {"upstream-safe", "personalization-template"}:
+                blocker = compared_source_blocker(file, root, args.base, args.head)
+                if blocker:
+                    classification = Classification(file, "local-private", blocker)
+        classifications.append(classification)
     for item in classifications:
         print(f"{item.path}\t{item.kind}\t{item.reason}")
 
