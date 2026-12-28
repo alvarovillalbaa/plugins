@@ -413,12 +413,20 @@ def score_memory_quality(root: Path, text_files: list[Path]) -> Dimension:
         dim.gap("docs/lessons is missing or empty.", "Write lessons after repeated mistakes or non-obvious fixes.")
 
     populated_failure_files = []
-    for name in ("REGRESSIONS.md", "FRICTION.md"):
+    resolved_root = root.resolve()
+    for name in ("REGRESSIONS.md", "FRICTION.md", "GAPS.md"):
         path = root / name
-        if path.exists() and not file_effectively_empty(path):
+        if not path.is_file() or not path.resolve().is_relative_to(resolved_root):
+            continue
+        if not file_effectively_empty(path):
             populated_failure_files.append(name)
-        elif path.exists():
+        else:
             dim.gap(f"{name} exists but appears empty.", f"Populate {name} or remove it to avoid false confidence.")
+    fixes = root / "docs" / "fixes"
+    if fixes.is_dir() and fixes.resolve().is_relative_to(resolved_root):
+        for path in sorted(walk_files(fixes, {".md"})):
+            if path.is_file() and path.resolve().is_relative_to(resolved_root) and not file_effectively_empty(path):
+                populated_failure_files.append(rel(root, path))
     if populated_failure_files:
         dim.add(2, "Populated failure-tracking files: " + ", ".join(populated_failure_files))
 

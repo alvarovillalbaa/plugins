@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+import json
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 from pathlib import Path
@@ -105,6 +107,138 @@ quality_gates:
             with self.subTest(name=name):
                 classification = skillctl.classify_path(self.tmp / name, self.tmp)
                 self.assertEqual(classification.kind, "upstream-safe")
+
+    def test_owned_source_diff_blocks_runtime_roots_and_missing_git(self) -> None:
+        for name in ("BRAIN.md", "GAPS.md", "REFERENCES.md", "SOURCES.md"):
+            with self.subTest(name=name), mock.patch.object(skillctl, "ROOT", self.tmp):
+                result = skillctl.classify_owned_source_diff(name, self.tmp, "missing-base", "missing-head")
+                self.assertEqual(result.kind, "local-private")
+        runtime = self.tmp / ".agents" / "runtime-support"
+        runtime.mkdir(parents=True)
+        with mock.patch.object(skillctl, "ROOT", runtime):
+            result = skillctl.classify_owned_source_diff("SOURCES.md", runtime, "HEAD", "HEAD")
+            self.assertEqual(result.kind, "generated-runtime")
+
+    def test_owned_source_diff_does_not_admit_runtime_alias(self) -> None:
+        runtime = self.tmp / ".cursor" / "cache" / "alias"
+        runtime.parent.mkdir(parents=True)
+        runtime.symlink_to(self.skill / "SKILL.md")
+        with mock.patch.object(skillctl, "ROOT", self.tmp):
+            result = skillctl.classify_owned_source_diff(str(runtime.relative_to(self.tmp)), self.tmp, "HEAD", "HEAD")
+            result = result or skillctl.classify_path(runtime, self.tmp)
+            self.assertEqual(result.kind, "generated-runtime")
+
+    def test_owned_source_diff_rejects_symlinked_afs_record(self) -> None:
+        (self.tmp / "SOURCES.md").symlink_to(self.skill / "SKILL.md")
+        with mock.patch.object(skillctl, "ROOT", self.tmp):
+            result = skillctl.classify_owned_source_diff("SOURCES.md", self.tmp, "HEAD", "HEAD")
+            self.assertEqual(result.kind, "local-private")
+
+    def test_owned_source_diff_scans_deleted_and_committed_git_bytes(self) -> None:
+        def git(*args):
+            return subprocess.check_output(["git", "-C", str(self.tmp), *args], stderr=subprocess.PIPE, text=True).strip()
+        git("init")
+        git("config", "user.name", "Test")
+        git("config", "user.email", "test@example.com")
+        git("config", "commit.gpgsign", "false")
+        git("remote", "add", "origin", "https://github.com/" + skillctl.CANONICAL_REPO + ".git")
+        shutil.copyfile(ROOT / "codemeta.json", self.tmp / "codemeta.json")
+        (self.tmp / "BRAIN.md").write_text("Public historical source\n")
+        (self.tmp / "SOURCES.md").write_text("api" + "_key: " + "x" * 24)
+        git("add", "BRAIN.md", "SOURCES.md")
+        git("commit", "-m", "synthetic source baseline")
+        base = git("rev-parse", "HEAD")
+        (self.tmp / "BRAIN.md").unlink()
+        (self.tmp / "SOURCES.md").unlink()
+        git("add", "-u")
+        git("commit", "-m", "synthetic removed source bytes")
+        head = git("rev-parse", "HEAD")
+        (self.tmp / "SOURCES.md").write_text("Public working copy\n")
+        with mock.patch.object(skillctl, "ROOT", self.tmp):
+            self.assertEqual(skillctl.classify_owned_source_diff("BRAIN.md", self.tmp, base, head).kind, "upstream-safe")
+            self.assertEqual(skillctl.classify_owned_source_diff("SOURCES.md", self.tmp, base, head).kind, "local-private")
+        (self.tmp / "SOURCES.md").write_text("api" + "_key: " + "x" * 24)
+        git("add", "SOURCES.md")
+        git("commit", "-m", "synthetic private committed head")
+        private_head = git("rev-parse", "HEAD")
+        (self.tmp / "SOURCES.md").write_text("Public working copy\n")
+        with mock.patch.object(skillctl, "ROOT", self.tmp):
+            self.assertEqual(skillctl.classify_owned_source_diff("SOURCES.md", self.tmp, head, private_head).kind, "local-private")
+
+    def test_diff_classifier_inspects_both_rename_endpoints(self) -> None:
+        for old_name in ("BRAIN.md", "README.md"):
+            with self.subTest(old_name=old_name):
+                root = self.tmp / old_name.removesuffix(".md")
+                root.mkdir()
+                def git(*args):
+                    return subprocess.check_output(["git", "-C", str(root), *args], stderr=subprocess.PIPE, text=True).strip()
+                git("init")
+                git("config", "user.name", "Test")
+                git("config", "user.email", "test@example.com")
+                git("config", "commit.gpgsign", "false")
+                git("config", "diff.renames", "true")
+                git("remote", "add", "origin", "https://github.com/" + skillctl.CANONICAL_REPO + ".git")
+                shutil.copyfile(ROOT / "codemeta.json", root / "codemeta.json")
+                body = "Public source line\n" * 100
+                (root / old_name).write_text(body + "api" + "_key: " + "x" * 24)
+                git("add", old_name)
+                git("commit", "-m", "synthetic private rename source")
+                base = git("rev-parse", "HEAD")
+                git("mv", old_name, "SOURCES.md")
+                (root / "SOURCES.md").write_text(body)
+                git("add", "SOURCES.md")
+                git("commit", "-m", "synthetic renamed public destination")
+                head = git("rev-parse", "HEAD")
+                self.assertTrue(git("diff", "--name-status", base, head).startswith("R"))
+                args = skillctl.argparse.Namespace(root=str(root), file=[], base=base, head=head, fail_on_private=True)
+                with mock.patch.object(skillctl, "ROOT", root), mock.patch("sys.stdout"), mock.patch("sys.stderr"):
+                    self.assertEqual(skillctl.diff_classify(args), 1)
+
+    def test_copied_source_tool_requires_canonical_repository_provenance(self) -> None:
+        def git(*args):
+            return subprocess.check_output(["git", "-C", str(self.tmp), *args], stderr=subprocess.PIPE, text=True).strip()
+        git("init")
+        git("config", "user.name", "Test")
+        git("config", "user.email", "test@example.com")
+        git("config", "commit.gpgsign", "false")
+        (self.tmp / "SOURCES.md").write_text("Unrelated project source record\n")
+        git("add", "SOURCES.md")
+        git("commit", "-m", "synthetic unrelated project")
+        shutil.copyfile(ROOT / "codemeta.json", self.tmp / "codemeta.json")
+        for origin in (None, "https://github.com/other/project.git"):
+            if origin:
+                git("remote", "add", "origin", origin)
+            with self.subTest(origin=origin), mock.patch.object(skillctl, "ROOT", self.tmp):
+                result = skillctl.classify_owned_source_diff("SOURCES.md", self.tmp, "HEAD", "HEAD")
+                self.assertEqual(result.kind, "local-private")
+
+    def test_copied_cli_startup_does_not_trust_derived_repository_identity(self) -> None:
+        root = self.tmp / "copied-source"
+        scripts = root / "scripts"
+        scripts.mkdir(parents=True)
+        for name in ("skillctl.py", "generate_discovery_catalog.py", "component_graph.py", "project_installer.py", "runtime_context.py"):
+            (scripts / name).write_bytes((Path(skillctl.__file__).parent / name).read_bytes())
+        def git(*args):
+            return subprocess.check_output(["git", "-C", str(root), *args], stderr=subprocess.PIPE, text=True).strip()
+        git("init")
+        git("config", "user.name", "Test")
+        git("config", "user.email", "test@example.com")
+        git("config", "commit.gpgsign", "false")
+        git("remote", "add", "origin", "https://github.com/other/project.git")
+        (root / "SOURCES.md").write_text("Unrelated project source record\n")
+        git("add", "SOURCES.md")
+        git("commit", "-m", "synthetic unrelated copied CLI")
+        repo_metadata = (ROOT / "codemeta.json").read_text(encoding="utf-8")
+        alternate_metadata = json.dumps({"codeRepository": "https://github.com/other/project"})
+        for metadata in (None, repo_metadata, alternate_metadata):
+            with self.subTest(metadata_present=metadata is not None, repo_scope=metadata == repo_metadata):
+                if metadata is not None:
+                    (root / "codemeta.json").write_text(metadata, encoding="utf-8")
+                result = subprocess.run([sys.executable, "-B", "-E", str(scripts / "skillctl.py"),
+                                         "diff-classify", "--root", str(root), "--base", "HEAD", "--head", "HEAD",
+                                         "--file", "SOURCES.md", "--fail-on-private"], cwd=root, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertIn("SOURCES.md\tlocal-private\t", result.stdout)
 
     def test_render_overlays_replaces_known_placeholders(self) -> None:
         template = self.skill / "left-to-personalize" / "voice.md"

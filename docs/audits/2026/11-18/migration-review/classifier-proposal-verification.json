@@ -1,0 +1,501 @@
+{
+  "at": "2026-11-18T19:06:18.703289+00:00",
+  "proposal_applied": false,
+  "active_script_sha256": "745b7df1b4becd8d82cd2db067d186511ff5ad51437c2f7083add6536e85e0ba",
+  "proposed_script_sha256": "551d8b3e9a18ceb2efd09935fe9836a9dcf3ba36d3da3558b36351a58a1e9079",
+  "patch_sha256": "cfc8b30d9a836617753ba5c1e0f2b9dfd059e102eda755101ba81ae0a3fe42ef",
+  "synthetic_cases": [
+    {
+      "root_kind": "owned-source",
+      "path": "REFERENCES.md",
+      "expected": "upstream-safe",
+      "observed": "upstream-safe"
+    },
+    {
+      "root_kind": "owned-source",
+      "path": "REFERENCES.md",
+      "expected": "local-private",
+      "observed": "local-private"
+    },
+    {
+      "root_kind": "other-project-or-runtime",
+      "path": "REFERENCES.md",
+      "expected": "local-private",
+      "observed": "local-private"
+    },
+    {
+      "root_kind": "owned-source",
+      "path": "GAPS.md",
+      "expected": "upstream-safe",
+      "observed": "upstream-safe"
+    },
+    {
+      "root_kind": "owned-source",
+      "path": "GAPS.md",
+      "expected": "local-private",
+      "observed": "local-private"
+    },
+    {
+      "root_kind": "other-project-or-runtime",
+      "path": "GAPS.md",
+      "expected": "local-private",
+      "observed": "local-private"
+    },
+    {
+      "root_kind": "owned-source",
+      "path": "BRAIN.md",
+      "expected": "upstream-safe",
+      "observed": "upstream-safe"
+    },
+    {
+      "root_kind": "owned-source",
+      "path": "BRAIN.md",
+      "expected": "local-private",
+      "observed": "local-private"
+    },
+    {
+      "root_kind": "other-project-or-runtime",
+      "path": "BRAIN.md",
+      "expected": "local-private",
+      "observed": "local-private"
+    },
+    {
+      "root_kind": "owned-source",
+      "path": "SOURCES.md",
+      "expected": "upstream-safe",
+      "observed": "upstream-safe"
+    },
+    {
+      "root_kind": "owned-source",
+      "path": "SOURCES.md",
+      "expected": "local-private",
+      "observed": "local-private"
+    },
+    {
+      "root_kind": "other-project-or-runtime",
+      "path": "SOURCES.md",
+      "expected": "local-private",
+      "observed": "local-private"
+    },
+    {
+      "root_kind": "owned-source",
+      "path": "system/profile.yaml",
+      "expected": "upstream-safe",
+      "observed": "upstream-safe"
+    },
+    {
+      "root_kind": "owned-source",
+      "path": "system/.claude-plugin/plugin.json",
+      "expected": "upstream-safe",
+      "observed": "upstream-safe"
+    },
+    {
+      "root_kind": "owned-source",
+      "path": "system/.cursor-plugin/plugin.json",
+      "expected": "upstream-safe",
+      "observed": "upstream-safe"
+    },
+    {
+      "root_kind": "owned-source",
+      "path": "system/.cursor-plugin/plugin.json",
+      "expected": "local-private",
+      "observed": "local-private"
+    },
+    {
+      "root_kind": "owned-source",
+      "path": "engineering/profile.yaml",
+      "expected": "upstream-safe",
+      "observed": "upstream-safe"
+    },
+    {
+      "root_kind": "owned-source",
+      "path": "engineering/.claude-plugin/plugin.json",
+      "expected": "upstream-safe",
+      "observed": "upstream-safe"
+    },
+    {
+      "root_kind": "owned-source",
+      "path": "engineering/.cursor-plugin/plugin.json",
+      "expected": "upstream-safe",
+      "observed": "upstream-safe"
+    },
+    {
+      "root_kind": "owned-source",
+      "path": "engineering/.cursor-plugin/plugin.json",
+      "expected": "local-private",
+      "observed": "local-private"
+    },
+    {
+      "root_kind": "owned-source",
+      "path": ".cursor/cache/plugin.json",
+      "expected": "generated-runtime",
+      "observed": "generated-runtime"
+    },
+    {
+      "root_kind": "owned-source",
+      "path": ".codex/skills/example/SKILL.md",
+      "expected": "generated-runtime",
+      "observed": "generated-runtime"
+    },
+    {
+      "root_kind": "owned-source",
+      "path": ".claude/plugins/cache/file.md",
+      "expected": "generated-runtime",
+      "observed": "generated-runtime"
+    },
+    {
+      "root_kind": "owned-source",
+      "path": "unregistered/.cursor-plugin/plugin.json",
+      "expected": "generated-runtime",
+      "observed": "generated-runtime"
+    },
+    {
+      "root_kind": "owned-source",
+      "path": ".user/context.md",
+      "expected": "local-private",
+      "observed": "local-private"
+    },
+    {
+      "root_kind": "other-project-or-runtime",
+      "path": "SOURCES.md",
+      "expected": "generated-runtime",
+      "observed": "generated-runtime"
+    }
+  ],
+  "actual_reviewed_source_changes": [
+    {
+      "path": ".claude-plugin/marketplace.json",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": ".gitignore",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "AGENTS.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "BRAIN.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "GAPS.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "REFERENCES.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "SOURCES.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "catalog.json",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "component-graph.json",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/06-22/skills/skill-plugin-maintenance.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/06-26/skills/commands-agents-audit.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/06-26/skills/memory-brain-auto-improve-code-documentation-conflicts.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/06-26/skills/second-brain-ingestion-hardening.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/06-26/skills/skill-preference-sweep.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/06-29/skills/skill-plugin-maintenance.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/10-10/afs-contract.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/10-10/afs-hosted-ci.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/11-18/migration-review/README.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/11-18/migration-review/accepted-checks.json",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/11-18/migration-review/baseline-regressions.json",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/11-18/migration-review/contract-suite.json",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/11-18/migration-review/final-verification.json",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/11-18/migration-review/post-routing-checks.json",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/11-18/migration-review/static-checks.json",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/logs/2026/10-10/changes.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/logs/2026/11-18/changes.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/results/2026/10-10/audit-path-map.json",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "engineering/.claude-plugin/plugin.json",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "engineering/.codex-plugin/plugin.json",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "engineering/.cursor-plugin/plugin.json",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "engineering/profile.yaml",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "engineering/rules/defaults.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "engineering/skills/agent-harness/references/harness-engineering.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "engineering/skills/agent-harness/references/learning-promotion.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "engineering/skills/code-documentation/SKILL.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "engineering/skills/code-documentation/references/one-off-docs.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "engineering/skills/code-documentation/references/writing-standards.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "engineering/skills/code-documentation/scripts/find-docs.sh",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "engineering/skills/code-documentation/templates/adr.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "engineering/skills/code-documentation/templates/runbook.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "engineering/skills/paas-ops/SKILL.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "llms-full.txt",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "references/docs/afs-profile.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "references/docs/promotion-matrix.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "system/.claude-plugin/plugin.json",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "system/.codex-plugin/plugin.json",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "system/.cursor-plugin/plugin.json",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "system/commands/compile-raw.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "system/commands/ingest.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "system/profile.yaml",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "system/skills/brain/README.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "system/skills/brain/SKILL.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "system/skills/brain/agents/openai.yaml",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "system/skills/brain/references/brain_contract.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "system/skills/brain/references/obsidian_adapter.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "system/skills/brain/references/operational_modes.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "system/skills/brain/references/page_model.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "system/skills/ingestion/SKILL.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "system/skills/ingestion/references/ingest_sources.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "system/skills/ingestion/references/wiki_compiler.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "system/skills/ingestion/scripts/brain_inventory.py",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "system/skills/ingestion/scripts/prepare_web_capture.py",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "system/skills/ingestion/scripts/test_brain_inventory.py",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "system/skills/ingestion/scripts/test_ingest_preservation.py",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    }
+  ],
+  "active_script_and_tests_unchanged": true,
+  "method": "Candidate executed only as an isolated in-memory module; synthetic fixtures removed. Actual CLI still enforces its unchanged publication gate.",
+  "rejected_patch_storage": {
+    "encoding": "base64",
+    "bytes": 4611,
+    "content": "LS0tIGEvc2NyaXB0cy9za2lsbGN0bC5weQorKysgYi9zY3JpcHRzL3NraWxsY3RsLnB5CkBAIC04Myw2ICs4Myw3IEBACiApCiBFWFRFUk5BTF9TS0lMTF9SRVFVSVJFRF9GSUVMRFMgPSB7Im93bmVyIiwgInJlcG8iLCAicmVmIiwgInBhdGgiLCAiaW5zdGFsbF9uYW1lIiwgImhvbWVwYWdlIiwgImRvbWFpbiJ9CiBFWFRFUk5BTF9TT1VSQ0VfUkVRVUlSRURfRklFTERTID0geyJvd25lciIsICJyZXBvIiwgInJlZiIsICJob21lcGFnZSIsICJkb21haW4ifQorQ0FOT05JQ0FMX0FGU19TT1VSQ0VfRklMRVMgPSB7IkJSQUlOLm1kIiwgIkdBUFMubWQiLCAiUkVGRVJFTkNFUy5tZCIsICJTT1VSQ0VTLm1kIn0KIFJPT1RfQUxMT1dFRF9QQVRURVJOUyA9ICgKICAgICAiLmNsYXVkZS1wbHVnaW4vKioiLAogICAgICIuZ2l0aHViL3dvcmtmbG93cy8qKiIsCkBAIC03NjMsMTQgKzc2NCwxOCBAQAogCiBkZWYgY2xhc3NpZnlfcGF0aChwYXRoOiBQYXRoLCByb290OiBQYXRoKSAtPiBDbGFzc2lmaWNhdGlvbjoKICAgICBwYXRoID0gcGF0aC5leHBhbmR1c2VyKCkKLSAgICBpZiBpc19ydW50aW1lX3BhdGgocGF0aCk6Ci0gICAgICAgIHJldHVybiBDbGFzc2lmaWNhdGlvbihwYXRoLmFzX3Bvc2l4KCksICJnZW5lcmF0ZWQtcnVudGltZSIsICJydW50aW1lIGluc3RhbGwgb3IgY2FjaGUgcGF0aCIpCi0KICAgICByZXNvbHZlZCA9IHBhdGgucmVzb2x2ZSgpIGlmIHBhdGguZXhpc3RzKCkgZWxzZSAocm9vdCAvIHBhdGgpLnJlc29sdmUoKQogICAgIHJvb3RfcmVsID0gcmVsYXRpdmVfdG9fcm9vdChyZXNvbHZlZCwgcm9vdCkKKyAgICBzb3VyY2Vfb3duZXIgPSByb290LnJlc29sdmUoKSA9PSBST09ULnJlc29sdmUoKSBhbmQgbm90IGlzX3J1bnRpbWVfcGF0aChyb290KQorICAgIGN1cnNvcl9tYW5pZmVzdCA9IHNvdXJjZV9vd25lciBhbmQgcm9vdF9yZWwgaW4geworICAgICAgICBmIntkZXBhcnRtZW50Lm5hbWV9Ly5jdXJzb3ItcGx1Z2luL3BsdWdpbi5qc29uIiBmb3IgZGVwYXJ0bWVudCBpbiBkZXBhcnRtZW50X2RpcnMocm9vdCkKKyAgICB9CisgICAgaWYgaXNfcnVudGltZV9wYXRoKHBhdGgpIGFuZCBub3QgY3Vyc29yX21hbmlmZXN0OgorICAgICAgICByZXR1cm4gQ2xhc3NpZmljYXRpb24ocGF0aC5hc19wb3NpeCgpLCAiZ2VuZXJhdGVkLXJ1bnRpbWUiLCAicnVudGltZSBpbnN0YWxsIG9yIGNhY2hlIHBhdGgiKQorCiAgICAgaWYgbWF0Y2hlc19hbnkocm9vdF9yZWwsIGxpc3QoTE9DQUxfT05MWV9QQVRURVJOUykpOgogICAgICAgICByZXR1cm4gQ2xhc3NpZmljYXRpb24ocm9vdF9yZWwsICJsb2NhbC1wcml2YXRlIiwgIm1hdGNoZXMgbG9jYWwtb25seSBwYXRoIikKLSAgICBpZiBtYXRjaGVzX2FueShyb290X3JlbCwgbGlzdChST09UX0FMTE9XRURfUEFUVEVSTlMpKToKKyAgICBpZiBtYXRjaGVzX2FueShyb290X3JlbCwgbGlzdChST09UX0FMTE9XRURfUEFUVEVSTlMpKSBvciAoc291cmNlX293bmVyIGFuZCByb290X3JlbCBpbiBDQU5PTklDQUxfQUZTX1NPVVJDRV9GSUxFUyk6CiAgICAgICAgIGlmIGhhc19wcml2YXRlX3NpZ25hbChyZXNvbHZlZCk6CiAgICAgICAgICAgICByZXR1cm4gQ2xhc3NpZmljYXRpb24ocm9vdF9yZWwsICJsb2NhbC1wcml2YXRlIiwgImxpa2VseSBzZWNyZXQgb3IgcHJpdmF0ZSBkYXRhIikKICAgICAgICAgcmV0dXJuIENsYXNzaWZpY2F0aW9uKHJvb3RfcmVsLCAidXBzdHJlYW0tc2FmZSIsICJhbGxvd2VkIHJlcG8gc291cmNlIHBhdGgiKQotLS0gYS9zY3JpcHRzL3Rlc3RzL3Rlc3Rfc2tpbGxjdGwucHkKKysrIGIvc2NyaXB0cy90ZXN0cy90ZXN0X3NraWxsY3RsLnB5CkBAIC01LDYgKzUsNyBAQAogaW1wb3J0IHN5cwogaW1wb3J0IHRlbXBmaWxlCiBpbXBvcnQgdW5pdHRlc3QKK2Zyb20gdW5pdHRlc3QgaW1wb3J0IG1vY2sKIGZyb20gY29udGV4dGxpYiBpbXBvcnQgcmVkaXJlY3Rfc3RkZXJyLCByZWRpcmVjdF9zdGRvdXQKIGZyb20gaW8gaW1wb3J0IFN0cmluZ0lPCiBmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKQEAgLTEwNiw2ICsxMDcsNDEgQEAKICAgICAgICAgICAgICAgICBjbGFzc2lmaWNhdGlvbiA9IHNraWxsY3RsLmNsYXNzaWZ5X3BhdGgoc2VsZi50bXAgLyBuYW1lLCBzZWxmLnRtcCkKICAgICAgICAgICAgICAgICBzZWxmLmFzc2VydEVxdWFsKGNsYXNzaWZpY2F0aW9uLmtpbmQsICJ1cHN0cmVhbS1zYWZlIikKIAorICAgIGRlZiB0ZXN0X293bmVkX2Fmc19yZWNvcmRzX2tlZXBfcHJpdmF0ZV9zaWduYWxfY2hlY2tzKHNlbGYpIC0+IE5vbmU6CisgICAgICAgIGZvciBuYW1lIGluICgiQlJBSU4ubWQiLCAiR0FQUy5tZCIsICJSRUZFUkVOQ0VTLm1kIiwgIlNPVVJDRVMubWQiKToKKyAgICAgICAgICAgIHdpdGggc2VsZi5zdWJUZXN0KG5hbWU9bmFtZSksIG1vY2sucGF0Y2gub2JqZWN0KHNraWxsY3RsLCAiUk9PVCIsIHNlbGYudG1wKToKKyAgICAgICAgICAgICAgICBwYXRoID0gc2VsZi50bXAgLyBuYW1lCisgICAgICAgICAgICAgICAgcGF0aC53cml0ZV90ZXh0KCJQdWJsaWMgc291cmNlIGNvbnRyYWN0XG4iLCBlbmNvZGluZz0idXRmLTgiKQorICAgICAgICAgICAgICAgIHNlbGYuYXNzZXJ0RXF1YWwoc2tpbGxjdGwuY2xhc3NpZnlfcGF0aChwYXRoLCBzZWxmLnRtcCkua2luZCwgInVwc3RyZWFtLXNhZmUiKQorICAgICAgICAgICAgICAgIHBhdGgud3JpdGVfdGV4dCgiYXBpIiArICJfa2V5OiAiICsgIngiICogMjQsIGVuY29kaW5nPSJ1dGYtOCIpCisgICAgICAgICAgICAgICAgc2VsZi5hc3NlcnRFcXVhbChza2lsbGN0bC5jbGFzc2lmeV9wYXRoKHBhdGgsIHNlbGYudG1wKS5raW5kLCAibG9jYWwtcHJpdmF0ZSIpCisKKyAgICBkZWYgdGVzdF9wcm9qZWN0X2Fmc19yZWNvcmRzX3JlbWFpbl9wcml2YXRlX3dpdGhvdXRfc291cmNlX293bmVyc2hpcChzZWxmKSAtPiBOb25lOgorICAgICAgICBmb3IgbmFtZSBpbiAoIkJSQUlOLm1kIiwgIkdBUFMubWQiLCAiUkVGRVJFTkNFUy5tZCIsICJTT1VSQ0VTLm1kIik6CisgICAgICAgICAgICB3aXRoIHNlbGYuc3ViVGVzdChuYW1lPW5hbWUpOgorICAgICAgICAgICAgICAgIHBhdGggPSBzZWxmLnRtcCAvIG5hbWUKKyAgICAgICAgICAgICAgICBwYXRoLndyaXRlX3RleHQoIlByb2plY3Qtb25seSBjb250ZXh0XG4iLCBlbmNvZGluZz0idXRmLTgiKQorICAgICAgICAgICAgICAgIHNlbGYuYXNzZXJ0RXF1YWwoc2tpbGxjdGwuY2xhc3NpZnlfcGF0aChwYXRoLCBzZWxmLnRtcCkua2luZCwgImxvY2FsLXByaXZhdGUiKQorCisgICAgZGVmIHRlc3RfcmVnaXN0ZXJlZF9jdXJzb3JfbWFuaWZlc3Rfa2VlcHNfY29udGVudF9hbmRfcnVudGltZV9nYXRlcyhzZWxmKSAtPiBOb25lOgorICAgICAgICBkZXBhcnRtZW50ID0gc2VsZi50bXAgLyAiZW5naW5lZXJpbmciCisgICAgICAgIChkZXBhcnRtZW50IC8gInByb2ZpbGUueWFtbCIpLndyaXRlX3RleHQoInNsdWc6IGVuZ2luZWVyaW5nXG4iLCBlbmNvZGluZz0idXRmLTgiKQorICAgICAgICBjbGF1ZGUgPSBkZXBhcnRtZW50IC8gIi5jbGF1ZGUtcGx1Z2luIgorICAgICAgICBjbGF1ZGUubWtkaXIoZXhpc3Rfb2s9VHJ1ZSkKKyAgICAgICAgKGNsYXVkZSAvICJwbHVnaW4uanNvbiIpLndyaXRlX3RleHQoInt9IiwgZW5jb2Rpbmc9InV0Zi04IikKKyAgICAgICAgY3Vyc29yID0gZGVwYXJ0bWVudCAvICIuY3Vyc29yLXBsdWdpbiIKKyAgICAgICAgY3Vyc29yLm1rZGlyKGV4aXN0X29rPVRydWUpCisgICAgICAgIG1hbmlmZXN0ID0gY3Vyc29yIC8gInBsdWdpbi5qc29uIgorICAgICAgICBtYW5pZmVzdC53cml0ZV90ZXh0KCJ7fSIsIGVuY29kaW5nPSJ1dGYtOCIpCisgICAgICAgIHdpdGggbW9jay5wYXRjaC5vYmplY3Qoc2tpbGxjdGwsICJST09UIiwgc2VsZi50bXApOgorICAgICAgICAgICAgc2VsZi5hc3NlcnRFcXVhbChza2lsbGN0bC5jbGFzc2lmeV9wYXRoKG1hbmlmZXN0LCBzZWxmLnRtcCkua2luZCwgInVwc3RyZWFtLXNhZmUiKQorICAgICAgICAgICAgbWFuaWZlc3Qud3JpdGVfdGV4dCgiYXBpIiArICJfa2V5OiAiICsgIngiICogMjQsIGVuY29kaW5nPSJ1dGYtOCIpCisgICAgICAgICAgICBzZWxmLmFzc2VydEVxdWFsKHNraWxsY3RsLmNsYXNzaWZ5X3BhdGgobWFuaWZlc3QsIHNlbGYudG1wKS5raW5kLCAibG9jYWwtcHJpdmF0ZSIpCisgICAgICAgICAgICBydW50aW1lID0gc2VsZi50bXAgLyAiLmN1cnNvciIgLyAiY2FjaGUiIC8gInBsdWdpbi5qc29uIgorICAgICAgICAgICAgcnVudGltZS5wYXJlbnQubWtkaXIocGFyZW50cz1UcnVlKQorICAgICAgICAgICAgcnVudGltZS53cml0ZV90ZXh0KCJ7fSIsIGVuY29kaW5nPSJ1dGYtOCIpCisgICAgICAgICAgICBzZWxmLmFzc2VydEVxdWFsKHNraWxsY3RsLmNsYXNzaWZ5X3BhdGgocnVudGltZSwgc2VsZi50bXApLmtpbmQsICJnZW5lcmF0ZWQtcnVudGltZSIpCisKICAgICBkZWYgdGVzdF9yZW5kZXJfb3ZlcmxheXNfcmVwbGFjZXNfa25vd25fcGxhY2Vob2xkZXJzKHNlbGYpIC0+IE5vbmU6CiAgICAgICAgIHRlbXBsYXRlID0gc2VsZi5za2lsbCAvICJsZWZ0LXRvLXBlcnNvbmFsaXplIiAvICJ2b2ljZS5tZCIKICAgICAgICAgdmFsdWVzID0gc2VsZi50bXAgLyAidmFsdWVzLnltbCIK",
+    "original_git_commit": "8e7248e",
+    "purpose": "Retain exact rejected patch bytes without treating unified-diff context blanks as Markdown whitespace."
+  }
+}

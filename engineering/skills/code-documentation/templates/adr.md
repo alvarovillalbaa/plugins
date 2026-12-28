@@ -1,7 +1,10 @@
 # Architecture Decision Record Template
 
-File location: the AFS audit surface, named `adr-[kebab-case-title].md`. Ask `use-afs` for the path.
-Or inline in the relevant `services/[name]/ARCHITECTURE.md` under an "Decisions" section.
+File location: the repository's living `decisions/` owner, named
+`adr-[kebab-case-title].md`, linked from the closest owner `README.md`.
+Resolve the owner's path through `use-afs` and the repository profile.
+Historical audit evidence and architecture guides link to this record rather
+than defining additional decision owners or copying it inline.
 
 ADR numbering is optional — use it if your team maintains an ADR index.
 

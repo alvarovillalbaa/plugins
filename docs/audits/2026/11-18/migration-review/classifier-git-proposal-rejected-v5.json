@@ -1,0 +1,9 @@
+{
+  "at": "2026-11-18T19:40:21.871627+00:00",
+  "proposal_applied": false,
+  "rejected_patch_sha256": "bdaa05f489638a262e29464b5e99a15f0b43f69c212370dfb46b23678c27b561",
+  "unit_methods_run": 6,
+  "unit_errors": 6,
+  "failure": "new repository-provenance probes did not catch subprocess.CalledProcessError for missing Git/origin; candidate not accepted or applied",
+  "active_classifier_unchanged": true
+}

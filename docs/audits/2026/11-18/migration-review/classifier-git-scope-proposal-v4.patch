@@ -1,0 +1,176 @@
+--- a/scripts/skillctl.py
++++ b/scripts/skillctl.py
+@@ -896,0 +897,71 @@
++def classify_owned_source_diff(relative: str, root: Path, base: str, head: str) -> Classification | None:
++    """Classify only committed own-package AFS records and registered Cursor manifests.
++
++    Source exceptions inspect both Git versions, including removed bytes. They
++    never trust runtime aliases, copied tools, or unreadable/missing Git inputs.
++    Other paths retain the existing classifier and its provenance checks.
++    """
++    names = {"BRAIN.md", "GAPS.md", "REFERENCES.md", "SOURCES.md"}
++    parts = Path(relative).parts
++    if Path(relative).is_absolute() or ".." in parts:
++        return None
++    manifests = {f"{department.name}/.cursor-plugin/plugin.json" for department in department_dirs(root)}
++    if relative not in names and relative not in manifests:
++        return None
++    if root.resolve() != ROOT.resolve():
++        return None
++    if is_runtime_path(root) or ".agents" in root.parts or ".agents" in root.resolve().parts:
++        return Classification(relative, "generated-runtime", "runtime copy is not the source owner")
++    try:
++        lexical = root.resolve() / relative
++        if lexical.is_symlink() or lexical.resolve() != lexical:
++            return Classification(relative, "local-private", "source alias is not an admitted regular path")
++        if lexical.exists() and not lexical.is_file():
++            return Classification(relative, "local-private", "source path is not a regular file")
++    except (OSError, ValueError, RuntimeError):
++        return Classification(relative, "local-private", "cannot verify source path identity")
++    blocker = compared_source_blocker(relative, root, base, head, strict_text=True)
++    if blocker:
++        return Classification(relative, "local-private", blocker)
++    return Classification(relative, "upstream-safe", "own-package source; both Git versions inspected")
++
++
++def compared_source_blocker(relative: str, root: Path, base: str, head: str, strict_text: bool = False) -> str | None:
++    """Inspect the bytes exported by both Git endpoints, including removals."""
++    try:
++        seen = False
++        for ref in dict.fromkeys((base, head)):
++            commit = run(["git", "rev-parse", "--verify", "--end-of-options", f"{ref}^{{commit}}"], cwd=root).stdout.strip()
++            if not re.fullmatch(r"[0-9a-f]{40,64}", commit):
++                raise ValueError("Invalid commit identity")
++            entries = run(["git", "ls-tree", "-z", commit, "--", relative], cwd=root).stdout
++            if not entries:
++                continue
++            entry, terminator, remainder = entries.partition("\0")
++            metadata, separator, name = entry.partition("\t")
++            fields = metadata.split()
++            if not terminator or remainder or not separator or name != relative or len(fields) != 3:
++                raise ValueError("Unexpected Git entry")
++            mode, kind, oid = fields
++            if not re.fullmatch(r"[0-9a-f]{40,64}", oid):
++                raise ValueError("Invalid Git object identity")
++            if not strict_text and mode == "160000" and kind == "commit":
++                seen = True  # A gitlink exports its object id, not nested file bytes.
++                continue
++            modes = {"100644", "100755"} if strict_text else {"100644", "100755", "120000"}
++            if mode not in modes or kind != "blob":
++                raise ValueError("Unexpected Git source entry")
++            raw = subprocess.run(["git", "cat-file", "blob", oid], cwd=str(root), check=True, capture_output=True).stdout
++            text = raw.decode("utf-8", errors="strict" if strict_text else "ignore")
++            if strict_text and "\0" in text:
++                raise ValueError("Source Git blob is not readable text")
++            if any(re.search(pattern, text) for pattern in PRIVATE_PATTERNS):
++                return "private signal in compared Git source bytes"
++            seen = True
++        if not seen:
++            raise ValueError("No committed source bytes")
++        return None
++    except (SkillctlError, OSError, ValueError, UnicodeError, RuntimeError, subprocess.CalledProcessError):
++        return "cannot verify compared source Git bytes"
++
++
+@@ -900 +971 @@
+-    files.extend(git_changed_files(root, args.base, args.head))
++    files.extend(run(["git", "diff", "--no-renames", "--name-only", args.base, args.head], cwd=root).stdout.splitlines())
+@@ -903 +974,10 @@
+-    classifications = [classify_path(root / file, root) for file in files]
++    classifications = []
++    for file in files:
++        classification = classify_owned_source_diff(file, root, args.base, args.head)
++        if classification is None:
++            classification = classify_path(root / file, root)
++            if classification.kind in {"upstream-safe", "personalization-template"}:
++                blocker = compared_source_blocker(file, root, args.base, args.head)
++                if blocker:
++                    classification = Classification(file, "local-private", blocker)
++        classifications.append(classification)
+--- a/scripts/tests/test_skillctl.py
++++ b/scripts/tests/test_skillctl.py
+@@ -7,0 +8 @@
++from unittest import mock
+@@ -108,0 +110,82 @@
++    def test_owned_source_diff_blocks_runtime_roots_and_missing_git(self) -> None:
++        for name in ("BRAIN.md", "GAPS.md", "REFERENCES.md", "SOURCES.md"):
++            with self.subTest(name=name), mock.patch.object(skillctl, "ROOT", self.tmp):
++                result = skillctl.classify_owned_source_diff(name, self.tmp, "missing-base", "missing-head")
++                self.assertEqual(result.kind, "local-private")
++        runtime = self.tmp / ".agents" / "runtime-support"
++        runtime.mkdir(parents=True)
++        with mock.patch.object(skillctl, "ROOT", runtime):
++            result = skillctl.classify_owned_source_diff("SOURCES.md", runtime, "HEAD", "HEAD")
++            self.assertEqual(result.kind, "generated-runtime")
++
++    def test_owned_source_diff_does_not_admit_runtime_alias(self) -> None:
++        runtime = self.tmp / ".cursor" / "cache" / "alias"
++        runtime.parent.mkdir(parents=True)
++        runtime.symlink_to(self.skill / "SKILL.md")
++        with mock.patch.object(skillctl, "ROOT", self.tmp):
++            result = skillctl.classify_owned_source_diff(str(runtime.relative_to(self.tmp)), self.tmp, "HEAD", "HEAD")
++            result = result or skillctl.classify_path(runtime, self.tmp)
++            self.assertEqual(result.kind, "generated-runtime")
++
++    def test_owned_source_diff_rejects_symlinked_afs_record(self) -> None:
++        (self.tmp / "SOURCES.md").symlink_to(self.skill / "SKILL.md")
++        with mock.patch.object(skillctl, "ROOT", self.tmp):
++            result = skillctl.classify_owned_source_diff("SOURCES.md", self.tmp, "HEAD", "HEAD")
++            self.assertEqual(result.kind, "local-private")
++
++    def test_owned_source_diff_scans_deleted_and_committed_git_bytes(self) -> None:
++        def git(*args):
++            return subprocess.check_output(["git", "-C", str(self.tmp), *args], stderr=subprocess.PIPE, text=True).strip()
++        git("init")
++        git("config", "user.name", "Test")
++        git("config", "user.email", "test@example.com")
++        git("config", "commit.gpgsign", "false")
++        (self.tmp / "BRAIN.md").write_text("Public historical source\n")
++        (self.tmp / "SOURCES.md").write_text("api" + "_key: " + "x" * 24)
++        git("add", "BRAIN.md", "SOURCES.md")
++        git("commit", "-m", "synthetic source baseline")
++        base = git("rev-parse", "HEAD")
++        (self.tmp / "BRAIN.md").unlink()
++        (self.tmp / "SOURCES.md").unlink()
++        git("add", "-u")
++        git("commit", "-m", "synthetic removed source bytes")
++        head = git("rev-parse", "HEAD")
++        (self.tmp / "SOURCES.md").write_text("Public working copy\n")
++        with mock.patch.object(skillctl, "ROOT", self.tmp):
++            self.assertEqual(skillctl.classify_owned_source_diff("BRAIN.md", self.tmp, base, head).kind, "upstream-safe")
++            self.assertEqual(skillctl.classify_owned_source_diff("SOURCES.md", self.tmp, base, head).kind, "local-private")
++        (self.tmp / "SOURCES.md").write_text("api" + "_key: " + "x" * 24)
++        git("add", "SOURCES.md")
++        git("commit", "-m", "synthetic private committed head")
++        private_head = git("rev-parse", "HEAD")
++        (self.tmp / "SOURCES.md").write_text("Public working copy\n")
++        with mock.patch.object(skillctl, "ROOT", self.tmp):
++            self.assertEqual(skillctl.classify_owned_source_diff("SOURCES.md", self.tmp, head, private_head).kind, "local-private")
++
++    def test_diff_classifier_inspects_both_rename_endpoints(self) -> None:
++        for old_name in ("BRAIN.md", "README.md"):
++            with self.subTest(old_name=old_name):
++                root = self.tmp / old_name.removesuffix(".md")
++                root.mkdir()
++                def git(*args):
++                    return subprocess.check_output(["git", "-C", str(root), *args], stderr=subprocess.PIPE, text=True).strip()
++                git("init")
++                git("config", "user.name", "Test")
++                git("config", "user.email", "test@example.com")
++                git("config", "commit.gpgsign", "false")
++                git("config", "diff.renames", "true")
++                body = "Public source line\n" * 100
++                (root / old_name).write_text(body + "api" + "_key: " + "x" * 24)
++                git("add", old_name)
++                git("commit", "-m", "synthetic private rename source")
++                base = git("rev-parse", "HEAD")
++                git("mv", old_name, "SOURCES.md")
++                (root / "SOURCES.md").write_text(body)
++                git("add", "SOURCES.md")
++                git("commit", "-m", "synthetic renamed public destination")
++                head = git("rev-parse", "HEAD")
++                self.assertTrue(git("diff", "--name-status", base, head).startswith("R"))
++                args = skillctl.argparse.Namespace(root=str(root), file=[], base=base, head=head, fail_on_private=True)
++                with mock.patch.object(skillctl, "ROOT", root), mock.patch("sys.stdout"), mock.patch("sys.stderr"):
++                    self.assertEqual(skillctl.diff_classify(args), 1)
++

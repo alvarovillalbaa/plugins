@@ -1,0 +1,93 @@
+--- a/scripts/skillctl.py
++++ b/scripts/skillctl.py
+@@ -896,0 +897,53 @@
++def classify_owned_source_diff(relative: str, root: Path, base: str, head: str) -> Classification | None:
++    """Classify only committed own-package AFS records and registered Cursor manifests.
++
++    Source exceptions inspect both Git versions, including removed bytes. They
++    never trust runtime aliases, copied tools, or unreadable/missing Git inputs.
++    Other paths retain the existing classifier and its provenance checks.
++    """
++    names = {"BRAIN.md", "GAPS.md", "REFERENCES.md", "SOURCES.md"}
++    parts = Path(relative).parts
++    if Path(relative).is_absolute() or ".." in parts:
++        return None
++    manifests = {f"{department.name}/.cursor-plugin/plugin.json" for department in department_dirs(root)}
++    if relative not in names and relative not in manifests:
++        return None
++    if root.resolve() != ROOT.resolve():
++        return None
++    if is_runtime_path(root) or ".agents" in root.parts or ".agents" in root.resolve().parts:
++        return Classification(relative, "generated-runtime", "runtime copy is not the source owner")
++    try:
++        lexical = root.resolve() / relative
++        if lexical.is_symlink() or lexical.resolve() != lexical:
++            return Classification(relative, "local-private", "source alias is not an admitted regular path")
++        if lexical.exists() and not lexical.is_file():
++            return Classification(relative, "local-private", "source path is not a regular file")
++        seen = False
++        for ref in dict.fromkeys((base, head)):
++            commit = run(["git", "rev-parse", "--verify", "--end-of-options", f"{ref}^{{commit}}"], cwd=root).stdout.strip()
++            if not re.fullmatch(r"[0-9a-f]{40,64}", commit):
++                raise ValueError("Invalid commit identity")
++            entries = run(["git", "ls-tree", "-z", commit, "--", relative], cwd=root).stdout
++            if not entries:
++                continue
++            entry, terminator, remainder = entries.partition("\0")
++            metadata, separator, name = entry.partition("\t")
++            fields = metadata.split()
++            if not terminator or remainder or not separator or name != relative or len(fields) != 3:
++                raise ValueError("Unexpected Git entry")
++            mode, kind, oid = fields
++            if mode not in {"100644", "100755"} or kind != "blob" or not re.fullmatch(r"[0-9a-f]{40,64}", oid):
++                raise ValueError("Source Git entry is not a regular blob")
++            text = run(["git", "cat-file", "blob", oid], cwd=root).stdout
++            if "\0" in text:
++                raise ValueError("Source Git blob is not readable text")
++            if any(re.search(pattern, text) for pattern in PRIVATE_PATTERNS):
++                return Classification(relative, "local-private", "private signal in compared Git source bytes")
++            seen = True
++        if not seen:
++            raise ValueError("No committed source bytes")
++        return Classification(relative, "upstream-safe", "own-package source; both Git versions inspected")
++    except (SkillctlError, OSError, ValueError, UnicodeError, RuntimeError, subprocess.CalledProcessError):
++        return Classification(relative, "local-private", "cannot verify compared source Git bytes")
++
++
+@@ -903 +956,4 @@
+-    classifications = [classify_path(root / file, root) for file in files]
++    classifications = [
++        classify_owned_source_diff(file, root, args.base, args.head) or classify_path(root / file, root)
++        for file in files
++    ]
+--- a/scripts/tests/test_skillctl.py
++++ b/scripts/tests/test_skillctl.py
+@@ -7,0 +8 @@
++from unittest import mock
+@@ -108,0 +110,26 @@
++    def test_owned_source_diff_blocks_runtime_roots_and_missing_git(self) -> None:
++        for name in ("BRAIN.md", "GAPS.md", "REFERENCES.md", "SOURCES.md"):
++            with self.subTest(name=name), mock.patch.object(skillctl, "ROOT", self.tmp):
++                result = skillctl.classify_owned_source_diff(name, self.tmp, "missing-base", "missing-head")
++                self.assertEqual(result.kind, "local-private")
++        runtime = self.tmp / ".agents" / "runtime-support"
++        runtime.mkdir(parents=True)
++        with mock.patch.object(skillctl, "ROOT", runtime):
++            result = skillctl.classify_owned_source_diff("SOURCES.md", runtime, "HEAD", "HEAD")
++            self.assertEqual(result.kind, "generated-runtime")
++
++    def test_owned_source_diff_does_not_admit_runtime_alias(self) -> None:
++        runtime = self.tmp / ".cursor" / "cache" / "alias"
++        runtime.parent.mkdir(parents=True)
++        runtime.symlink_to(self.skill / "SKILL.md")
++        with mock.patch.object(skillctl, "ROOT", self.tmp):
++            result = skillctl.classify_owned_source_diff(str(runtime.relative_to(self.tmp)), self.tmp, "HEAD", "HEAD")
++            result = result or skillctl.classify_path(runtime, self.tmp)
++            self.assertEqual(result.kind, "generated-runtime")
++
++    def test_owned_source_diff_rejects_symlinked_afs_record(self) -> None:
++        (self.tmp / "SOURCES.md").symlink_to(self.skill / "SKILL.md")
++        with mock.patch.object(skillctl, "ROOT", self.tmp):
++            result = skillctl.classify_owned_source_diff("SOURCES.md", self.tmp, "HEAD", "HEAD")
++            self.assertEqual(result.kind, "local-private")
++

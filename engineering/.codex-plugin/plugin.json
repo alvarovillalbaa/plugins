@@ -1,6 +1,6 @@
 {
   "name": "engineering",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "Architecture, multi-agent execution, AI evals, implementation, QA, cloud, pentest, PR, and documentation workflows for Codex.",
   "skills": "./skills/",
   "author": {

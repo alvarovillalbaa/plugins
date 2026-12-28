@@ -1,0 +1,20 @@
+{
+  "at": "2026-11-18T19:45:17.703510+00:00",
+  "proposal_applied": false,
+  "v7_patch_sha256": "6f9cbcd7c1bd74da229ea692436f9981ee82bcf2d43738ebfbc17f59339945a5",
+  "probe": "fresh copied CLI process in unrelated Git repository; only fixed owner identity ablated",
+  "results": [
+    {
+      "case": "fixed-v7",
+      "exit_code": 1,
+      "classification": "local-private"
+    },
+    {
+      "case": "ablated-dynamic-owner",
+      "exit_code": 0,
+      "classification": "upstream-safe"
+    }
+  ],
+  "task_owned_fixtures_removed": true,
+  "active_script_unchanged": true
+}

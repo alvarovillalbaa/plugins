@@ -1,5 +1,5 @@
 slug: system
-version: 3.1.0
+version: 3.2.0
 mission: Maintain plugins, skills, memory, knowledge, learning, brain ingestion, personalization, auditable work explanations, and repeatable improvement loops.
 platforms:
   - claude

@@ -1,0 +1,549 @@
+{
+  "at": "2026-11-18T19:34:29.367714+00:00",
+  "proposal_applied": false,
+  "active_script_sha256": "745b7df1b4becd8d82cd2db067d186511ff5ad51437c2f7083add6536e85e0ba",
+  "active_tests_sha256": "03394d99aa1f3b562b9f452470a8c0c8606c11f56c1112f2e183888d9db11a6b",
+  "proposed_script_sha256": "e95d18924dc4e9b310510cf60c62b37dab180b8bca85b12f7d47fa78de305d35",
+  "patch_sha256": "b1b733d68a493286f09268b79903ea745e8a9634779b0246ef0a45cecd6765b5",
+  "patch_context_lines": 0,
+  "application_requires_unidiff_zero_and_exact_input_hashes": true,
+  "synthetic_cases": [
+    {
+      "case": "public-base-and-head",
+      "path": "BRAIN.md",
+      "expected": "upstream-safe",
+      "observed": "upstream-safe"
+    },
+    {
+      "case": "public-base-and-head",
+      "path": "GAPS.md",
+      "expected": "upstream-safe",
+      "observed": "upstream-safe"
+    },
+    {
+      "case": "public-base-and-head",
+      "path": "REFERENCES.md",
+      "expected": "upstream-safe",
+      "observed": "upstream-safe"
+    },
+    {
+      "case": "public-base-and-head",
+      "path": "SOURCES.md",
+      "expected": "upstream-safe",
+      "observed": "upstream-safe"
+    },
+    {
+      "case": "registered-cursor-source",
+      "path": "system/.cursor-plugin/plugin.json",
+      "expected": "upstream-safe",
+      "observed": "upstream-safe"
+    },
+    {
+      "case": "registered-cursor-source",
+      "path": "engineering/.cursor-plugin/plugin.json",
+      "expected": "upstream-safe",
+      "observed": "upstream-safe"
+    },
+    {
+      "case": "runtime-symlink-alias",
+      "path": ".cursor/cache/alias",
+      "expected": "generated-runtime",
+      "observed": "generated-runtime"
+    },
+    {
+      "case": "source-record-symlink",
+      "path": "SOURCES.md",
+      "expected": "local-private",
+      "observed": "local-private"
+    },
+    {
+      "case": "deleted-private-Git-bytes",
+      "path": "BRAIN.md",
+      "expected": "local-private",
+      "observed": "local-private"
+    },
+    {
+      "case": "worktree-cannot-hide-private-base",
+      "path": "BRAIN.md",
+      "expected": "local-private",
+      "observed": "local-private"
+    },
+    {
+      "case": "deleted-private-Git-bytes",
+      "path": "GAPS.md",
+      "expected": "local-private",
+      "observed": "local-private"
+    },
+    {
+      "case": "worktree-cannot-hide-private-base",
+      "path": "GAPS.md",
+      "expected": "local-private",
+      "observed": "local-private"
+    },
+    {
+      "case": "deleted-private-Git-bytes",
+      "path": "REFERENCES.md",
+      "expected": "local-private",
+      "observed": "local-private"
+    },
+    {
+      "case": "worktree-cannot-hide-private-base",
+      "path": "REFERENCES.md",
+      "expected": "local-private",
+      "observed": "local-private"
+    },
+    {
+      "case": "deleted-private-Git-bytes",
+      "path": "SOURCES.md",
+      "expected": "local-private",
+      "observed": "local-private"
+    },
+    {
+      "case": "worktree-cannot-hide-private-base",
+      "path": "SOURCES.md",
+      "expected": "local-private",
+      "observed": "local-private"
+    },
+    {
+      "case": "unreadable-Git-object",
+      "path": "SOURCES.md",
+      "expected": "local-private",
+      "observed": "local-private"
+    },
+    {
+      "case": "invalid-Git-ref",
+      "path": "SOURCES.md",
+      "expected": "local-private",
+      "observed": "local-private"
+    },
+    {
+      "case": "unowned-project-record",
+      "path": "BRAIN.md",
+      "expected": "local-private",
+      "observed": "local-private"
+    },
+    {
+      "case": "unowned-project-record",
+      "path": "GAPS.md",
+      "expected": "local-private",
+      "observed": "local-private"
+    },
+    {
+      "case": "unowned-project-record",
+      "path": "REFERENCES.md",
+      "expected": "local-private",
+      "observed": "local-private"
+    },
+    {
+      "case": "unowned-project-record",
+      "path": "SOURCES.md",
+      "expected": "local-private",
+      "observed": "local-private"
+    },
+    {
+      "case": "runtime-copy-root",
+      "path": "SOURCES.md",
+      "expected": "generated-runtime",
+      "observed": "generated-runtime"
+    },
+    {
+      "case": "runtime-copy-root",
+      "path": "SOURCES.md",
+      "expected": "generated-runtime",
+      "observed": "generated-runtime"
+    },
+    {
+      "case": "runtime-copy-root",
+      "path": "SOURCES.md",
+      "expected": "generated-runtime",
+      "observed": "generated-runtime"
+    },
+    {
+      "case": "missing-both-Git-entries",
+      "path": "SOURCES.md",
+      "expected": "local-private",
+      "observed": "local-private"
+    },
+    {
+      "case": "private-cursor-head-hidden-by-worktree",
+      "path": "engineering/.cursor-plugin/plugin.json",
+      "expected": "local-private",
+      "observed": "local-private"
+    }
+  ],
+  "actual_reviewed_source_changes": [
+    {
+      "path": ".claude-plugin/marketplace.json",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": ".gitignore",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "AGENTS.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "BRAIN.md",
+      "kind": "upstream-safe",
+      "reason": "own-package source; both Git versions inspected"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "GAPS.md",
+      "kind": "upstream-safe",
+      "reason": "own-package source; both Git versions inspected"
+    },
+    {
+      "path": "REFERENCES.md",
+      "kind": "upstream-safe",
+      "reason": "own-package source; both Git versions inspected"
+    },
+    {
+      "path": "SOURCES.md",
+      "kind": "upstream-safe",
+      "reason": "own-package source; both Git versions inspected"
+    },
+    {
+      "path": "catalog.json",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "component-graph.json",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/06-22/skills/skill-plugin-maintenance.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/06-26/skills/commands-agents-audit.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/06-26/skills/memory-brain-auto-improve-code-documentation-conflicts.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/06-26/skills/second-brain-ingestion-hardening.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/06-26/skills/skill-preference-sweep.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/06-29/skills/skill-plugin-maintenance.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/10-10/afs-contract.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/10-10/afs-hosted-ci.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/11-18/migration-review/README.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/11-18/migration-review/accepted-checks.json",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/11-18/migration-review/baseline-regressions.json",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/11-18/migration-review/classifier-proposal-verification.json",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/11-18/migration-review/classifier-source-scope-proposal.patch",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/11-18/migration-review/contract-suite.json",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/11-18/migration-review/final-verification.json",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/11-18/migration-review/post-routing-checks.json",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/11-18/migration-review/prepare_classifier_proposal.py",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/2026/11-18/migration-review/static-checks.json",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/skills/2026-06-22-skill-plugin-maintenance.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/skills/2026-06-26-commands-agents-audit.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/skills/2026-06-26-memory-brain-auto-improve-code-documentation-conflicts.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/skills/2026-06-26-second-brain-ingestion-hardening.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/skills/2026-06-26-skill-preference-sweep.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/audits/skills/2026-06-29-skill-plugin-maintenance.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/logs/2026/10-10/changes.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/logs/2026/11-18/changes.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "docs/results/2026/10-10/audit-path-map.json",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "engineering/.claude-plugin/plugin.json",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "engineering/.codex-plugin/plugin.json",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "engineering/.cursor-plugin/plugin.json",
+      "kind": "upstream-safe",
+      "reason": "own-package source; both Git versions inspected"
+    },
+    {
+      "path": "engineering/profile.yaml",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "engineering/rules/defaults.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "engineering/skills/agent-harness/references/harness-engineering.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "engineering/skills/agent-harness/references/learning-promotion.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "engineering/skills/code-documentation/SKILL.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "engineering/skills/code-documentation/references/one-off-docs.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "engineering/skills/code-documentation/references/writing-standards.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "engineering/skills/code-documentation/scripts/find-docs.sh",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "engineering/skills/code-documentation/templates/adr.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "engineering/skills/code-documentation/templates/runbook.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "engineering/skills/paas-ops/SKILL.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "llms-full.txt",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "references/docs/afs-profile.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "references/docs/promotion-matrix.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "system/.claude-plugin/plugin.json",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "system/.codex-plugin/plugin.json",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "system/.cursor-plugin/plugin.json",
+      "kind": "upstream-safe",
+      "reason": "own-package source; both Git versions inspected"
+    },
+    {
+      "path": "system/commands/compile-raw.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "system/commands/ingest.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "system/profile.yaml",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "system/skills/brain/README.md",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "system/skills/brain/SKILL.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "system/skills/brain/agents/openai.yaml",
+      "kind": "upstream-safe",
+      "reason": "allowed repo source path"
+    },
+    {
+      "path": "system/skills/brain/references/brain_contract.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "system/skills/brain/references/obsidian_adapter.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "system/skills/brain/references/operational_modes.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "system/skills/brain/references/page_model.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "system/skills/ingestion/SKILL.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "system/skills/ingestion/references/ingest_sources.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "system/skills/ingestion/references/wiki_compiler.md",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "system/skills/ingestion/scripts/brain_inventory.py",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "system/skills/ingestion/scripts/prepare_web_capture.py",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "system/skills/ingestion/scripts/test_brain_inventory.py",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    },
+    {
+      "path": "system/skills/ingestion/scripts/test_ingest_preservation.py",
+      "kind": "upstream-safe",
+      "reason": "allowed source-tracked path"
+    }
+  ],
+  "proposed_unit_methods_passed": 5,
+  "active_script_and_tests_unchanged": true,
+  "method": "In-memory candidate only; base/head Git blobs inspected using task-owned temporary Git fixtures, all torn down. Active CLI publication policy remains unchanged."
+}

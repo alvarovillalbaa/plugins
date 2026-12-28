@@ -43,7 +43,7 @@
     {
       "id": "engineering",
       "name": "engineering",
-      "version": "3.1.0",
+      "version": "3.2.0",
       "mission": "Own architecture, multi-agent execution, AI evaluation, delivery, quality, documentation, cloud operations, security testing, and technical risk.",
       "platforms": [
         "claude",
@@ -800,7 +800,7 @@
           "name": "defaults",
           "install_name": "defaults",
           "qualified_name": "engineering/defaults",
-          "description": "Runtime-neutral policy for the engineering plugin. These rules apply to every engineering skill and agent. Platform safety requirements and the user's explicitly authorized scope take precedence; narrower skills may add compatible implementation detail but may not relax the authorization gates or contradict the ownership boundaries below.",
+          "description": "Last updated: 2026-11-18",
           "path": "engineering/rules/defaults.md",
           "url": "https://github.com/alvarovillalbaa/plugins/blob/main/engineering/rules/defaults.md",
           "raw_url": "https://raw.githubusercontent.com/alvarovillalbaa/plugins/main/engineering/rules/defaults.md"
@@ -2323,7 +2323,7 @@
     {
       "id": "system",
       "name": "system",
-      "version": "3.1.0",
+      "version": "3.2.0",
       "mission": "Maintain plugins, skills, memory, knowledge, learning, brain ingestion, personalization, auditable work explanations, and repeatable improvement loops.",
       "platforms": [
         "claude",
@@ -2451,7 +2451,7 @@
           "name": "brain",
           "install_name": "brain",
           "qualified_name": "system/brain",
-          "description": "Route and maintain BRAIN.md-bounded second-brain workflows — raw ingestion, folder adaptation, memory-to-knowledge compilation, and canonical knowledge updates.",
+          "description": "Route and maintain AGENTS.md-guided second-brain workflows — Drive source ingestion, folder adaptation, memory-to-knowledge compilation, and canonical knowledge updates.",
           "path": "system/skills/brain/SKILL.md",
           "url": "https://github.com/alvarovillalbaa/plugins/blob/main/system/skills/brain/SKILL.md",
           "raw_url": "https://raw.githubusercontent.com/alvarovillalbaa/plugins/main/system/skills/brain/SKILL.md"
@@ -2603,7 +2603,7 @@
           "name": "ingest",
           "install_name": "ingest",
           "qualified_name": "system/ingest",
-          "description": "Capture one source into a brain's raw layer and optionally compile only that source into canonical knowledge.",
+          "description": "Preserve one source in private Drive, catalog its provenance, and optionally compile readable evidence into maintained owner pages.",
           "path": "system/commands/ingest.md",
           "url": "https://github.com/alvarovillalbaa/plugins/blob/main/system/commands/ingest.md",
           "raw_url": "https://raw.githubusercontent.com/alvarovillalbaa/plugins/main/system/commands/ingest.md"

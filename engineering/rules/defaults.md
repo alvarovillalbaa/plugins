@@ -1,5 +1,7 @@
 # Engineering — Operating Defaults & Routing Rules
 
+Last updated: 2026-11-18
+
 Runtime-neutral policy for the engineering plugin. These rules apply to every engineering skill and agent. Platform safety requirements and the user's explicitly authorized scope take precedence; narrower skills may add compatible implementation detail but may not relax the authorization gates or contradict the ownership boundaries below.
 
 ## Department boundary
