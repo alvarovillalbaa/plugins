@@ -17,3 +17,4 @@
 - Extended both CI filters and added route, packaging and isolated database checks.
 - Added review by exact merged component digest and declared cases for high-impact local policies.
 - Rehearsed isolated native installs, updates and graph replay. Documented [host-specific behavior](../../../../references/docs/portable-plugins.md).
+- Verified [hosted SQLite cleanup](https://github.com/alvarovillalbaa/plugins/actions/runs/52585022309/job/162711539705) under four outcomes and added separate client import checks.

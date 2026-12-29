@@ -40,6 +40,20 @@ when the CLI is installed. The repository validators remain runtime-neutral.
 Use the [export and schema checks](references/docs/portable-plugins.md) to
 validate distribution packages separately from the native source tree.
 
+## Client import checks
+
+The [client workflow](.github/workflows/client-imports.yml) runs when its
+scripts, workflow or exporter change. Each matrix job gets a fresh hosted
+runner and a temporary home. It checks out source without persisting Git
+credentials. Client package versions and the Cursor validator revision are
+pinned in the scripts. Use the job logs to confirm what each client loaded.
+Do not pass account credentials or assign an agent to a production workspace.
+
+The normal [PR check](.github/workflows/skill-pr-check.yml) exercises SQLite
+on the runner's temporary volume. The local suite uses in-memory SQLite and
+skips the hosted disk case. Inspect all four cleanup records in the job log.
+Require the fixture directory to be absent in each case.
+
 ## Hook and Script Boundary Audit
 
 Inventory all plugin/skill hooks and scripts, resolve registered handlers, and

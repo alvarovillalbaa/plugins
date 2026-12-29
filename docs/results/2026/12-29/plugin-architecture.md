@@ -75,6 +75,10 @@ posts remain unverified leads.
 
 ## Before integration
 
+- The [first hosted run](https://github.com/alvarovillalbaa/plugins/actions/runs/52585022309/job/162711539705)
+  passed at `c021af5`. SQLite reported zero remaining fixture bytes and
+  no fixture directory after success, a SQL exception, cancellation
+  and interruption. The unrelated database remained readable.
 - Compare overlapping AFS changes with the current source. Preserve existing
   local work and re-run the checks on the final revision.
 - Both workflow filters include all current disciplines. Confirm the

@@ -234,7 +234,9 @@ every index entry to a matching plugin inside its marketplace.
   isolated projects using `--agent cursor`, `hermes-agent`, `openclaw`,
   `codex` and `claude-code`. Each copy retained the entry point and graph.
   Each installed checkpoint validator completed the release example.
-- Cursor native plugin manifests passed static checks. Independent discovery
+- Cursor's [official validator](https://github.com/cursor/plugin-template/blob/46216072ac5750f782f95bb325b4d12b7c3ae9c9/scripts/validate-template.mjs)
+  accepted the native export with 21 packages and 171 skill entry points.
+  The export omits the optional hook and MCP files. Independent discovery
   inside Cursor, OpenClaw and Hermes and live imports into Paperclip and
   Cloudflare still need verification on those hosts.
 
