@@ -71,12 +71,32 @@ class MemoryQualityTests(unittest.TestCase):
 
     def test_research_requires_a_living_unit(self) -> None:
         headings = ["Questions and order", "Hypotheses", "Reasoning", "Method", "Evidence and status"]
-        body = "\n".join(f"## {heading}\n{FAILURE_RECORD}" for heading in headings)
+        body = "## Questions and order\n1. What happens when a copy fails?\n"
+        body += "\n".join(f"## {heading}\n{FAILURE_RECORD}" for heading in headings[1:])
         self.write("docs/research/2026/README.md", body)
         self.write("docs/research/links/README.md", body.split("## Method")[0])
         self.assertEqual(self.score().score, 0)
         self.write("docs/research/links/README.md", body)
         self.assertEqual(self.score().evidence, ["Research unit definitions: docs/research/links/README.md"])
+
+    def test_examples_and_unordered_questions_are_not_research(self) -> None:
+        body = "## Questions and order\n1. Which route loses links?\n"
+        body += "\n".join(f"## {name}\n{FAILURE_RECORD}" for name in ("Hypotheses", "Reasoning", "Method", "Evidence and status"))
+        for content in ("~~~~md\n" + body + "\n~~~~", body.replace("1. ", "- "),
+                        body.replace(FAILURE_RECORD, "### More details\n", 1)):
+            with self.subTest(content=content[:40]):
+                self.write("docs/research/links/README.md", content)
+                self.assertEqual(self.score().score, 0)
+
+    def test_lessons_need_a_domain_and_real_calendar_date(self) -> None:
+        self.write("docs/lessons/README.md")
+        self.write("docs/lessons/2026/12-29/missing-domain.md")
+        self.write("docs/lessons/api/2025/02-29/invalid.md")
+        self.write("docs/fixes/2026/13-01/invalid.md")
+        self.write("docs/logs/2026/02-30/changes.md", "Friction in the fixture.")
+        self.assertEqual(self.score().score, 0)
+        self.write("docs/lessons/api/2024/02-29/bundle/retry.md")
+        self.assertEqual(self.score().score, 2)
 
     def test_explicit_shell_overrides_heuristics(self) -> None:
         self.write(".afs-profile.json", '{"version": 1, "profile": "root"}')

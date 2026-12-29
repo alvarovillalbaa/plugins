@@ -9,6 +9,7 @@ import os
 import re
 import subprocess
 from dataclasses import dataclass, field
+from datetime import date
 from pathlib import Path
 from typing import Iterable
 
@@ -141,16 +142,34 @@ def shallow_named(root: Path, names: set[str], max_depth: int = 4) -> list[Path]
     return sorted(found)
 
 
-def nonempty_markdown_count(path: Path) -> int:
-    if not path.exists():
-        return 0
-    count = 0
-    for file_path in path.rglob("*.md"):
-        if any(part in PRUNE_DIRS for part in file_path.parts):
-            continue
-        if len(read_text(file_path).strip()) > 80:
-            count += 1
-    return count
+def dated_record(path: Path, directory: Path, *, domain: bool = False) -> bool:
+    parts = path.relative_to(directory).parts[1 if domain else 0:]
+    if len(parts) < 3 or not re.fullmatch(r"[0-9]{4}/[0-9]{2}-[0-9]{2}", "/".join(parts[:2])):
+        return False
+    try:
+        date.fromisoformat("-".join(parts[:2]))
+    except ValueError:
+        return False
+    return True
+
+
+def research_sections(text: str) -> dict[str, str]:
+    lines = []
+    fence = ""
+    for line in re.sub(r"<!--[\s\S]*?(?:-->|\Z)", "", text).splitlines():
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+        if fence:
+            if marker and marker[1].startswith(fence) and not marker[2].strip():
+                fence = ""
+        elif marker:
+            fence = marker[1]
+        elif not re.match(r"^ {0,3}#{3,6}(?:\s|$)", line):
+            lines.append(line)
+    sections = {}
+    for part in re.split(r"^##[ \t]+", "\n".join(lines), flags=re.MULTILINE)[1:]:
+        heading, _, body = part.partition("\n")
+        sections.setdefault(heading.strip(), body.strip())
+    return sections
 
 
 def file_effectively_empty(path: Path) -> bool:
@@ -420,21 +439,28 @@ def score_memory_quality(root: Path, text_files: list[Path]) -> Dimension:
                 continue
             if re.fullmatch(r"\d{4}(?:-\d\d-\d\d)?", definition.parent.name):
                 continue
-            text = re.sub(r"<!--[\s\S]*?-->", "", read_text(definition))
-            sections = re.split(r"^##[ \t]+", text, flags=re.MULTILINE)[1:]
-            filled = {s.partition("\n")[0].strip() for s in sections if s.partition("\n")[2].strip()}
-            if {"Questions and order", "Hypotheses", "Reasoning", "Method", "Evidence and status"} <= filled:
+            sections = research_sections(read_text(definition))
+            required = ("Questions and order", "Hypotheses", "Reasoning", "Method", "Evidence and status")
+            if all(sections.get(key) for key in required) and re.search(
+                r"^ {0,3}[0-9]+[.)][ \t]+\S", sections["Questions and order"], re.MULTILINE
+            ):
                 units.append(rel(root, definition))
     if units:
         dim.add(2, "Research unit definitions: " + ", ".join(units))
     else:
         dim.gap("No research unit definition found.", "Define ordered questions, hypotheses, reasoning, method and evidence in a living research unit.")
     lessons = shell / "lessons"
-    lessons_count = nonempty_markdown_count(lessons) if lessons.resolve().is_relative_to(resolved_root) else 0
+    lessons_count = 0
+    if lessons.is_dir() and lessons.resolve().is_relative_to(resolved_root):
+        lessons_count = sum(
+            1 for path in walk_files(lessons, {".md"})
+            if dated_record(path, lessons, domain=True) and path.is_file()
+            and path.resolve().is_relative_to(resolved_root) and not file_effectively_empty(path)
+        )
     if lessons_count:
-        dim.add(2, f"{rel(root, lessons)} has {lessons_count} non-empty markdown files.")
+        dim.add(2, f"{rel(root, lessons)} has {lessons_count} dated lessons.")
     else:
-        dim.gap(f"{rel(root, lessons)} is missing or empty.", "Write lessons after repeated mistakes or non-obvious fixes.")
+        dim.gap(f"{rel(root, lessons)} has no dated lessons.", "Record a lesson under <domain>/YYYY/MM-DD/ after a repeated mistake or non-obvious fix.")
 
     populated_failure_files = []
     for name, owner in (("REGRESSIONS.md", "fixes"), ("FRICTION.md", "logs")):
@@ -451,7 +477,7 @@ def score_memory_quality(root: Path, text_files: list[Path]) -> Dimension:
         if not directory.is_dir() or not directory.resolve().is_relative_to(resolved_root):
             continue
         for path in sorted(walk_files(directory, {".md"})):
-            if not re.match(r"^\d{4}/\d{2}-\d{2}/", path.relative_to(directory).as_posix()):
+            if not dated_record(path, directory):
                 continue
             if not path.is_file() or not path.resolve().is_relative_to(resolved_root):
                 continue
