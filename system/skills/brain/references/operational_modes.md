@@ -1,6 +1,6 @@
 # Operational Modes
 
-Last updated: 2026-10-10
+Last updated: 2026-12-29
 
 Use this reference when the user asks for a concrete brain action rather than a broad architecture discussion.
 
@@ -13,7 +13,7 @@ Apply these rules across all modes:
 - select the explicitly requested workspace before writes
 - read root and applicable scoped `AGENTS.md`; nested instructions refine scope
 - clarify only when the requested workspace is genuinely ambiguous
-- preserve raw originals in verified private Drive and catalog them in `SOURCES.md`
+- preserve raw originals in the approved source system and catalog them in `SOURCES.md`
 - use the adaptation mode and folder mappings from `AGENTS.md`; default to strict AFS only when no local standard exists
 - read the operating manual first when it exists
 - use `INDEX.md`, hub pages, or the user's equivalent before broad searching
@@ -65,7 +65,7 @@ Use when the user provides a URL, file, pasted text, screenshot, transcript, PDF
 Default flow:
 
 1. Classify the source type before processing it deeply.
-2. Preserve the source in verified private Drive and record provenance in `SOURCES.md`.
+2. Preserve the source in its approved location and record provenance in `SOURCES.md`.
 3. If the source is not readable enough to support durable claims, mark it blocked and stop before synthesis.
 4. Extract entities, concepts, claims, decisions, procedures, tasks, dates, and quotes.
 5. Update the relevant maintained owners: unique generalized synthesis in knowledge, facts and decisions in their own surfaces, procedures in runbooks or cookbooks, and continuous research in unit folders. Rewrite current-state sections, not just appending.

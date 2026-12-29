@@ -23,6 +23,23 @@ class WorkspaceInventoryTests(unittest.TestCase):
             self.assertEqual(len(data["instruction_files"]), 2)
             self.assertNotIn("brain_count", data)
 
+    def test_intake_uses_the_selected_shell_and_excludes_other_status_records(self):
+        for profile in ("docs", "root"):
+            with self.subTest(profile=profile), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                (root / ".afs-profile.json").write_text('{"version":1,"profile":"' + profile + '"}')
+                (root / "docs" / "results").mkdir(parents=True)
+                shell = root / "docs" if profile == "docs" else root
+                intake = shell / "raw"
+                intake.mkdir()
+                record = "---\nstatus: blocked\nblocked_reason: unreadable\n---\n"
+                (intake / "lead.md").write_text(record)
+                (shell / "other.md").write_text(record)
+                (intake / "link.md").symlink_to(shell / "other.md")
+                data = brain_inventory.build_inventory(root, include_memory=False)
+                self.assertEqual(data["local_intake"]["by_status"], {"blocked": 1})
+                self.assertEqual(data["drive_intake"]["status"], "not_inspected")
+
     def test_local_empty_queue_does_not_claim_remote_empty(self):
         with tempfile.TemporaryDirectory() as directory:
             data = brain_inventory.build_inventory(Path(directory), include_memory=False)

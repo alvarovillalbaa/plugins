@@ -162,11 +162,21 @@ def detect_shell(root: Path) -> tuple[Path, str]:
     `docs/` for application repositories. Detect which applies rather than
     assuming; `use-afs` remains the authority on what belongs inside.
 
-    A populated `docs/` is the application-profile signal. Root-level directories
+    An explicit profile or standalone knowledge index takes priority over a populated `docs/`. Root-level directories
     are not a useful counter-signal in an application repo, where most of them
     hold source code rather than documentation surfaces.
     """
     docs = root / "docs"
+    marker = root / ".afs-profile.json"
+    if marker.is_symlink() or docs.is_symlink():
+        raise ValueError("Linked AFS profile or docs directory requires owner review")
+    if marker.is_file():
+        saved = json.loads(marker.read_text(encoding="utf-8"))
+        if saved.get("version") != 1 or saved.get("profile") not in {"root", "docs"}:
+            raise ValueError("Invalid AFS profile marker")
+        return (docs, "docs") if saved["profile"] == "docs" else (root, "root")
+    if root.name == "agents-fs" or (root / "knowledge" / "INDEX.md").is_file():
+        return root, "root"
     if docs.is_dir() and any(
         p.is_dir() and p.name not in SKIP_DIRS and not p.name.startswith(".")
         for p in docs.iterdir()
@@ -217,7 +227,7 @@ def classify_source(path: Path, fields: dict[str, str]) -> str:
 
 
 def intake_inventory(root: Path) -> dict[str, object]:
-    """Inventory local legacy status metadata; this is not a Drive queue scan.
+    """Inventory local status metadata; this is not a Drive queue scan.
 
     Local captures may retain `status: unprocessed|processed|blocked` metadata.
     Reporting them supports a preservation audit without treating local files
@@ -230,7 +240,7 @@ def intake_inventory(root: Path) -> dict[str, object]:
     total = 0
 
     for path in sorted(p for p in iter_files(root) if p.is_file()):
-        if path.name == "AGENTS.md":
+        if path.is_symlink() or path.name == "AGENTS.md":
             continue  # Guidance is not raw intake; do not follow linked instructions here.
         if path.suffix.lower() not in {".md", ".markdown", ".txt", ".json"}:
             continue
@@ -271,6 +281,9 @@ def build_inventory(root: Path, include_memory: bool) -> dict[str, object]:
     root = root.resolve()
     guidance = instruction_files(root)
     shell_root, profile = detect_shell(root)
+    raw = shell_root / "raw"
+    if raw.is_symlink():
+        raise ValueError("Linked raw intake requires owner review")
     data: dict[str, object] = {
         "target_root": str(root),
         "instruction_files": [str(path) for path in guidance],
@@ -283,6 +296,7 @@ def build_inventory(root: Path, include_memory: bool) -> dict[str, object]:
         "shell_root": str(shell_root),
         "install_profile": profile,
         "surfaces": discover_surfaces(shell_root),
+        "local_intake": intake_inventory(raw),
         "local_legacy_intake": intake_inventory(shell_root),
         "drive_intake": {
             "status": "not_inspected",
@@ -316,8 +330,8 @@ def print_text(data: dict[str, object]) -> None:
     print("  (taxonomy validation belongs to use-afs, not this script)")
 
     print("\nDrive intake: not inspected; inspect SOURCES.md with the authorized connector.")
-    intake = data["local_legacy_intake"]  # type: ignore[assignment]
-    print("\nLocal legacy status metadata (not the remote source queue):")
+    intake = data["local_intake"]  # type: ignore[assignment]
+    print("\nLocal raw intake with status metadata:")
     print(f"  Total files: {intake['total_files']}")
     print(f"  By status: {intake['by_status']}")
     print(f"  By source: {intake['by_source']}")

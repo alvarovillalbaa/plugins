@@ -53,23 +53,59 @@ class MemoryQualityTests(unittest.TestCase):
             ["Populated failure-tracking files: docs/fixes/2026/11-18/retry-source-preservation.md"],
         )
 
-    def test_legacy_failure_files_keep_their_award(self) -> None:
+    def test_retired_files_need_migration_even_when_populated(self) -> None:
         for name in ("REGRESSIONS.md", "FRICTION.md"):
-            with self.subTest(name=name):
-                path = self.write(name)
-                result = self.score()
-                self.assertEqual(result.score, 2)
-                self.assertEqual(result.evidence, [f"Populated failure-tracking files: {name}"])
-                path.unlink()
+            for content in ("# TODO", FAILURE_RECORD):
+                with self.subTest(name=name, content=content):
+                    path = self.write(name, content)
+                    result = self.score()
+                    self.assertEqual(result.score, 0)
+                    self.assertIn(f"{name} is retired.", result.gaps)
+                    path.unlink()
 
-    def test_empty_legacy_files_keep_their_gap(self) -> None:
-        for name in ("REGRESSIONS.md", "FRICTION.md"):
-            with self.subTest(name=name):
-                path = self.write(name, "# Failure records\n\nTODO\n")
-                result = self.score()
-                self.assertEqual(result.score, 0)
-                self.assertIn(f"{name} exists but appears empty.", result.gaps)
-                path.unlink()
+    def test_brief_friction_and_standalone_profile(self) -> None:
+        self.write("knowledge/INDEX.md", "# Topics")
+        self.write("logs/2026/12-29/changes.md", "Friction: approval timed out.\n")
+        self.write("docs/fixes/2026/12-29/outside.md")
+        self.assertEqual(self.score().evidence, ["Populated failure-tracking files: logs/2026/12-29/changes.md"])
+
+    def test_research_requires_a_living_unit(self) -> None:
+        headings = ["Questions and order", "Hypotheses", "Reasoning", "Method", "Evidence and status"]
+        body = "## Questions and order\n1. What happens when a copy fails?\n"
+        body += "\n".join(f"## {heading}\n{FAILURE_RECORD}" for heading in headings[1:])
+        self.write("docs/research/2026/README.md", body)
+        self.write("docs/research/links/README.md", body.split("## Method")[0])
+        self.assertEqual(self.score().score, 0)
+        for example in ("~~~html\n<!--\n~~~", "```html\n<!--\n```", "The token `<!--` opens a comment.", "<!--\n~~~html\n-->"):
+            with self.subTest(example=example):
+                content = body.replace("## Method", example + "\n\n   ## Method ##  ")
+                self.write("docs/research/links/README.md", content)
+                self.assertEqual(self.score().evidence, ["Research unit definitions: docs/research/links/README.md"])
+
+    def test_examples_and_unordered_questions_are_not_research(self) -> None:
+        body = "## Questions and order\n1. Which route loses links?\n"
+        body += "\n".join(f"## {name}\n{FAILURE_RECORD}" for name in ("Hypotheses", "Reasoning", "Method", "Evidence and status"))
+        for content in ("<!--\n" + body + "\n-->", body.replace("## ", "    ## "), "~~~~md\n" + body + "\n~~~~", body.replace("1. ", "- "),
+                        body.replace(FAILURE_RECORD, "### More details\n", 1)):
+            with self.subTest(content=content[:40]):
+                self.write("docs/research/links/README.md", content)
+                self.assertEqual(self.score().score, 0)
+
+    def test_lessons_need_a_domain_and_real_calendar_date(self) -> None:
+        self.write("docs/lessons/README.md")
+        self.write("docs/lessons/2026/12-29/missing-domain.md")
+        self.write("docs/lessons/api/2025/02-29/invalid.md")
+        self.write("docs/fixes/2026/13-01/invalid.md")
+        self.write("docs/logs/2026/02-30/changes.md", "Friction in the fixture.")
+        self.assertEqual(self.score().score, 0)
+        self.write("docs/lessons/api/2024/02-29/bundle/retry.md")
+        self.assertEqual(self.score().score, 2)
+
+    def test_explicit_shell_overrides_heuristics(self) -> None:
+        self.write(".afs-profile.json", '{"version": 1, "profile": "root"}')
+        self.write("fixes/2026/12-29/repair.md")
+        self.write("docs/fixes/2026/12-29/other.md")
+        self.assertEqual(self.score().evidence, ["Populated failure-tracking files: fixes/2026/12-29/repair.md"])
 
     def test_placeholder_only_modern_docs_award_no_points(self) -> None:
         self.write("GAPS.md", "# Known gaps\n\nTODO\n")
@@ -84,7 +120,7 @@ class MemoryQualityTests(unittest.TestCase):
         self.assertEqual(result.evidence, [])
         self.assertIn("GAPS.md exists but appears empty.", result.gaps)
 
-    def test_modern_and_legacy_records_share_one_two_point_award(self) -> None:
+    def test_modern_records_share_one_award_and_exclude_retired_files(self) -> None:
         for name in (
             "REGRESSIONS.md",
             "FRICTION.md",
@@ -99,6 +135,8 @@ class MemoryQualityTests(unittest.TestCase):
         self.assertEqual(result.score, 2)
         self.assertEqual(len(result.evidence), 1)
         self.assertIn("GAPS.md", result.evidence[0])
+        self.assertNotIn("FRICTION.md", result.evidence[0])
+        self.assertNotIn("REGRESSIONS.md", result.evidence[0])
         self.assertIn("docs/fixes/2026/11-18/second.md", result.evidence[0])
 
     def test_pruned_fix_files_and_markdown_named_directories_do_not_count(self) -> None:

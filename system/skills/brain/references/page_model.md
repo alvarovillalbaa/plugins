@@ -1,10 +1,10 @@
 # Canonical Page Model
 
-Last updated: 2026-10-10
+Last updated: 2026-12-29
 
 Use this reference when the user wants the second brain to preserve the strongest parts of a compiled-knowledge system without binding it to Obsidian, SQLite, or any other single implementation.
 
-This reference defines a page model for maintained owner surfaces. Unique generalized synthesis belongs in knowledge; entities, facts, decisions, operations, research, and source extracts retain their appropriate owners. Preserve raw originals in private Drive with `SOURCES.md` provenance. Storage can vary; responsibility and provenance must remain explicit.
+This reference defines a page model for maintained owner surfaces. Unique generalized synthesis belongs in knowledge; entities, facts, decisions, operations, research, and source extracts retain their appropriate owners. Preserve raw originals in their approved location with `SOURCES.md` provenance. Storage can vary; responsibility and provenance must remain explicit.
 
 ## Core idea
 
@@ -143,7 +143,7 @@ This schema makes knowledge files queryable by shell tools, `grep`, `ripgrep`, o
 
 When a new source changes a topic:
 
-1. Preserve the source in verified private Drive and record provenance in `SOURCES.md`.
+1. Preserve the source in its approved location and record provenance in `SOURCES.md`.
 2. Re-read the relevant canonical page.
 3. Rewrite the compiled-truth section so it reflects the best current understanding.
 4. Add or resolve open threads.

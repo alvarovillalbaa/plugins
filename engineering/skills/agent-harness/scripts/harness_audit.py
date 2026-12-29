@@ -9,6 +9,7 @@ import os
 import re
 import subprocess
 from dataclasses import dataclass, field
+from datetime import date
 from pathlib import Path
 from typing import Iterable
 
@@ -141,16 +142,55 @@ def shallow_named(root: Path, names: set[str], max_depth: int = 4) -> list[Path]
     return sorted(found)
 
 
-def nonempty_markdown_count(path: Path) -> int:
-    if not path.exists():
-        return 0
-    count = 0
-    for file_path in path.rglob("*.md"):
-        if any(part in PRUNE_DIRS for part in file_path.parts):
+def dated_record(path: Path, directory: Path, *, domain: bool = False) -> bool:
+    parts = path.relative_to(directory).parts[1 if domain else 0:]
+    if len(parts) < 3 or not re.fullmatch(r"[0-9]{4}/[0-9]{2}-[0-9]{2}", "/".join(parts[:2])):
+        return False
+    try:
+        date.fromisoformat("-".join(parts[:2]))
+    except ValueError:
+        return False
+    return True
+
+
+def research_sections(text: str) -> dict[str, str]:
+    lines = []
+    fence = ""
+    comment = False
+
+    def strip_comment(match: re.Match[str]) -> str:
+        nonlocal comment
+        if match[1]:
+            return match[0]
+        comment = not match[2]
+        return ""
+
+    for line in text.splitlines():
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+        if fence:
+            if marker and marker[1].startswith(fence) and not marker[2].strip():
+                fence = ""
             continue
-        if len(read_text(file_path).strip()) > 80:
-            count += 1
-    return count
+        if comment:
+            _, end, line = line.partition("-->")
+            if not end:
+                continue
+            comment = False
+        elif marker:
+            fence = marker[1]
+            continue
+        elif line.startswith(("    ", "\t")):
+            continue
+        # Match inline code first, so literal HTML tokens stay inside it.
+        line = re.sub(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)|<!--.*?(-->|$)", strip_comment, line)
+        if not re.match(r"^ {0,3}#{3,6}(?:\s|$)", line):
+            lines.append(line)
+    sections = {}
+    for part in re.split(r"^ {0,3}##[ \t]+", "\n".join(lines), flags=re.MULTILINE)[1:]:
+        heading, _, body = part.partition("\n")
+        heading = re.sub(r"[ \t]+#+[ \t]*$", "", heading)
+        sections.setdefault(heading.strip(), body.strip())
+    return sections
 
 
 def file_effectively_empty(path: Path) -> bool:
@@ -401,32 +441,73 @@ def score_observability(root: Path, text_files: list[Path]) -> Dimension:
 
 def score_memory_quality(root: Path, text_files: list[Path]) -> Dimension:
     dim = Dimension("Persistent knowledge and continuous quality", 15)
-    research_count = nonempty_markdown_count(root / "docs" / "research")
-    lessons_count = nonempty_markdown_count(root / "docs" / "lessons")
-    if research_count:
-        dim.add(2, f"docs/research has {research_count} non-empty markdown files.")
+    standalone = root.name == "agents-fs" or (root / "knowledge" / "INDEX.md").is_file()
+    marker = root / ".afs-profile.json"
+    if marker.is_file() and not marker.is_symlink():
+        try:
+            profile = json.loads(read_text(marker))
+            if profile.get("version") == 1 and profile.get("profile") in ("root", "docs"):
+                standalone = profile["profile"] == "root"
+        except (ValueError, AttributeError):
+            dim.gap("Unreadable AFS profile.", "Review the workspace profile with use-afs.")
+    shell = root if standalone else root / "docs"
+    resolved_root = root.resolve()
+    research = shell / "research"
+    units = []
+    if research.is_dir() and research.resolve().is_relative_to(resolved_root):
+        for definition in sorted(research.glob("*/README.md")):
+            if not definition.is_file() or not definition.resolve().is_relative_to(resolved_root):
+                continue
+            if re.fullmatch(r"\d{4}(?:-\d\d-\d\d)?", definition.parent.name):
+                continue
+            sections = research_sections(read_text(definition))
+            required = ("Questions and order", "Hypotheses", "Reasoning", "Method", "Evidence and status")
+            if all(sections.get(key) for key in required) and re.search(
+                r"^ {0,3}[0-9]+[.)][ \t]+\S", sections["Questions and order"], re.MULTILINE
+            ):
+                units.append(rel(root, definition))
+    if units:
+        dim.add(2, "Research unit definitions: " + ", ".join(units))
     else:
-        dim.gap("docs/research is missing or empty.", "Capture subsystem investigations as dated research docs.")
+        dim.gap("No research unit definition found.", "Define ordered questions, hypotheses, reasoning, method and evidence in a living research unit.")
+    lessons = shell / "lessons"
+    lessons_count = 0
+    if lessons.is_dir() and lessons.resolve().is_relative_to(resolved_root):
+        lessons_count = sum(
+            1 for path in walk_files(lessons, {".md"})
+            if dated_record(path, lessons, domain=True) and path.is_file()
+            and path.resolve().is_relative_to(resolved_root) and not file_effectively_empty(path)
+        )
     if lessons_count:
-        dim.add(2, f"docs/lessons has {lessons_count} non-empty markdown files.")
+        dim.add(2, f"{rel(root, lessons)} has {lessons_count} dated lessons.")
     else:
-        dim.gap("docs/lessons is missing or empty.", "Write lessons after repeated mistakes or non-obvious fixes.")
+        dim.gap(f"{rel(root, lessons)} has no dated lessons.", "Record a lesson under <domain>/YYYY/MM-DD/ after a repeated mistake or non-obvious fix.")
 
     populated_failure_files = []
-    resolved_root = root.resolve()
-    for name in ("REGRESSIONS.md", "FRICTION.md", "GAPS.md"):
-        path = root / name
-        if not path.is_file() or not path.resolve().is_relative_to(resolved_root):
-            continue
-        if not file_effectively_empty(path):
-            populated_failure_files.append(name)
+    for name, owner in (("REGRESSIONS.md", "fixes"), ("FRICTION.md", "logs")):
+        if (root / name).is_file():
+            dim.gap(f"{name} is retired.", f"Preserve its evidence in {rel(root, shell / owner)}/YYYY/MM-DD/ and update links.")
+    gaps = root / "GAPS.md"
+    if gaps.is_file() and gaps.resolve().is_relative_to(resolved_root):
+        if file_effectively_empty(gaps):
+            dim.gap("GAPS.md exists but appears empty.", "Record unresolved questions and their impact in GAPS.md.")
         else:
-            dim.gap(f"{name} exists but appears empty.", f"Populate {name} or remove it to avoid false confidence.")
-    fixes = root / "docs" / "fixes"
-    if fixes.is_dir() and fixes.resolve().is_relative_to(resolved_root):
-        for path in sorted(walk_files(fixes, {".md"})):
-            if path.is_file() and path.resolve().is_relative_to(resolved_root) and not file_effectively_empty(path):
-                populated_failure_files.append(rel(root, path))
+            populated_failure_files.append("GAPS.md")
+    for folder in ("fixes", "logs"):
+        directory = shell / folder
+        if not directory.is_dir() or not directory.resolve().is_relative_to(resolved_root):
+            continue
+        for path in sorted(walk_files(directory, {".md"})):
+            if not dated_record(path, directory):
+                continue
+            if not path.is_file() or not path.resolve().is_relative_to(resolved_root):
+                continue
+            if folder == "logs":
+                if not re.search(r"\bfriction\b", read_text(path), re.IGNORECASE):
+                    continue
+            elif file_effectively_empty(path):
+                continue
+            populated_failure_files.append(rel(root, path))
     if populated_failure_files:
         dim.add(2, "Populated failure-tracking files: " + ", ".join(populated_failure_files))
 

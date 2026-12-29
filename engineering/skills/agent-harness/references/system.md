@@ -1,6 +1,6 @@
 # Repo-Local Learning System
 
-Last updated: 2026-04-25
+Last updated: 2026-12-29
 
 Run this reference when: the user says "save what we learned", "update learning", "extract lessons", "mine this session", "remember this repo pattern", or wants a `learning/` folder that stores engineering knowledge; or when a session ends and the learning loop should be run to consolidate discoveries into durable artifacts.
 
@@ -49,7 +49,7 @@ After the learning artifacts are written, check whether the knowledge should als
 
 - `AGENTS.md` / `CLAUDE.md` for stable operating rules and repo facts.
 - The root instruction docs that own collaboration stance and decision heuristics (see `use-afs` for the set).
-- In-folder docs such as `README.md`, `ARC.md`, `SETUP.md` when teammates benefit.
+- In-folder docs such as `README.md`, `ARCHITECTURE.md`, `SETUP.md` when teammates benefit.
 - AFS documentation surfaces for human-readable discoveries — verified lessons, durable facts, fixes, change notes, audits, plans, results, specs, references, cookbooks, knowledge, and runbooks.
 
 **Documentation placement rules** are owned by the `code-documentation` skill, and **AFS paths and naming are owned by `use-afs`**. Read `skills/code-documentation/SKILL.md` before writing so the content lands in the right current-vs-historical surface, and resolve every AFS path through `use-afs`. If `use-afs` is not installed, stop and report the install command instead of guessing a path.

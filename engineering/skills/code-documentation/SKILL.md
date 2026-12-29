@@ -6,7 +6,7 @@ version: 2.0.0
 
 # Code Documentation
 
-Last updated: 2026-10-10
+Last updated: 2026-12-29
 
 Write documentation that stays close to the code, stays coherent over time, and gives humans and agents one clear place to look.
 
@@ -132,9 +132,10 @@ Before creating or expanding docs:
 
 1. Check whether the topic already exists in both a historical path and a living path.
 2. Decide which file should own the current truth.
-3. Move misplaced docs with plain `mv` and normalize missing structure with plain `mkdir`.
-4. Remove redundant docs when they add no historical value and only create drift.
-5. Keep timestamped docs as evidence, not as the current contract.
+3. Check scripts, package file lists, study manifests, indexes and other repositories for consumers. Search by path and digest before moving files. Keep frozen inputs at their registered paths and record unresolved conflicts in `GAPS.md`.
+4. Rebase relative paths, verify incoming links and anchors, and update the reference catalog and source destinations. Preserve unread material and immutable records.
+5. Cite non-obvious claims inline. Check commit-specific links at the cited revision. Check replay and packaged documentation against the proposed revision.
+6. Keep timestamped evidence distinct from living guidance. Organize ongoing research by subject with ordered questions, hypotheses, reasoning, method, evidence and status.
 
 Examples:
 
@@ -149,7 +150,7 @@ Examples:
 - `memory` can shape how memory systems persist and retrieve information, but durable human-readable documentation should still route through this skill's contract.
 - `auto-improve` should continuously improve the root instruction docs as first-class targets in its self-improvement loops, the same way it improves skills and knowledge.
 - `use-afs` is the authoritative and only source for AFS layout and naming conventions. Never expand AFS guidance inline here.
-- Use the shared [promotion matrix](../../../references/docs/promotion-matrix.md) when deciding whether a signal belongs in memory rules, `facts/`, `lessons/`, `fixes/`, Drive source provenance, `knowledge/`, generated improvement bundles, or living docs.
+- Use the shared [promotion matrix](../../../references/docs/promotion-matrix.md) when deciding whether a signal belongs in memory rules, `facts/`, `lessons/`, `fixes/`, source provenance, `knowledge/`, generated improvement bundles, or living docs.
 
 ## Workflow
 

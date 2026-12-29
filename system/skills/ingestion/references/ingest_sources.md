@@ -1,6 +1,6 @@
 # Ingest Sources Playbook
 
-Last updated: 2026-11-18
+Last updated: 2026-12-29
 
 Use this reference for source-specific extraction. Read the parent
 [`brain contract`](../../brain/references/brain_contract.md) and applicable
@@ -10,7 +10,9 @@ SHA256, fetched date, source type, and unprocessed/processed/blocked status.
 
 ## General contract
 
-1. Select the requested workspace and ownership-appropriate connected Drive account.
+1. Select the requested workspace and intake route. Process temporary `raw/`
+   entries in place. Link to Slack #raw and other external originals through
+   the authorized source. For Drive transfers verify the account and destination.
 2. Create an invocation-owned temporary extraction directory outside the repo:
    ```sh
    capture_dir=$(mktemp -d "${TMPDIR:-/tmp}/afs-ingest.XXXXXX")
@@ -22,7 +24,7 @@ SHA256, fetched date, source type, and unprocessed/processed/blocked status.
    flagged content stays local and blocked; do not upload it, execute it, or
    silently redact bytes and claim an unchanged original. Report only sanitized
    blockers. Root rules keep all credentials ephemeral.
-4. Upload originals and relevant captures through the authorized Drive connector.
+4. For authorized Drive preservation, upload originals and relevant captures through the authorized Drive connector.
    Verify remote download size and SHA256 before removing an explicitly migrated
    local original. Missing access is a blocker, not a local raw-folder fallback.
 5. Record provenance and reading status in `SOURCES.md`. Capture metadata may use
@@ -31,7 +33,7 @@ SHA256, fetched date, source type, and unprocessed/processed/blocked status.
 6. Compile readable evidence into existing maintained owners. Knowledge requires
    unique generalized synthesis; copied summaries remain source or library material.
 7. Mark catalog entries processed only after successful owner writes; retain
-   originals in Drive. Remove only owned temporary captures after preservation.
+   originals in their approved location. Remove only owned temporary captures after preservation.
 
 Metadata-only sources, previews, login walls, paywalls, missing media, and
 unsupported binaries remain blocked. Extraction tooling does not grant access
