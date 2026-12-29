@@ -76,13 +76,13 @@ class MemoryQualityTests(unittest.TestCase):
         self.write("docs/research/2026/README.md", body)
         self.write("docs/research/links/README.md", body.split("## Method")[0])
         self.assertEqual(self.score().score, 0)
-        self.write("docs/research/links/README.md", body.replace("## Method", "## Method ##  "))
+        self.write("docs/research/links/README.md", body.replace("## Method", "   ## Method ##  "))
         self.assertEqual(self.score().evidence, ["Research unit definitions: docs/research/links/README.md"])
 
     def test_examples_and_unordered_questions_are_not_research(self) -> None:
         body = "## Questions and order\n1. Which route loses links?\n"
         body += "\n".join(f"## {name}\n{FAILURE_RECORD}" for name in ("Hypotheses", "Reasoning", "Method", "Evidence and status"))
-        for content in ("~~~~md\n" + body + "\n~~~~", body.replace("1. ", "- "),
+        for content in (body.replace("## ", "    ## "), "~~~~md\n" + body + "\n~~~~", body.replace("1. ", "- "),
                         body.replace(FAILURE_RECORD, "### More details\n", 1)):
             with self.subTest(content=content[:40]):
                 self.write("docs/research/links/README.md", content)

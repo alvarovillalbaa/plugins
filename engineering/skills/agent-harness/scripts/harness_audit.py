@@ -166,7 +166,7 @@ def research_sections(text: str) -> dict[str, str]:
         elif not re.match(r"^ {0,3}#{3,6}(?:\s|$)", line):
             lines.append(line)
     sections = {}
-    for part in re.split(r"^##[ \t]+", "\n".join(lines), flags=re.MULTILINE)[1:]:
+    for part in re.split(r"^ {0,3}##[ \t]+", "\n".join(lines), flags=re.MULTILINE)[1:]:
         heading, _, body = part.partition("\n")
         heading = re.sub(r"[ \t]+#+[ \t]*$", "", heading)
         sections.setdefault(heading.strip(), body.strip())
