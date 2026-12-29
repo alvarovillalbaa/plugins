@@ -1,0 +1,19 @@
+- Split delivery, AI systems and general agent coordination across [the new owners](../../../../references/docs/owner-migration.md).
+- Separated operating finance from investment decisions. Retained reusable analytical methods in Finance.
+- Moved design, sales, marketing, procurement and documentation reviews to their decision owners.
+- Added twelve [independently installable disciplines](../../../../README.md#active-plugins) with skill examples, worksheets and evaluation cases.
+- Added gameplay and [render review](../../../../design/skills/scene-rendering/references/render-review.md) guidance for interactive scenes and video.
+- Expanded scientific research, technology intelligence, invention, operations, project delivery and quality guidance.
+- Updated [history and logs](../../../../software-engineering/skills/code-documentation/SKILL.md) and the evidence required for instruction repairs.
+- Added audience-specific writing guidance and [test storage checks](../../../../software-engineering/skills/testing/scripts/disposable_storage.py).
+- Generated [skill routes](../../../../skills-chaining-map.md) from owner declarations. Separated external skill pins from reading sources.
+- Added [checkpoint validation](../../../../system/skills/agentic-graphs/references/checkpoint.md) for selected branches, revision history and shared limits.
+- Added [portable manifests and isolated exports](../../../../references/docs/portable-plugins.md). Retained native adapters.
+- Added opt-in setup, private scope history and preference transfer. Kept behavioral learning subject to review.
+- Extended [managed updates](../../../../references/docs/managed-updates.md) with group holds, one-time transfers, release previews and rollback receipts.
+- Added a read-only [binding audit](../../../../scripts/audit_skill_bindings.py). Host definitions remain under their existing owners.
+- Verified the candidate against the [catalog and installer checks](../../../results/2026/12-29/plugin-architecture.md). Publication remains separate.
+- Checked both Git endpoints and [reviewed existing examples](../../../../references/docs/PRIVACY.md#reviewing-source-moves). Preserved the privacy gate.
+- Extended both CI filters and added route, packaging and isolated database checks.
+- Added review by exact merged component digest and declared cases for high-impact local policies.
+- Rehearsed isolated native installs, updates and graph replay. Documented [host-specific behavior](../../../../references/docs/portable-plugins.md).

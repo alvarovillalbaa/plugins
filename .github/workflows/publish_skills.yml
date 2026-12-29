@@ -4,13 +4,27 @@ on:
   push:
     branches: [main]
     paths:
-      - "system/skills/**"
+      - "aerospace-engineering/skills/**"
+      - "ai-engineering/skills/**"
+      - "career/skills/**"
+      - "customer-success/skills/**"
+      - "design/skills/**"
+      - "energy-engineering/skills/**"
+      - "entrepreneurship/skills/**"
+      - "finance/skills/**"
+      - "fitness/skills/**"
+      - "hardware-engineering/skills/**"
+      - "investing/skills/**"
+      - "legal/skills/**"
       - "marketing/skills/**"
-      - "sales/skills/**"
-      - "engineering/skills/**"
+      - "mechanical-engineering/skills/**"
+      - "procurement/skills/**"
       - "product/skills/**"
-      - "finances/skills/**"
       - "productivity/skills/**"
+      - "sales/skills/**"
+      - "software-engineering/skills/**"
+      - "system/skills/**"
+      - "travel/skills/**"
       - "public/**"
       - "publish_targets.yml"
       - ".github/workflows/publish_skills.yml"
@@ -42,15 +56,19 @@ jobs:
       - name: Run bundled contract tests
         run: python3 scripts/run_skill_tests.py .
 
+      - name: Verify routes and package contents before publication
+        run: |
+          python3 scripts/skill_routes.py --check
+          python3 scripts/generate_discovery_catalog.py --check
+          python3 scripts/component_graph.py build --check
+          python3 scripts/portable_plugins.py --check
+
       - name: Publish skills that differ from targets
         env:
           TOKEN: ${{ secrets.SKILL_PUBLISH_TOKEN }}
         run: |
           set -euo pipefail
           ROOT="${GITHUB_WORKSPACE}"
-
-          # guard: never run without token
-          [ -n "${TOKEN:-}" ] || (echo "Missing SKILL_PUBLISH_TOKEN" && exit 1)
 
           SKILLS=$(yq -r '.skills // {} | keys[]' "${ROOT}/publish_targets.yml")
 
@@ -59,6 +77,7 @@ jobs:
             exit 0
           fi
 
+          [ -n "${TOKEN:-}" ] || (echo "Missing SKILL_PUBLISH_TOKEN" && exit 1)
           for SKILL in $SKILLS; do
             DEST_REPO=$(yq -r ".skills.${SKILL}.repo" "${ROOT}/publish_targets.yml")
 
