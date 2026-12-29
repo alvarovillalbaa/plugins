@@ -1,8 +1,10 @@
 # Lead Magnet Strategy
 
+Last updated: 2026-12-29
+
 Use this reference when the user wants to create, plan, evaluate, or improve a lead magnet for email capture or lead generation.
 
-This is the general strategy layer. If the request is specifically about turning survey responses into ranked pain-point segments and then choosing a lead magnet, load `survey-to-lead-magnet.md` directly.
+This is the general strategy layer. If the request is specifically about turning survey responses into ranked pain-point segments and then choosing a lead magnet, load [survey-to-lead-magnet.md](../../lead-magnets/references/survey-to-lead-magnet.md) directly.
 
 ---
 
@@ -190,7 +192,7 @@ Content upgrades usually outperform generic sidebar offers because intent is alr
 - CTA copy
 - delivery method
 
-If test design becomes the main task, hand off to `../product-development/references/experiment-playbook.md` and `../product-development/references/statistics-reference.md`.
+If test design becomes the main task, hand off to [experiment-playbook.md](../../experiments/references/experiment-playbook.md) and [statistics-reference.md](../../experiments/references/statistics-reference.md).
 
 ---
 

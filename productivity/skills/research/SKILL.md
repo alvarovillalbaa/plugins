@@ -1,6 +1,6 @@
 ---
 name: research
-description: Router for market, vendor, customer, SEO-gap, and prospect research.
+description: Investigate scientific questions, evaluate AI research, track technology developments and synthesize evidence. Route commercial and product questions by decision owner.
 ---
 
 # Research Router
@@ -8,19 +8,46 @@ description: Router for market, vendor, customer, SEO-gap, and prospect research
 ## Children
 
 - [`market-competitor-research`](../market-competitor-research/SKILL.md) - Market Competitor Research work.
-- [`diligence-vendor-research`](../diligence-vendor-research/SKILL.md) - Diligence Vendor Research work.
-- [`seo-competitor-gap`](../seo-competitor-gap/SKILL.md) - Seo Competitor Gap work.
-- [`prospect`](../prospect/SKILL.md) - Prospect work.
 
 ## Route
 
 | Request | Use |
 | --- | --- |
 | market competitor research requests | [`market-competitor-research`](../market-competitor-research/SKILL.md) |
-| diligence vendor research requests | [`diligence-vendor-research`](../diligence-vendor-research/SKILL.md) |
-| Customer qualitative research, interviews, ICP learning, pain synthesis, account enrichment, or lead qualification | [`discovery`](../../../product/skills/discovery/SKILL.md) |
-| seo competitor gap requests | [`seo-competitor-gap`](../seo-competitor-gap/SKILL.md) |
-| prospect requests | [`prospect`](../prospect/SKILL.md) |
+| diligence vendor research requests | [`diligence-vendor-research`](../../../procurement/skills/diligence-vendor-research/SKILL.md) |
+| Customer interviews, product needs or segment hypotheses | [Product discovery](../../../product/skills/discovery/SKILL.md) |
+| seo competitor gap requests | [`seo-competitor-gap`](../../../marketing/skills/seo-competitor-gap/SKILL.md) |
+| Account enrichment, buyer research or lead qualification | [Sales prospect research](../../../sales/skills/prospect/SKILL.md) |
+| Scientific synthesis, a reproducible study or technology intelligence | Handle here |
+
+## Evidence and scientific research
+
+1. Frame the question, decision and date range. Record search terms, inclusion
+   criteria, conflicting evidence and sources checked. Trace claims to primary
+   material and distinguish independent findings from repeated citations.
+2. Before a study, define the hypothesis, competing explanation, unit of
+   analysis, baseline, primary outcome, uncertainty measure and stopping rule.
+   Record exclusions, permissions, safety constraints and any protocol changes.
+3. Use a comparison that isolates the factor of interest. Check selection bias,
+   missing observations, confounding and independence. For AI research, freeze
+   model revisions, prompts, tools, decoding settings and budgets. Separate
+   development and held-out examples. Use [AI evaluations](../../../ai-engineering/skills/ai-evals/SKILL.md)
+   for graders, leakage checks and repeat runs.
+4. Report effect size, uncertainty, negative results, limitations and the evidence
+   that would change the conclusion. Separate exploratory findings from tests
+   of the original hypothesis. Label synthetic data and simulations.
+5. Record the protocol, input versions, seeds where relevant, commands, results
+   and next replication step with the authorized owner. Keep sensitive inputs
+   private. Distinguish a proposed method from a completed study.
+
+## Technology intelligence
+
+Date each signal and verify the underlying release, paper, standard or public
+artifact. Compare availability, maturity, license, dependencies, cost and
+performance on the same task. Distinguish announced capability from a
+reproducible result. Recommend an evaluation, monitoring trigger or rejection
+with reasons and a review owner. A watchlist does not start a schedule.
+Use [the synthesis template](templates/research-synthesis-report.md) for a handoff.
 
 ## Chain Rules
 
@@ -30,6 +57,11 @@ Chain to these skills when the task crosses this skill's boundary:
 - `go-to-market`
 - `product-development`
 - `outreach`
+- `diligence-vendor-research`
+- `seo-competitor-gap`
+- `prospect`
+- `discovery`
+- `ai-evals`
 
 ## Operating Rules
 

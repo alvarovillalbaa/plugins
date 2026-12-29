@@ -32,4 +32,4 @@ python3 scripts/audit_agents.py .
 
 The audit enforces profile parity, complete same-plugin skill coverage, resolvable skills, required scope and boundary sections, duplicate/high-overlap checks, bounded agent size, and portability rules.
 
-See [`agents-review.md`](agents-review.md) for the current portfolio decisions and plugin-by-plugin coverage evidence.
+See the [earlier review](agents-review.md) for historical decisions. Run the audit above for current coverage.

@@ -1,0 +1,16 @@
+{
+  "name": "entrepreneurship",
+  "description": "Test venture assumptions and make founder decisions against evidence and runway.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Agent Company"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "entrepreneurship",
+    "venture-model",
+    "venture-validation"
+  ],
+  "displayName": "Entrepreneurship"
+}

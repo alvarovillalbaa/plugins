@@ -36,7 +36,7 @@ class AutoImproveContractTests(unittest.TestCase):
         paths = (
             self.skill / "SKILL.md",
             self.skill / "references" / "routing-guide.md",
-            ROOT / "engineering" / "skills" / "agent-harness" / "references" / "autoimprove.md",
+            ROOT / "system" / "skills" / "agent-harness" / "references" / "autoimprove.md",
         )
         commands: list[str] = []
         for path in paths:
@@ -81,9 +81,9 @@ class AutoImproveContractTests(unittest.TestCase):
             {
                 "external-skill:teach",
                 "external-skill:use-afs",
-                "external-skill:writing-great-skills",
-                "skill:engineering/code-documentation",
-                "skill:engineering/quality-assurance",
+                "external-skill:writing-for-agents",
+                "skill:software-engineering/code-documentation",
+                "skill:software-engineering/quality-assurance",
                 "skill:system/ingestion",
                 "skill:system/loops",
                 "skill:system/memory",

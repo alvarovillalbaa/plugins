@@ -1,0 +1,16 @@
+{
+  "name": "mechanical-engineering",
+  "description": "Evaluate mechanical concepts, fits and manufacturing tolerances against requirements.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Agent Company"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "mechanical-engineering",
+    "mechanical-design",
+    "tolerance-analysis"
+  ],
+  "displayName": "Mechanical Engineering"
+}

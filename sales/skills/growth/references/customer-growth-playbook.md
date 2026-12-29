@@ -74,7 +74,7 @@ Nudges should be useful to the customer (tip, milestone, relevant feature), not 
 - **Lead with the customer's outcome**, not your renewal/quota.
 - **No pushy expansion** before value is delivered — it accelerates churn.
 - **Real data** — health scores and ROI claims use actual usage/results, not guesses.
-- **Human-gated** — outreach, commercial offers, and downgrade/save terms need approval and `finances` coordination.
+- **Human-gated** — outreach, commercial offers, and downgrade/save terms need approval and `finance` coordination.
 - **Confidential** — treat customer usage and account data as sensitive.
 
 ## Handoffs

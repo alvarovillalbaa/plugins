@@ -5,7 +5,7 @@ argument-hint: "[account, prospect, URL, or research goal]"
 allowed-tools: [Read, Write, AskUserQuestion, Skill]
 ---
 
-Use skill: **productivity/prospect** from the Productivity plugin.
+Use skill: **sales/prospect** from the Productivity plugin.
 
 1. **Gather inputs** – Ask for URLs, notes, CRM data, or the account and persona to focus on.
 2. **Build the brief** – Use `prospect` to produce the research artifact with evidence, fit, and recommended next motion.

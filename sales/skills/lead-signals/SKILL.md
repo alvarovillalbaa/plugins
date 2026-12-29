@@ -158,7 +158,7 @@ same evidence.
 Never claim the signals are connected or visible until both the records and
 filtered views pass read-back verification.
 
-## Chain rules
+## Chain Rules
 
 - Chain to `prospect` for a complete account/persona brief, ICP/ICA scoring, or
   next-best-motion analysis beyond atomic signal capture.

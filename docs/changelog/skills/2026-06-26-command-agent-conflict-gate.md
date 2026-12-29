@@ -33,7 +33,7 @@
 ## Fixed
 
 - Corrected `finances/skills/finances/README.md` install and source paths.
-- Corrected `productivity/skills/prospect/README.md` install and source paths.
+- Corrected install and source paths for Productivity’s prospect README (now [in Sales](../../../sales/skills/prospect/README.md)).
 - Updated `engineering/commands/repo-review.md` to reference the existing
   `visualization` skill instead of missing `visualizer`.
 - Added missing `name: research` frontmatter to

@@ -1,17 +1,18 @@
 {
   "name": "product",
-  "displayName": "Product",
-  "version": "3.0.0",
-  "description": "Product development, product marketing, and product design workflows",
+  "description": "Own discovery, product scope, positioning, pricing strategy and product experiments.",
+  "version": "5.0.0",
   "author": {
-    "name": "Agent Company",
-    "email": "alvarovillalbaa@icloud.com"
+    "name": "Agent Company"
   },
   "license": "MIT",
   "keywords": [
+    "agent-skills",
     "product",
-    "design",
-    "strategy",
-    "marketing"
-  ]
+    "buyer-psychology",
+    "content-led",
+    "cro",
+    "discovery"
+  ],
+  "displayName": "Product"
 }

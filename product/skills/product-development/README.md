@@ -15,10 +15,11 @@ Product management and product strategy skill covering discovery, prioritization
 
 ## Install
 
+From the source clone, select a target project and preview the managed install.
+
 ```bash
-npx -y skills add ./product/skills/product-development
-mkdir -p ~/.codex/skills
-cp -R product/skills/product-development ~/.codex/skills/
+./scripts/plugins install --project /path/to/project --dry-run skill:product/product-development
+./scripts/plugins install --project /path/to/project skill:product/product-development
 ```
 
 Codex `$skill-installer` path:
@@ -30,7 +31,6 @@ https://github.com/alvarovillalbaa/plugins/tree/main/product/skills/product-deve
 ## What is bundled
 
 - `references/`
-- `scripts/`
 
 This is the main product skill in the repo. The full workflow map is in [`SKILL.md`](./SKILL.md).
 

@@ -1,0 +1,37 @@
+{
+  "name": "software-engineering",
+  "description": "Build, operate, test and document software, infrastructure and secure services.",
+  "version": "5.0.0",
+  "author": {
+    "name": "Agent Company"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "software-engineering",
+    "accessibility",
+    "agentic-development",
+    "api-pentest",
+    "apis"
+  ],
+  "homepage": "https://github.com/alvarovillalbaa/plugins",
+  "repository": "https://github.com/alvarovillalbaa/plugins",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Software Engineering",
+    "shortDescription": "Software Engineering workflows",
+    "longDescription": "Build, operate, test and document software, infrastructure and secure services.",
+    "developerName": "Agent Company",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Agent skills",
+      "Software delivery",
+      "Evaluation and verification"
+    ],
+    "websiteURL": "https://github.com/alvarovillalbaa/plugins",
+    "defaultPrompt": [
+      "Build, operate, test and document software, infrastructure and secure services."
+    ],
+    "brandColor": "#3178C6"
+  }
+}

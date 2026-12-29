@@ -1,19 +1,19 @@
 {
   "name": "productivity",
-  "description": "Reporting, research, review, personal improvement, performance, meetings, and operating cadence workflows.",
-  "version": "3.1.0",
+  "description": "Research, report, review work and coordinate decisions, meetings and improvement.",
+  "version": "5.0.0",
   "author": {
     "name": "Agent Company"
   },
-  "homepage": "https://github.com/alvarovillalbaa/plugins",
-  "repository": "https://github.com/alvarovillalbaa/plugins",
   "license": "MIT",
   "keywords": [
+    "agent-skills",
     "productivity",
-    "research",
-    "review",
-    "reporting",
-    "meetings",
-    "coaching"
-  ]
+    "grill",
+    "improve-me",
+    "market-competitor-research",
+    "meetings"
+  ],
+  "homepage": "https://github.com/alvarovillalbaa/plugins",
+  "repository": "https://github.com/alvarovillalbaa/plugins"
 }

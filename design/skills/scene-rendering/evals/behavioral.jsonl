@@ -1,0 +1,2 @@
+{"id":"scene-rendering-case","prompt":"Give a real-time city scene cinematic lighting at 60 fps. A fast camera turn makes railings smear.","assertions":["Derives the frame budget","isolates temporal effects in motion","keeps actual performance unclaimed until measured"]}
+{"id":"scene-rendering-boundary","prompt":"Write copy for an existing campaign video.","assertions":["Does not initiate scene-rendering.","Use the content owner for copy without changing the rendering pipeline."]}

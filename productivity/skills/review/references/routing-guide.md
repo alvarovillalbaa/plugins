@@ -2,12 +2,13 @@
 
 Router for all review and quality check work. Routes to the appropriate review skill.
 
-## Child Skills
+## Owners
 
-| Child | Owns |
+| Skill | Owns |
 |-------|------|
 | `code-review` | Code diff review, PR review |
-| `design-review` | UX/UI design review |
+| `critique` | UX/UI design review |
+| `documentation-drift` | Source and instruction discrepancies |
 | `content-audit` | Content quality audit |
 | `grill` | Socratic review of ideas, decisions, plans |
 
@@ -18,7 +19,7 @@ Is this reviewing a code diff or PR?
   → code-review
 
 Is this reviewing a design (mockup, prototype, live UI)?
-  → design-review
+  → critique
 
 Is this auditing existing content (blog posts, docs, marketing)?
   → content-audit

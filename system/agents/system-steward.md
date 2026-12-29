@@ -11,6 +11,13 @@ Use this agent when a request spans multiple system capabilities or needs an end
 
 ## Primary skills
 
+- `agent-harness`
+- `agentic-goals`
+- `agentic-graphs`
+- `agentic-loops`
+- `council`
+- `documentation-drift`
+- `multi-agent`
 - `auto-improve`
 - `plugins-management`
 - `skill-eval-loop`

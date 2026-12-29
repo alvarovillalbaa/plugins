@@ -1,17 +1,19 @@
 {
   "name": "product",
-  "description": "Product development, product marketing, and product design workflows for the agent company.",
-  "version": "3.0.0",
+  "description": "Own discovery, product scope, positioning, pricing strategy and product experiments.",
+  "version": "5.0.0",
   "author": {
     "name": "Agent Company"
   },
-  "homepage": "https://github.com/alvarovillalbaa/plugins",
-  "repository": "https://github.com/alvarovillalbaa/plugins",
   "license": "MIT",
   "keywords": [
+    "agent-skills",
     "product",
-    "design",
-    "strategy",
-    "marketing"
-  ]
+    "buyer-psychology",
+    "content-led",
+    "cro",
+    "discovery"
+  ],
+  "homepage": "https://github.com/alvarovillalbaa/plugins",
+  "repository": "https://github.com/alvarovillalbaa/plugins"
 }

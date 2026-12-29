@@ -16,6 +16,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 from typing import Any, Iterable
 
 
@@ -24,7 +25,7 @@ DEFAULT_GENERATED_GRAPH = "component-graph.json"
 SCHEMA_VERSION = "1.0"
 SLUG_PATTERN = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 COMPONENT_ID_RE = re.compile(
-    rf"^(?:plugin:{SLUG_PATTERN}|(?:skill|command|rule|agent):{SLUG_PATTERN}/{SLUG_PATTERN}|external-skill:{SLUG_PATTERN})$"
+    rf"^(?:plugin:{SLUG_PATTERN}|(?:skill|command|rule|agent):{SLUG_PATTERN}/{SLUG_PATTERN}|external-(?:skill|source):{SLUG_PATTERN})$"
 )
 BACKTICK_REF_RE = re.compile(r"`([^`]+)`")
 RELATIONS = {
@@ -306,6 +307,21 @@ class GraphBuilder:
                         }
                     )
                     self.add_edge(plugin_id, node_id, "contains", _rel(profile, self.root))
+                    if kind == "skill":
+                        resources = {}
+                        for item, purpose in (
+                            ("references", "read"), ("examples", "example"),
+                            ("templates", "template"), ("evals", "test-fixture"),
+                            ("scripts", "review-before-execution"), ("hooks", "host-adapter"),
+                            ("personalization.schema.json", "schema"),
+                        ):
+                            asset = path.parent / item
+                            if asset.exists():
+                                if asset.is_symlink() or not asset.resolve().is_relative_to(path.parent.resolve()):
+                                    raise GraphError(f"unsafe skill resource: {asset}")
+                                resources[item] = purpose
+                        if resources:
+                            self.nodes[node_id]["resources"] = resources
 
     def scan_external(self) -> None:
         sources = self.contract["sources"]
@@ -316,17 +332,26 @@ class GraphBuilder:
         for relative, section, installable in registries:
             path = self.root / relative
             for name, metadata in sorted(_registry_entries(path, section).items()):
-                node_id = f"external-skill:{name}"
-                if node_id in self.nodes:
+                kind = "external-skill" if installable else "external-source"
+                node_id = f"{kind}:{name}"
+                if f"external-skill:{name}" in self.nodes or node_id in self.nodes:
                     raise GraphError(f"external registry name `{name}` is declared more than once")
+                url = urlsplit(metadata.get("homepage", ""))
+                if url.scheme != "https" or not url.hostname or url.username or url.password:
+                    raise GraphError(f"{path}: invalid HTTPS source for `{name}`")
                 node: dict[str, Any] = {
                     "id": node_id,
-                    "kind": "external-skill",
+                    "kind": kind,
                     "name": name,
                     "path": _rel(path, self.root),
                     "installable": installable,
+                    "action": "review-for-setup" if installable else "read-only",
+                    "provenance": metadata.get("provenance", "third-party"),
                 }
-                for field in ("owner", "repo", "ref", "domain", "install_name"):
+                if installable:
+                    node["source_path"] = metadata["path"]
+                for field in ("owner", "repo", "ref", "domain", "install_name", "homepage",
+                              "purpose", "authority", "review", "condition"):
                     if metadata.get(field):
                         node[field] = metadata[field]
                 self.add_node(node)
@@ -598,6 +623,10 @@ class GraphBuilder:
                 source = self._unique_skill(internal_name, skill_index, location)
                 for external_name in external_names:
                     target = f"external-skill:{external_name}"
+                    citation = f"external-source:{external_name}"
+                    if citation in self.nodes:
+                        self.add_edge(source, citation, "references", location)
+                        continue
                     if target not in self.nodes:
                         raise GraphError(f"{location}: unknown external skill or source `{external_name}`")
                     self.add_edge(source, target, "chains-to", location)
@@ -644,6 +673,22 @@ class GraphBuilder:
                 raise GraphError(f"edge references unknown source `{source}`")
             if target not in self.nodes:
                 raise GraphError(f"edge references unknown target `{target}`")
+            resource = self.nodes[target]
+            policy = {"action": "consider", "required": False}
+            if self.nodes[source]["kind"] == "command" and relation == "routes-to":
+                policy = {"action": "resolve-owner", "required": True}
+            if resource["kind"] == "external-source":
+                if relation != "references":
+                    raise GraphError(f"read-only citation `{target}` cannot be invoked")
+                policy = {"action": "read-only", "required": False}
+            elif resource["kind"] == "external-skill":
+                required = resource.get("condition") == "afs-work"
+                policy = {
+                    "action": "use-if-approved",
+                    "condition": resource.get("condition", resource.get("domain", "when relevant")),
+                    "required": required,
+                    "missing": "pause-selected-branch" if required else "skip-and-report",
+                }
             edges.append(
                 {
                     "from": source,
@@ -651,6 +696,7 @@ class GraphBuilder:
                     "relation": relation,
                     "execution": execution,
                     "origins": sorted(origins),
+                    **policy,
                 }
             )
         return {
@@ -802,6 +848,7 @@ def resolve_graph(
     relations: Iterable[str] | None = None,
     *,
     available_only: bool = False,
+    selection: Iterable[str] | None = None,
 ) -> dict[str, Any]:
     """Resolve a finite breadth-first candidate closure from a cyclic graph.
 
@@ -820,13 +867,16 @@ def resolve_graph(
     node_ids = set(nodes_by_id)
     if root_id not in node_ids:
         raise GraphError(f"unknown component `{root_id}`")
+    selected = None if selection is None else {root_id, *selection}
+    if selected and selected - node_ids:
+        raise GraphError(f"unknown selection: {sorted(selected - node_ids)}")
     allowed = set(relations or graph.get("resolution", {}).get("traverse_relations", DEFAULT_TRAVERSE_RELATIONS))
     unknown_relations = sorted(allowed - RELATIONS)
     if unknown_relations:
         raise GraphError(f"unsupported traversal relation(s): {', '.join(unknown_relations)}")
 
     adjacency: dict[str, list[dict[str, Any]]] = {node_id: [] for node_id in node_ids}
-    for edge in _filtered_edges(graph, allowed):
+    for edge in _filtered_edges(graph, allowed, selected):
         adjacency[edge["from"]].append(edge)
     for node_id in adjacency:
         adjacency[node_id].sort(
@@ -885,6 +935,10 @@ def resolve_graph(
         depth += 1
 
     cycles = cycle_edges(graph, allowed, visited)
+    if selected is not None:
+        omitted = sorted(selected - visited - unavailable_ids)
+        if omitted:
+            raise GraphError(f"selection has no selected path from {root_id}: {omitted}")
     return {
         "schema_version": SCHEMA_VERSION,
         "artifact_kind": "component-relationship-candidate-closure",
@@ -944,6 +998,7 @@ def build_parser() -> argparse.ArgumentParser:
         "resolve", help="inspect one component's cycle-safe relationship candidate closure"
     )
     resolve.add_argument("component", help="canonical component id")
+    add_selection_arguments(resolve)
     resolve.add_argument("--root", default=".", help="repository root")
     resolve_source = resolve.add_mutually_exclusive_group()
     resolve_source.add_argument(
@@ -964,6 +1019,14 @@ def build_parser() -> argparse.ArgumentParser:
     )
     resolve.add_argument("--output", help="write resolution JSON here; default is stdout")
     return parser
+
+
+def add_selection_arguments(parser: argparse.ArgumentParser) -> None:
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--direct", dest="selection", action="store_const", const=[],
+                       help="inspect only the requested component")
+    scope.add_argument("--select", dest="selection", action="append", metavar="ID",
+                       help="restrict discovery to the root and these connected candidates (repeatable)")
 
 
 def _contract_arg(root: Path, value: str | None) -> Path | None:
@@ -1027,6 +1090,7 @@ def main(argv: list[str] | None = None) -> int:
             args.component,
             args.relation,
             available_only=args.available_only,
+            selection=args.selection,
         )
         _write_json(result, args.output)
         return 0

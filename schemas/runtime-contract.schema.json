@@ -38,7 +38,7 @@
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "items": { "enum": ["invocation", "session", "project", "default"] }
+          "items": { "enum": ["invocation", "session", "project", "user", "organization", "default"] }
         },
         "placeholder_syntax": {
           "type": "array",

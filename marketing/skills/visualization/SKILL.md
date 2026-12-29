@@ -317,8 +317,8 @@ For comparisons and audits:
 - `templates/review.html`: Starter shell for audits, plan reviews, and comparisons.
 - `templates/slide-mode.html`: Starter shell for presentation-style output.
 
-## Related Skills
+## Chain Rules
 
-- Use `slides` when the user needs a full presentation system rather than a single visual artifact.
-- Use `quality-assurance` or `agentic-development` first when the hard part is the underlying technical review, then use `visualization` to present the result.
-- Use `code-documentation` when the primary output should be written documentation rather than a visual page.
+- Chain to `slides` when the user needs a full presentation system rather than a single visual artifact.
+- Chain to `quality-assurance` or `agentic-development` first when the hard part is the underlying technical review, then present the result here.
+- Chain to `code-documentation` when the primary output should be written documentation rather than a visual page.

@@ -1,0 +1,2 @@
+{"id":"portfolio-review-case","prompt":"My portfolio began at 100, grew to 110, received a deposit of 50 and ended at 168. Assume no other flows. What was performance?","assertions":["Separates the 50 deposit","links the two periods to 15.5%","identifies missing benchmark context"]}
+{"id":"portfolio-review-boundary","prompt":"Analyze the latest filing for one public company.","assertions":["Does not initiate portfolio-review.","Use investment-thesis for security-specific research."]}

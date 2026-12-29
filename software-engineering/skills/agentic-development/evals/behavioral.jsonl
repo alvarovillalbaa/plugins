@@ -1,0 +1,2 @@
+{"id":"regression-history","prompt":"A setting stopped respecting project policy after a refactor. The file was renamed. Investigate before changing it.","assertions":["checks current behavior and the smallest relevant history including the rename","compares a known-good revision with the affected one","distinguishes correlation from causation"]}
+{"id":"small-edit","prompt":"Fix one obvious spelling error in a local comment. The intended word is supplied.","assertions":["keeps the edit local","avoids unnecessary Git history or orchestration"]}

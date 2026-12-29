@@ -62,3 +62,7 @@ Route a request for broader growth coaching to [`improve-me`](../improve-me/SKIL
 - Read [`references/performance-evidence-and-scoring.md`](references/performance-evidence-and-scoring.md) before constructing the rubric or scores.
 - Compare against [`examples/partial-coverage-example.md`](examples/partial-coverage-example.md) for correct not-evaluated behavior.
 - Use [`templates/performance-review.md`](templates/performance-review.md) for the final artifact.
+
+## Chain Rules
+
+- Chain to `improve-me` for a requested development plan after reviewing performance evidence.

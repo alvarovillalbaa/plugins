@@ -1,0 +1,19 @@
+{
+  "name": "finance",
+  "description": "Manage budgets, accounting, personal finances, runway, taxes and fundraising.",
+  "version": "5.0.0",
+  "author": {
+    "name": "Agent Company"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "finance",
+    "expenses",
+    "finance",
+    "fiscal-close",
+    "fundamentals"
+  ],
+  "homepage": "https://github.com/alvarovillalbaa/plugins",
+  "repository": "https://github.com/alvarovillalbaa/plugins"
+}

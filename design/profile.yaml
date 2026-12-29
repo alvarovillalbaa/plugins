@@ -1,0 +1,23 @@
+slug: design
+version: 1.0.0
+mission: Shape product interfaces, visual systems, interactive experiences and rendered scenes.
+platforms:
+  - claude
+  - codex
+  - cursor
+skills:
+  - critique
+  - design
+  - design-systems
+  - direction
+  - game-design
+  - polish
+  - scene-rendering
+  - taste
+commands:
+agents:
+  - designer
+team:
+  - Product Designer
+  - Technical Artist
+  - Game Designer

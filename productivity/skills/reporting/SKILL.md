@@ -1,20 +1,45 @@
 ---
 name: reporting
-description: Route reporting and content audits while directly owning pentest findings, evidence packaging, severity calibration, remediation guidance, and disclosure communication.
+description: Produce business intelligence, project and operations reports, dashboards, and evidence summaries from authorized sources.
 ---
 
-# Reporting Router
-
-## Children
-
-- [`content-audit`](../content-audit/SKILL.md) - Content Audit work.
+# Reporting
 
 ## Route
 
 | Request | Use |
 | --- | --- |
-| content audit requests | [`content-audit`](../content-audit/SKILL.md) |
+| content audit requests | [`content-audit`](../../../marketing/skills/content-audit/SKILL.md) |
+| Business metrics, recurring reports and delivery reviews | Handle here |
 | Pentest findings, evidence packaging, severity calibration, remediation guidance, or disclosure communication | Handle directly with this skill |
+
+## Business intelligence
+
+1. Identify the audience, decision, baseline and comparison window. Define
+   the metric owner, numerator, denominator, unit, currency, time zone,
+   observation level, eligible population and exclusion rules.
+2. Check permissions, refresh time, source versions and prior snapshots.
+   Validate keys, duplicate rows, missing records, late events and join
+   cardinality. Reconcile totals to the system of record. Separate open
+   periods, missing data and actual zeroes.
+3. Compare equivalent periods or cohorts. Explain changes in volume, mix and
+   rates separately. For a rate use total eligible events over total eligible
+   opportunities. Show counts as well as percentages. Check whether definitions
+   or collection changes explain the result before proposing a cause.
+4. Lead with the decision or exception. Include confidence, source links,
+   cutoff, owner, next action and review date. Provide a reproducible query
+   or calculation and disclose unavailable sources. Apply privacy controls to
+   small groups. Obtain approval before sharing or scheduling distribution.
+
+## Operations and project reporting
+
+Reconcile opening backlog plus arrivals and reopened work minus completions
+and withdrawals against ending backlog. Explain transfers and corrections.
+Compare age, cycle time, capacity, service commitments and rework by stage.
+Trace the bottleneck to one observed handoff and propose a reversible test.
+For project reviews, compare promised and accepted milestones with the same
+scope version. Show dependencies, blocked owners, mitigation, forecast range
+and the next decision. Keep source records intact until a change is authorized.
 
 ## Pentest Reporting Workflow
 
@@ -30,14 +55,15 @@ description: Route reporting and content audits while directly owning pentest fi
 Chain to these skills when the task crosses this skill's boundary:
 
 - `research`
-- `finances`
+- `finance`
 - `product-development`
 - `pentest`
+- `content-audit`
 
 ## Operating Rules
 
-- Keep this parent compact; use children for lane-specific execution depth.
-- Prefer the child skill's bundled resources when a child owns the request.
+- Use only the checks needed for the decision. For recurring work, preserve
+  approved snapshots and record source changes before comparing runs.
 - Preserve local skill rules, repo facts, safety gates, product/channel constraints, and explicit local exceptions over external guidance when they conflict.
 
 ## Shared Map

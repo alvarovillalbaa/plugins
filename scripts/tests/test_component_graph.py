@@ -188,7 +188,7 @@ class ComponentGraphTests(unittest.TestCase):
                 "rule:alpha/defaults",
                 "agent:alpha/worker",
                 "external-skill:ext-one",
-                "external-skill:source-only",
+                "external-source:source-only",
             }.issubset(node_ids)
         )
         edges = {
@@ -198,7 +198,7 @@ class ComponentGraphTests(unittest.TestCase):
         self.assertIn(("plugin:alpha", "skill:alpha/root", "contains", "parallel"), edges)
         self.assertIn(("skill:alpha/root", "skill:alpha/left", "owns", "parallel"), edges)
         self.assertIn(("skill:alpha/root", "external-skill:ext-one", "chains-to", "parallel"), edges)
-        self.assertIn(("skill:alpha/root", "external-skill:source-only", "chains-to", "parallel"), edges)
+        self.assertIn(("skill:alpha/root", "external-source:source-only", "references", "parallel"), edges)
         self.assertIn(("command:alpha/run", "skill:beta/remote", "routes-to", "sequential"), edges)
         self.assertIn(("agent:alpha/worker", "command:alpha/run", "invokes", "parallel"), edges)
         self.assertIn(("agent:beta/reviewer", "skill:beta/remote", "uses", "parallel"), edges)
@@ -292,7 +292,7 @@ class ComponentGraphTests(unittest.TestCase):
             self.build()
 
     def test_resolve_is_breadth_parallel_visit_once_and_reports_cycle_edges(self) -> None:
-        result = component_graph.resolve_graph(self.build(), "skill:alpha/root", ["chains-to"])
+        result = component_graph.resolve_graph(self.build(), "skill:alpha/root", ["chains-to", "references"])
         self.assertEqual(
             result["artifact_kind"],
             "component-relationship-candidate-closure",
@@ -304,7 +304,7 @@ class ComponentGraphTests(unittest.TestCase):
                 ["skill:alpha/root"],
                 [
                     "external-skill:ext-one",
-                    "external-skill:source-only",
+                    "external-source:source-only",
                     "skill:alpha/left",
                     "skill:alpha/right",
                 ],
@@ -343,12 +343,12 @@ class ComponentGraphTests(unittest.TestCase):
         nodes["skill:alpha/right"]["installed"] = False
         nodes["skill:alpha/join"]["installed"] = True
         nodes["external-skill:ext-one"]["installed"] = False
-        nodes["external-skill:source-only"]["installed"] = False
+        nodes["external-source:source-only"]["installed"] = False
 
         result = component_graph.resolve_graph(
             graph,
             "skill:alpha/root",
-            ["chains-to"],
+            ["chains-to", "references"],
             available_only=True,
         )
 
@@ -365,7 +365,7 @@ class ComponentGraphTests(unittest.TestCase):
             [node["id"] for node in result["unavailable_nodes"]],
             [
                 "external-skill:ext-one",
-                "external-skill:source-only",
+                "external-source:source-only",
                 "skill:alpha/right",
             ],
         )

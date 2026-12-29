@@ -58,3 +58,7 @@ returning it.
 - Read [`references/constructive-roast-policy.md`](references/constructive-roast-policy.md) for consent, evidence, and safety boundaries.
 - Compare against [`examples/professional-roast-example.md`](examples/professional-roast-example.md) for tone and structure.
 - Validate structured output with [`scripts/check_roast.py`](scripts/check_roast.py).
+
+## Chain Rules
+
+- Chain to `improve-me` only if the user requests actionable coaching after the critique.

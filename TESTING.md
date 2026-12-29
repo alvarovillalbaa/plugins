@@ -28,13 +28,17 @@ Validate all JSON manifests (`.claude-plugin/`, `.codex-plugin/`, `.cursor-plugi
 ```bash
 bash scripts/validate-json.sh .
 claude plugin validate --strict .
-for department in engineering finances marketing product productivity sales system; do
-  claude plugin validate --strict "$department"
+for profile in */profile.yaml; do
+  claude plugin validate --strict "${profile%/profile.yaml}" || exit 1
 done
+python3 scripts/skill_routes.py --check
+python3 scripts/portable_plugins.py --check
 ```
 
 The `claude` commands are the authoritative Claude manifest/component check
 when the CLI is installed. The repository validators remain runtime-neutral.
+Use the [export and schema checks](references/docs/portable-plugins.md) to
+validate distribution packages separately from the native source tree.
 
 ## Hook and Script Boundary Audit
 

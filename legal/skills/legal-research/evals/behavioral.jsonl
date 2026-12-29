@@ -1,0 +1,2 @@
+{"id":"legal-research-case","prompt":"The notice rule was amended last year. Which version applied to our earlier event? I have only a blog summary.","assertions":["Requires jurisdiction and triggering event","checks commencement and transitional rules","leaves unsupported applicability unresolved"]}
+{"id":"legal-research-boundary","prompt":"Compare the wording between two supplied order forms without a legal opinion.","assertions":["Does not initiate legal-research.","Use contract-review for document comparison."]}

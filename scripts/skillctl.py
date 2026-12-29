@@ -5,6 +5,7 @@ import argparse
 import datetime as dt
 import fnmatch
 import hashlib
+import io
 import json
 import os
 import re
@@ -12,6 +13,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from contextvars import ContextVar
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -32,6 +34,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CANONICAL_REPO = generate_discovery_catalog.REPOSITORY
 # Pin CodeMeta's canonical URL independently of runtime origin and environment overrides.
 SOURCE_REPOSITORY_URL_SHA256 = "c083ebc408700255b9032ce02cda3ecb265e1d17a4ff40cffd6ef267911813ea"
+# Reviewed, full-file example hashes. Changes to the review data need a code review too.
+EXAMPLE_REVIEW_SHA256 = "16d47fd55f2c100ef001be9987f66c5d2a7defa2936ca120b9e30f007bc41524"
 RUNTIME_MARKERS = (
     ".codex/skills",
     ".cursor",
@@ -112,6 +116,7 @@ ROOT_ALLOWED_PATTERNS = (
     "*/.claude-plugin/**",
     "*/.codex-plugin/**",
     "*/.cursor-plugin/**",
+    "*/plugin.json",
     "*/TEAM.md",
     "*/README.md",
     "*/agents/**",
@@ -158,11 +163,15 @@ def bool_value(value: str) -> object:
 
 
 def parse_simple_yaml(path: Path) -> dict[str, object]:
+    return parse_yaml_text(path.read_text(encoding="utf-8"), path)
+
+
+def parse_yaml_text(text: str, path: Path) -> dict[str, object]:
     data: dict[str, object] = {}
     section: str | None = None
     list_key: str | None = None
 
-    for raw in path.read_text(encoding="utf-8").splitlines():
+    for raw in text.splitlines():
         line = raw.rstrip()
         stripped = line.strip()
         if not stripped or stripped.startswith("#"):
@@ -211,9 +220,13 @@ def parse_simple_yaml(path: Path) -> dict[str, object]:
 
 
 def parse_profile_list(path: Path, key: str) -> list[str]:
+    return profile_entries(path.read_text(encoding="utf-8"), key)
+
+
+def profile_entries(text: str, key: str) -> list[str]:
     items: list[str] = []
     active = False
-    for raw in path.read_text(encoding="utf-8").splitlines():
+    for raw in text.splitlines():
         line = raw.rstrip()
         stripped = line.strip()
         if not stripped or stripped.startswith("#"):
@@ -540,6 +553,10 @@ def direct_chain_rule_list(path: Path) -> list[str]:
             break
         if not in_section:
             continue
+        if stripped.startswith("- Chain to "):
+            refs.extend(token for token in BACKTICK_REF_RE.findall(stripped)
+                        if is_skill_ref_token(token))
+            continue
         match = re.fullmatch(r"- `([^`]+)`", stripped)
         if match and is_skill_ref_token(match.group(1)):
             refs.append(match.group(1))
@@ -614,7 +631,7 @@ def append_duplicate_failures(failures: list[str], label: str, paths_by_name: di
 
 
 def department_display_name(department: Path) -> str:
-    return " ".join(part.capitalize() for part in department.name.split("-"))
+    return " ".join("AI" if part == "ai" else part.capitalize() for part in department.name.split("-"))
 
 
 def root_path(path: str | Path) -> Path:
@@ -910,97 +927,188 @@ def owned_source_origins(root: Path) -> set[str]:
     return {origin + suffix for origin in origins for suffix in ("", ".git")}
 
 
-def classify_owned_source_diff(relative: str, root: Path, base: str, head: str) -> Classification | None:
-    """Classify only committed own-package AFS records and registered Cursor manifests.
+def _commit_id(root: Path, ref: str) -> str:
+    oid = run(["git", "rev-parse", "--verify", "--end-of-options", f"{ref}^{{commit}}"], cwd=root).stdout.strip()
+    if not re.fullmatch(r"[0-9a-f]{40,64}", oid):
+        raise ValueError("Invalid commit identity")
+    return oid
 
-    Source exceptions inspect both Git versions, including removed bytes. They
-    never trust runtime aliases, copied tools, or unreadable/missing Git inputs.
-    Other paths retain the existing classifier and its provenance checks.
-    """
-    names = {"BRAIN.md", "GAPS.md", "REFERENCES.md", "SOURCES.md"}
-    parts = Path(relative).parts
-    if Path(relative).is_absolute() or ".." in parts:
-        return None
-    manifests = {f"{department.name}/.cursor-plugin/plugin.json" for department in department_dirs(root)}
-    if relative not in names and relative not in manifests:
-        return None
-    if root.resolve() != ROOT.resolve():
-        return None
-    if is_runtime_path(root) or ".agents" in root.parts or ".agents" in root.resolve().parts:
-        return Classification(relative, "generated-runtime", "runtime copy is not the source owner")
+
+def _source_snapshot(root: Path, commit: str, paths: set[str]) -> dict[str, bytes]:
+    """Read both sides of moves as independent paths. Never consult the index for historical ownership."""
+    required = paths.copy()
+    for path in paths:
+        parts = path.split("/")
+        if len(parts) >= 3 and parts[1] in {"skills", ".cursor-plugin"}:
+            required.update((f"{parts[0]}/profile.yaml", f"{parts[0]}/.claude-plugin/plugin.json"))
+        if len(parts) >= 4 and parts[1] == "skills":
+            directory = "/".join(parts[:3])
+            required.update((directory + "/.skillmeta.yml", directory + "/SKILL.md"))
+
+    entries = run(["git", "ls-tree", "-rz", "--full-tree", commit], cwd=root).stdout
+    objects = {}
+    for entry in entries.split("\0"):
+        if not entry:
+            continue
+        metadata, name = entry.split("\t", 1)
+        if name not in required:
+            continue
+        mode, kind, oid = metadata.split()
+        if mode not in {"100644", "100755"} or kind != "blob" or not re.fullmatch(r"[0-9a-f]{40,64}", oid):
+            raise SkillctlError(f"Expected a regular Git source file at {name}")
+        objects[name] = oid
+
+    # Batch by object ID. A large ownership move would otherwise spawn thousands of processes.
+    ids = list(dict.fromkeys(objects.values()))
+    request = "".join(oid + "\n" for oid in ids).encode("ascii")
+    response = subprocess.run(["git", "cat-file", "--batch"], cwd=root, input=request,
+                              capture_output=True, check=True).stdout
+    result = {}
+    with io.BytesIO(response) as stream:
+        for expected in ids:
+            oid, kind, size = stream.readline().split()
+            if oid.decode("ascii") != expected or kind != b"blob" or not size.isdigit():
+                raise SkillctlError("Unverified Git source blob")
+            value = stream.read(int(size))
+            if len(value) != int(size) or stream.read(1) != b"\n":
+                raise SkillctlError("Truncated Git source blob")
+            result[expected] = value
+    return {path: result[oid] for path, oid in objects.items()}
+
+
+def _canonical_checkout(root: Path) -> bool:
+    if root.resolve() != ROOT.resolve() or is_runtime_path(root) or ".agents" in root.resolve().parts:
+        return False
     try:
         top = run(["git", "rev-parse", "--show-toplevel"], cwd=root).stdout.strip()
         origin = run(["git", "config", "--get", "remote.origin.url"], cwd=root).stdout.strip()
-        if Path(top).resolve() != root.resolve() or origin not in owned_source_origins(root):
-            return Classification(relative, "local-private", "source repository provenance does not match canonical owner")
-        lexical = root.resolve() / relative
-        if lexical.is_symlink() or lexical.resolve() != lexical:
-            return Classification(relative, "local-private", "source alias is not an admitted regular path")
-        if lexical.exists() and not lexical.is_file():
-            return Classification(relative, "local-private", "source path is not a regular file")
-    except (SkillctlError, OSError, ValueError, RuntimeError, subprocess.CalledProcessError):
-        return Classification(relative, "local-private", "cannot verify source path identity")
-    blocker = compared_source_blocker(relative, root, base, head, strict_text=True)
-    if blocker:
-        return Classification(relative, "local-private", blocker)
-    return Classification(relative, "upstream-safe", "own-package source; both Git versions inspected")
+        return Path(top).resolve() == root.resolve() and origin in owned_source_origins(root)
+    except (OSError, ValueError, subprocess.CalledProcessError):
+        return False
 
 
-def compared_source_blocker(relative: str, root: Path, base: str, head: str, strict_text: bool = False) -> str | None:
-    """Inspect the bytes exported by both Git endpoints, including removals."""
-    try:
-        seen = False
-        for ref in dict.fromkeys((base, head)):
-            commit = run(["git", "rev-parse", "--verify", "--end-of-options", f"{ref}^{{commit}}"], cwd=root).stdout.strip()
-            if not re.fullmatch(r"[0-9a-f]{40,64}", commit):
-                raise ValueError("Invalid commit identity")
-            entries = run(["git", "ls-tree", "-z", commit, "--", relative], cwd=root).stdout
-            if not entries:
-                continue
-            entry, terminator, remainder = entries.partition("\0")
-            metadata, separator, name = entry.partition("\t")
-            fields = metadata.split()
-            if not terminator or remainder or not separator or name != relative or len(fields) != 3:
-                raise ValueError("Unexpected Git entry")
-            mode, kind, oid = fields
-            if not re.fullmatch(r"[0-9a-f]{40,64}", oid):
-                raise ValueError("Invalid Git object identity")
-            if not strict_text and mode == "160000" and kind == "commit":
-                seen = True  # A gitlink exports its object id, not nested file bytes.
-                continue
-            modes = {"100644", "100755"} if strict_text else {"100644", "100755", "120000"}
-            if mode not in modes or kind != "blob":
-                raise ValueError("Unexpected Git source entry")
-            raw = subprocess.run(["git", "cat-file", "blob", oid], cwd=str(root), check=True, capture_output=True).stdout
-            text = raw.decode("utf-8", errors="strict" if strict_text else "ignore")
-            if strict_text and "\0" in text:
-                raise ValueError("Source Git blob is not readable text")
-            if any(re.search(pattern, text) for pattern in PRIVATE_PATTERNS):
-                return "private signal in compared Git source bytes"
-            seen = True
-        if not seen:
-            raise ValueError("No committed source bytes")
+def _reviewed_example(root: Path, relative: str, data: bytes) -> bool:
+    review = root / "references/reviewed-example-blobs.json"
+    if not review.is_file() or review.resolve() != review:
+        return False
+    raw = review.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != EXAMPLE_REVIEW_SHA256:
+        return False
+    # The validated skill owns its examples across department transfers.
+    scope = relative.split("/", 1)[1] if re.match(r"^[a-z0-9-]+/skills/", relative) else relative
+    return hashlib.sha256(data).hexdigest() in json.loads(raw).get(scope, [])
+
+
+def _registered_source(snapshot: dict[str, bytes], relative: str) -> bool:
+    """Check the profile and contribution policy at this exact endpoint."""
+    parts = relative.split("/")
+    plugin = parts[0]
+    profile = snapshot.get(f"{plugin}/profile.yaml", b"").decode()
+    if not re.fullmatch(r"[a-z0-9-]+", plugin) or f"slug: {plugin}" not in profile.splitlines():
+        return False
+    if f"{plugin}/.claude-plugin/plugin.json" not in snapshot:
+        return False
+    if parts[1:] == [".cursor-plugin", "plugin.json"]:
+        return True
+    if len(parts) < 4 or parts[1] != "skills" or parts[2] not in profile_entries(profile, "skills"):
+        return False
+    directory = "/".join(parts[:3])
+    filename = "/".join(parts[3:])
+    meta_path = directory + "/.skillmeta.yml"
+    if meta_path not in snapshot or directory + "/SKILL.md" not in snapshot:
+        return False
+    meta = parse_yaml_text(snapshot[meta_path].decode(), Path(meta_path))
+    return (
+        scalar_value(meta, "origin", "repo") == CANONICAL_REPO
+        and scalar_value(meta, "origin", "path") == directory
+        and meta.get("name") == parts[2]
+        and matches_any(filename, list_value(meta, "upstream_contribution", "allowed_paths"))
+        and not matches_any(filename, list_value(meta, "upstream_contribution", "forbidden_paths"))
+        and not filename.startswith(("generated/", ".generated/", "private/"))
+    )
+
+
+_SOURCE_ERRORS = (SkillctlError, OSError, ValueError, RuntimeError, subprocess.CalledProcessError)
+_SOURCE_RECORDS = {"BRAIN.md", "GAPS.md", "REFERENCES.md", "SOURCES.md", "skills-chaining-map.md"}
+
+
+def _classify_endpoints(relative: str, root: Path, snapshots: list[dict[str, bytes]], canonical: bool) -> Classification:
+    root = root.resolve()
+    path = root / relative
+
+    def blocked(reason: str) -> Classification:
+        return Classification(relative, "local-private", reason)
+
+    if (Path(relative).is_absolute() or ".." in Path(relative).parts or Path(relative).as_posix() != relative
+            or path.resolve() != path or (path.exists() and not path.is_file())):
+        return blocked("unsafe source path")
+    cursor = bool(re.fullmatch(r"[a-z0-9-]+/\.cursor-plugin/plugin\.json", relative))
+    skill = bool(re.match(r"^[a-z0-9-]+/skills/", relative))
+    special = relative in _SOURCE_RECORDS or cursor
+    if is_runtime_path(root) or ".agents" in path.parts or (is_runtime_path(Path(relative)) and not cursor):
+        return Classification(relative, "generated-runtime", "runtime copy is not the source owner")
+    if matches_any(relative, list(LOCAL_ONLY_PATTERNS)):
+        return blocked("local-only source path")
+    if special and not canonical:
+        return blocked("source repository provenance does not match canonical owner")
+    versions = [s for s in snapshots if relative in s]
+    if not versions:
+        return blocked("no committed source bytes")
+    for snapshot in versions:
+        if (skill or cursor) and not _registered_source(snapshot, relative):
+            return blocked("unverified owner at Git endpoint")
+        raw = snapshot[relative]
+        text = raw.decode("utf-8")
+        if "\0" in text:
+            return blocked("unreadable Git source text")
+        if any(re.search(pattern, text) for pattern in PRIVATE_PATTERNS):
+            if not canonical or not _reviewed_example(root, relative, raw):
+                return blocked("private signal in compared Git source bytes")
+    if special:
+        return Classification(relative, "upstream-safe", "verified source records at Git endpoints")
+    if skill and relative not in snapshots[-1] and not path.exists():
+        if not canonical:
+            return blocked("unverified historical source repository")
+        if (relative.endswith("/.skillmeta.yml")
+                and relative.removesuffix(".skillmeta.yml") + "SKILL.md" in snapshots[-1]):
+            return blocked("remaining skill requires source metadata")
+        return Classification(relative, "upstream-safe", "removal verified against historical skill policy")
+    current = classify_path(path, root)
+    if current.reason == "likely secret or private data" and canonical and path.is_file():
+        # Recheck all path permissions independently before recognizing a reviewed fixture.
+        if (relative in snapshots[-1] and path.read_bytes() == snapshots[-1][relative]
+                and _reviewed_example(root, relative, snapshots[-1][relative])
+                and (skill or matches_any(relative, list(ROOT_ALLOWED_PATTERNS)))):
+            return Classification(relative, "upstream-safe", "exact reviewed example at verified path")
+    return current
+
+
+def classify_owned_source_diff(relative: str, root: Path, base: str, head: str) -> Classification | None:
+    if relative not in _SOURCE_RECORDS and not re.fullmatch(r"[a-z0-9-]+/\.cursor-plugin/plugin\.json", relative):
         return None
-    except (SkillctlError, OSError, ValueError, UnicodeError, RuntimeError, subprocess.CalledProcessError):
-        return "cannot verify compared source Git bytes"
+    if is_runtime_path(root) or ".agents" in root.parts:
+        return Classification(relative, "generated-runtime", "runtime copy is not the source owner")
+    try:
+        snapshots = [_source_snapshot(root, _commit_id(root, ref), {relative}) for ref in dict.fromkeys((base, head))]
+        return _classify_endpoints(relative, root, snapshots, _canonical_checkout(root))
+    except _SOURCE_ERRORS:
+        return Classification(relative, "local-private", "cannot verify compared source Git bytes")
 
 
 def diff_classify(args: argparse.Namespace) -> int:
     root = root_path(args.root)
-    files = list(args.file or [])
-    files.extend(run(["git", "diff", "--no-renames", "--name-only", args.base, args.head], cwd=root).stdout.splitlines())
-    files = sorted(dict.fromkeys(files))
-
-    classifications = []
-    for file in files:
-        classification = classify_owned_source_diff(file, root, args.base, args.head)
-        if classification is None:
-            classification = classify_path(root / file, root)
-            if classification.kind in {"upstream-safe", "personalization-template"}:
-                blocker = compared_source_blocker(file, root, args.base, args.head)
-                if blocker:
-                    classification = Classification(file, "local-private", blocker)
-        classifications.append(classification)
+    try:
+        base, head = (_commit_id(root, ref) for ref in (args.base, args.head))
+        names = run(["git", "diff", "--no-renames", "--name-only", "-z", base, head, "--"], cwd=root).stdout
+        files = set(args.file or []) | {f for f in names.split("\0") if f}
+        snapshots = [_source_snapshot(root, commit, files) for commit in dict.fromkeys((base, head))]
+        canonical = _canonical_checkout(root)
+        classifications = [
+            _classify_endpoints(file, root, snapshots, canonical) for file in sorted(files)
+        ]
+    except _SOURCE_ERRORS as exc:
+        print(f"Cannot verify Git source endpoints ({type(exc).__name__}).", file=sys.stderr)
+        return 1
     for item in classifications:
         print(f"{item.path}\t{item.kind}\t{item.reason}")
 
@@ -1260,6 +1368,7 @@ SUPPORT_MANAGED_FILES = {
     "runtime-support/external-sources.yaml",
     "runtime-support/skills-chaining-map.md",
     "runtime-support/INSTALLATION.md",
+    "runtime-support/managed-updates.md",
     "runtime-support/promotion-matrix.md",
 }
 SUPPORT_MANAGED_BLOCKS = {
@@ -1308,6 +1417,9 @@ def _existing_text(path: Path, *, boundary: Path | None = None) -> str | None:
     return path.read_text(encoding="utf-8") if path.exists() else None
 
 
+_runtime_transaction = ContextVar("runtime_transaction", default=None)
+
+
 def _write_text_if_changed(
     path: Path,
     content: str,
@@ -1332,7 +1444,13 @@ def _write_text_if_changed(
         with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
             handle.write(content)
         temporary.chmod(mode)
-        os.replace(temporary, path)
+        active = _runtime_transaction.get()
+        if active is None:
+            os.replace(temporary, path)
+        else:
+            transaction, swaps = active
+            index = max((int(s.backup.name) for s in swaps if s.backup), default=-1) + 1
+            swaps.append(project_installer._swap_into_place(temporary, path, transaction / "backups", index))
     finally:
         if temporary.exists():
             temporary.unlink()
@@ -1648,6 +1766,12 @@ class _ManagedBlockCandidate:
         )
 
 
+LOCAL_RUNTIME_IGNORE = (
+    ".agents/personalization.local.json\n.agents/personalization.*.local.json\n"
+    ".agents/policy.local.json\n.agents/.updates/\n.plugin-install-*/"
+)
+
+
 def _managed_block_candidates(
     source_root: Path, project: Path, summary: str
 ) -> tuple[_ManagedBlockCandidate, ...]:
@@ -1671,7 +1795,7 @@ def _managed_block_candidates(
             ".gitignore#local-runtime-files",
             project / ".gitignore",
             "local-runtime-files",
-            ".agents/personalization.local.json\n.agents/.updates/",
+            LOCAL_RUNTIME_IGNORE,
             line_style=True,
         ),
         _ManagedBlockCandidate(
@@ -1696,6 +1820,8 @@ def _sync_project_runtime(
     sync_docs: bool,
     dry_run: bool,
     planned_identities: Sequence[str] | None = None,
+    held: tuple[str, ...] = (),
+    transfers: Sequence[str] = (),
 ) -> None:
     source_root = source_root.expanduser().resolve()
     project = project.expanduser().resolve()
@@ -1713,7 +1839,10 @@ def _sync_project_runtime(
         lock_components = lock["components"]
         assert isinstance(lock_components, dict)
         catalog = project_installer.scan_catalog(source_root)
+        moves = project_installer._owner_moves(catalog, lock_components, transfers)
         for identity in planned_identities:
+            if identity in moves:
+                lock_components[identity] = lock_components.pop(moves[identity])
             component = catalog.components.get(identity)
             if component is None:
                 raise SkillctlError(f"planned component disappeared from source: {identity}")
@@ -1736,11 +1865,22 @@ def _sync_project_runtime(
                 }
             )
             lock_components[identity] = entry
+            entry.pop("policy_hold", None)
+    held = tuple(sorted(set(held).union(
+        identity for identity, entry in lock_components.items()
+        if isinstance(entry, dict) and entry.get("policy_hold") is True
+    )))
     summary = _installed_component_summary(lock_components)
 
     source_contract = json.loads(
         (source_root / "references" / "runtime-contract.json").read_text(encoding="utf-8")
     )
+    if held and (agents_root / "runtime-contract.json").is_file():
+        previous = runtime_context.read_json(agents_root / "runtime-contract.json")
+        for identity in held:
+            source_contract["components"].pop(identity, None)
+            if identity in previous["components"]:
+                source_contract["components"][identity] = previous["components"][identity]
     source_contract["$schema"] = (
         f"https://raw.githubusercontent.com/{CANONICAL_REPO}/main/"
         "schemas/runtime-contract.schema.json"
@@ -1783,17 +1923,36 @@ def _sync_project_runtime(
         "runtime-support/INSTALLATION.md": (
             source_root / "references" / "docs" / "INSTALLATION.md"
         ),
+        "runtime-support/managed-updates.md": (
+            source_root / "references" / "docs" / "managed-updates.md"
+        ),
         "runtime-support/promotion-matrix.md": (
             source_root / "references" / "docs" / "promotion-matrix.md"
         ),
     }
+    # Keep links to bundled guides local. Other guides live in the source
+    # checkout, outside the installed project's flat namespaces.
+    source_guides = {
+        "../../QUICK_START.md": "QUICK_START.md",
+        "owner-migration.md": "references/docs/owner-migration.md",
+        "portable-plugins.md": "references/docs/portable-plugins.md",
+        "afs-profile.md": "references/docs/afs-profile.md",
+    }
     for relative, source_path in runtime_support_sources.items():
         support_content = source_path.read_text(encoding="utf-8")
+        if source_path.suffix == ".md":
+            for link, source in source_guides.items():
+                support_content = support_content.replace(
+                    f"]({link})", f"](https://github.com/{CANONICAL_REPO}/blob/main/{source})"
+                )
         if relative == "runtime-support/skills-chaining-map.md":
             support_content = support_content.replace(
                 "references/external-skills.yaml", "external-skills.yaml"
             ).replace(
                 "references/external-sources.yaml", "external-sources.yaml"
+            ).replace(
+                "](references/docs/skills-graphs.md)",
+                f"](https://github.com/{CANONICAL_REPO}/blob/main/references/docs/skills-graphs.md)",
             )
         _sync_owned_support_text(
             agents_root,
@@ -1817,6 +1976,14 @@ def _sync_project_runtime(
     )
 
     graph = component_graph.build_graph(source_root)
+    if held and (agents_root / "component-graph.json").is_file():
+        previous = runtime_context.read_json(agents_root / "component-graph.json")
+        frozen = {node["id"] for node in previous["nodes"] if node["id"] in held}
+        for key, field in (("nodes", "id"), ("edges", "from")):
+            graph[key] = [row for row in graph[key] if row[field] not in frozen]
+            graph[key].extend(row for row in previous[key] if row[field] in frozen)
+        valid = {node["id"] for node in graph["nodes"]}
+        graph["edges"] = [edge for edge in graph["edges"] if edge["to"] in valid]
     graph_node_ids = {
         str(node.get("id"))
         for node in graph.get("nodes", [])
@@ -1902,7 +2069,9 @@ def _sync_project_runtime(
                 ),
                 "variables": list(dict.fromkeys([*default_variables, *declared])),
                 "status": (
-                    "orphaned"
+                    "held"
+                    if identity in held
+                    else "orphaned"
                     if identity not in graph_node_ids
                     else (
                         "missing"
@@ -1946,7 +2115,7 @@ def _sync_project_runtime(
     _sync_managed_line_block(
         project / ".gitignore",
         "local-runtime-files",
-        ".agents/personalization.local.json\n.agents/.updates/",
+        LOCAL_RUNTIME_IGNORE,
         dry_run=dry_run,
         boundary=project,
         ownership_key=".gitignore#local-runtime-files",
@@ -2042,6 +2211,32 @@ def _confirm_install() -> None:
         raise SkillctlError("installation cancelled")
 
 
+def _finalizer(source_root: Path, project: Path, sync_docs: bool):
+    def finish(transaction, swaps, held):
+        previous_context = _runtime_transaction.set((transaction, swaps))
+        try:
+            _sync_project_runtime(source_root, project, sync_docs=sync_docs, dry_run=False, held=held)
+            receipt = project_installer.save_rollback(project, transaction, swaps)
+            if receipt:
+                print(f"Rollback receipt: {receipt}")
+        finally:
+            _runtime_transaction.reset(previous_context)
+    return finish
+
+
+def rollback_installs(args: argparse.Namespace) -> int:
+    project = _project_root(args.project)
+    support = {f".agents/{path}" for path in SUPPORT_MANAGED_FILES | {SUPPORT_LOCK_NAME}}
+    support.update(item.split("#", 1)[0] for item in SUPPORT_MANAGED_BLOCKS)
+    for relative in project_installer.rollback_release(project, args.receipt, support, apply=False):
+        print(f"restore {relative}")
+    if not args.dry_run:
+        if not args.yes:
+            _confirm_install()
+        project_installer.rollback_release(project, args.receipt, support, apply=True)
+    return 0
+
+
 def install_components(args: argparse.Namespace) -> int:
     source_root = root_path(args.root)
     interactive = not args.selectors
@@ -2063,32 +2258,65 @@ def install_components(args: argparse.Namespace) -> int:
         sync_docs=not args.no_sync_docs,
         dry_run=True,
         planned_identities=preview.selected,
+        held=preview.held,
     )
     if args.dry_run:
-        return 0
+        return 2 if preview.held else 0
+    if getattr(args, "setup", False) and not sys.stdin.isatty():
+        raise SkillctlError("--setup needs an interactive terminal. Use configure --set for approved values.")
     if not args.yes:
         _confirm_install()
-    result = project_installer.install_project(source_root, project, selectors)
-    _print_install_result(result, verbose=args.verbose)
-    _sync_project_runtime(
-        source_root,
-        project,
-        sync_docs=not args.no_sync_docs,
-        dry_run=False,
+    result = project_installer.install_project(
+        source_root, project, selectors,
+        finalize=_finalizer(source_root, project, not args.no_sync_docs),
     )
+    _print_install_result(result, verbose=args.verbose)
     print(f"Installed {len(result.selected)} component(s) into {project / '.agents'}.")
+    if getattr(args, "setup", False):
+        try:
+            runtime_context.interactive_configure(project=project)
+        except runtime_context.SetupDeclined as exc:
+            print(f"Setup skipped, {exc}")
     return 2 if result.conflicts else 0
+
+
+def _stable_preview(root: Path) -> bool:
+    """Query stable release tags without pulling or executing remote content."""
+    tags = run(["git", "ls-remote", "--tags", "origin"], cwd=root).stdout.splitlines()
+    refs = {ref: sha for sha, ref in (line.split() for line in tags)}
+    versions = {
+        tuple(map(int, match.groups())): ref for ref in refs
+        if (match := re.fullmatch(r"refs/tags/v?(\d+)\.(\d+)\.(\d+)", ref))
+    }
+    if not versions:
+        raise SkillctlError("no stable release tag, do not treat main as a release")
+    ref = versions[max(versions)]
+    sha = refs.get(ref + "^{}", refs[ref])
+    print(f"Latest stable release {ref}: {sha}")
+    head = run(["git", "rev-parse", "HEAD"], cwd=root).stdout.strip()
+    if head != sha or run(["git", "status", "--porcelain"], cwd=root).stdout:
+        print("Review this release in a clean source checkout and rerun the preview there.")
+        return False
+    return True
 
 
 def update_installs(args: argparse.Namespace) -> int:
     source_root = root_path(args.root)
     project = _project_root(args.project)
+    transfers = getattr(args, "move", ())
+    if getattr(args, "weekly_check", False):
+        if args.pull or args.yes:
+            raise SkillctlError("--weekly-check is preview only, omit --pull and --yes")
+        if not _stable_preview(source_root):
+            return 2
+        args.dry_run = args.verbose = True
     if args.pull:
         run(["git", "pull", "--ff-only"], cwd=source_root)
     preview = project_installer.update_project(
         source_root,
         project,
         selectors=list(args.selectors) or None,
+        transfers=transfers,
         dry_run=True,
     )
     _print_install_result(preview, preview=True, verbose=args.verbose)
@@ -2098,23 +2326,21 @@ def update_installs(args: argparse.Namespace) -> int:
         sync_docs=not args.no_sync_docs,
         dry_run=True,
         planned_identities=preview.selected,
+        held=preview.held,
+        transfers=transfers,
     )
     if args.dry_run:
-        return 0
+        return 2 if preview.held or (getattr(args, "weekly_check", False) and preview.conflicts) else 0
     if not args.yes:
         _confirm_install()
     result = project_installer.update_project(
         source_root,
         project,
         selectors=list(args.selectors) or None,
+        transfers=transfers,
+        finalize=_finalizer(source_root, project, not args.no_sync_docs),
     )
     _print_install_result(result, verbose=args.verbose)
-    _sync_project_runtime(
-        source_root,
-        project,
-        sync_docs=not args.no_sync_docs,
-        dry_run=False,
-    )
     print(f"Updated {len(result.selected)} component(s) in {project / '.agents'}.")
     return 2 if result.conflicts else 0
 
@@ -2855,22 +3081,41 @@ def reconcile_installs(args: argparse.Namespace) -> int:
     return 0
 
 
+def transfer_preferences(args: argparse.Namespace) -> int:
+    options = dict(project=_project_root(args.project), scope=args.scope,
+                   file=Path(args.file).expanduser().absolute(), restore=args.operation == "restore",
+                   renames=args.rename)
+    preview = runtime_context.transfer_preferences(**options)
+    print(json.dumps(preview, indent=2))
+    if not args.dry_run and preview["selected"]:
+        if not args.yes:
+            _confirm_install()
+        runtime_context.transfer_preferences(**options, apply=True)
+    return 2 if preview["quarantined_in_source"] else 0
+
+
 def configure_runtime(args: argparse.Namespace) -> int:
     project = _project_root(args.project)
     contract = project / ".agents" / "runtime-contract.json"
     if not contract.is_file():
         raise SkillctlError(f"runtime contract not installed: {contract}")
+    scope = getattr(args, "scope", "project")
+    skill = getattr(args, "skill", None)
+    dry_run = getattr(args, "dry_run", False)
     if args.set:
         out = runtime_context.configure_project(
             project=project,
             assignments=list(args.set),
             contract_file=contract,
+            scope=scope, skill=skill, dry_run=dry_run,
         )
+    elif dry_run:
+        raise SkillctlError("configure --dry-run requires --set")
     elif sys.stdin.isatty():
-        out = runtime_context.interactive_configure(project=project, contract_file=contract)
+        out = runtime_context.interactive_configure(project=project, contract_file=contract, scope=scope, skill=skill)
     else:
         raise SkillctlError("configure without --set requires an interactive terminal")
-    print(f"Updated local personalization at {out}.")
+    print(f"{'Would update' if dry_run else 'Updated'} local personalization at {out}.")
     return 0
 
 
@@ -3000,6 +3245,7 @@ def graph_resolve(args: argparse.Namespace) -> int:
         args.component,
         args.relation,
         available_only=args.available_only,
+        selection=getattr(args, "selection", None),
     )
     print(json.dumps(result, indent=2, sort_keys=False, ensure_ascii=False))
     return 0
@@ -3542,6 +3788,7 @@ def build_parser() -> argparse.ArgumentParser:
     install.add_argument("--project", help="Target project root; defaults to the current directory")
     install.add_argument("--yes", action="store_true", help="Apply the preview without confirmation")
     install.add_argument("--dry-run", action="store_true")
+    install.add_argument("--setup", action="store_true", help="Offer an optional preference interview after install")
     install.add_argument("--verbose", action="store_true", help="Print every file-level merge action")
     install.add_argument("--no-sync-docs", action="store_true", help="Do not update managed blocks in project AGENTS.md and README.md")
     install.set_defaults(func=install_components)
@@ -3553,9 +3800,19 @@ def build_parser() -> argparse.ArgumentParser:
     update.add_argument("--pull", action="store_true", help="Run git pull --ff-only in the source clone first")
     update.add_argument("--yes", action="store_true", help="Apply the preview without confirmation")
     update.add_argument("--dry-run", action="store_true")
+    update.add_argument("--move", action="append", default=[], metavar="OLD=NEW",
+                        help="Move an orphaned component once using full typed IDs, with a full update")
+    update.add_argument("--weekly-check", action="store_true", help="One read-only stable tag check for an opt-in weekly host")
     update.add_argument("--verbose", action="store_true", help="Print every file-level merge action")
     update.add_argument("--no-sync-docs", action="store_true")
     update.set_defaults(func=update_installs)
+
+    rollback = sub.add_parser("rollback", help="Restore an unchanged managed installation by update receipt.")
+    rollback.add_argument("receipt")
+    rollback.add_argument("--project", default=".")
+    rollback.add_argument("--dry-run", action="store_true")
+    rollback.add_argument("--yes", action="store_true")
+    rollback.set_defaults(func=rollback_installs)
 
     reconcile = sub.add_parser(
         "reconcile",
@@ -3603,7 +3860,20 @@ def build_parser() -> argparse.ArgumentParser:
     configure = sub.add_parser("configure", help="Persist non-sensitive project personalization.")
     configure.add_argument("--project", help="Target project root; defaults to the current directory")
     configure.add_argument("--set", action="append", default=[], help="Project value as name=value")
+    configure.add_argument("--scope", choices=runtime_context.SCOPES, default="project")
+    configure.add_argument("--skill", help="One installed flat skill name")
+    configure.add_argument("--dry-run", action="store_true")
     configure.set_defaults(func=configure_runtime)
+
+    preferences = sub.add_parser("preferences", help="Transfer approved defaults privately, one scope at a time.")
+    preferences.add_argument("operation", choices=("export", "restore"))
+    preferences.add_argument("--file", required=True)
+    preferences.add_argument("--project", default=".")
+    preferences.add_argument("--scope", choices=runtime_context.SCOPES, required=True)
+    preferences.add_argument("--rename", action="append", default=[], metavar="OLD=NEW")
+    preferences.add_argument("--dry-run", action="store_true")
+    preferences.add_argument("--yes", action="store_true")
+    preferences.set_defaults(func=transfer_preferences)
 
     context = sub.add_parser("context", help="Resolve dynamic values for one installed component.")
     context.add_argument("component")
@@ -3625,6 +3895,7 @@ def build_parser() -> argparse.ArgumentParser:
     graph_build_parser.set_defaults(func=graph_build)
     graph_resolve_parser = graph_sub.add_parser("resolve")
     graph_resolve_parser.add_argument("component")
+    component_graph.add_selection_arguments(graph_resolve_parser)
     graph_resolve_parser.add_argument("--root", default=str(ROOT), help="Plugin bundle source root")
     graph_resolve_parser.add_argument(
         "--project",

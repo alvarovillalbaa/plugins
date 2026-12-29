@@ -13,7 +13,7 @@ Use this agent when the user wants an independent review rather than primary cre
 
 - `review`
 - `code-review`
-- `design-review`
+- `critique`
 - `content-audit`
 - `documentation-drift`
 - `grill`

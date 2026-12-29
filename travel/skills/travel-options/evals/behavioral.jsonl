@@ -1,0 +1,2 @@
+{"id":"travel-options-case","prompt":"Compare a two-night stay at 90 per night plus a 35 cleaning fee with a 205 total. I only have screenshots.","assertions":["Applies the fee once","recognizes screenshot evidence limits","does not claim current availability"]}
+{"id":"travel-options-boundary","prompt":"Schedule our museum stops around an existing booking.","assertions":["Does not initiate travel-options.","Use itinerary for scheduling."]}

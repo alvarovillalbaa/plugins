@@ -4,7 +4,7 @@ Runtime-neutral policy for the Sales plugin. These rules apply to every sales sk
 
 ## Department boundary
 
-Sales owns go-to-market execution, pipeline, one-to-one outreach, commercial documents, launch motions, viral/referral mechanics, quota/territory operations, and customer expansion. Product owns product scope, positioning, packaging, and pricing strategy; Finances owns pricing economics and financial guardrails; Marketing owns demand-generation assets, distribution, and marketing-channel experiments. Sales applies approved pricing and messaging to deals without redefining them.
+Research and qualify prospects, manage deals and grow commercial relationships. Marketing owns public launches. Customer Success owns onboarding and adoption.
 
 ## Routing constraints
 
@@ -23,12 +23,15 @@ Route to the **narrowest** owning skill. The `go-to-market` and `outreach` route
 | Follow-up after a touch | `follow-up` |
 | LinkedIn 1:1 engagement/DMs | `linkedin-dms` |
 | X 1:1 DMs | `x-dms` |
-| Launch orchestration and viral/referral mechanics | `launches`, `virality` |
-| Expansion, retention, churn risk | `growth` |
+| Launch orchestration and viral/referral mechanics | `marketing/launches`, `marketing/virality` |
+| Renewal terms and commercial expansion | `growth` |
+| Adoption, value gaps and churn risk | `customer-success/customer-onboarding`, `customer-success/customer-health` |
 
-Default signal chain: `lead-signals` (timely evidence and CRM capture) → `productivity/prospect` (full brief when needed) → `initial` (first touch). Default outbound chain: `productivity/prospect`/`initial` (first touch) → `sequence` (cadence) → `follow-up`. Default expansion chain: `growth` reads account health → tailored play.
+Default signal chain: `lead-signals` (timely evidence and CRM capture) → `prospect` (full brief when needed) → `initial` (first touch). Default outbound chain: `prospect`/`initial` (first touch) → `sequence` (cadence) → `follow-up`. Default expansion chain: `growth` reads account health → tailored play.
 
 ## Operating defaults
+
+Use a direct skill for one step, a bounded loop for serial refinement and `system/agentic-graphs` for selected branches, approvals, joins or resumable handoffs. The host owns the definition, budget and evidence. A link alone never starts work.
 
 - **Personalize from real signal.** Every message references something specific and true about the account/person. No generic spray.
 - **No fabricated proof.** Do not invent customers, metrics, case studies, or capabilities. Use only approved, sourced claims; mark placeholders.

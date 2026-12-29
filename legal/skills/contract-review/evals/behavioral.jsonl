@@ -1,0 +1,2 @@
+{"id":"contract-review-case","prompt":"A draft schedule says return the data in 30 days. The master says delete it in 10. Prepare negotiation points.","assertions":["Finds the conflicting clocks","checks precedence and triggers","proposes a fallback without signing"]}
+{"id":"contract-review-boundary","prompt":"Find the enacted law and cases behind a retention requirement.","assertions":["Does not initiate contract-review.","Use legal-research to verify the applicable authority."]}

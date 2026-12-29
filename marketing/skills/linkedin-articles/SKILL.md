@@ -18,3 +18,7 @@ Use live external skills when they are installed. If one is missing, report the 
 
 Registry: [`../../../references/external-skills.yaml`](../../../references/external-skills.yaml).
 Reference-only sources: [`../../../references/external-sources.yaml`](../../../references/external-sources.yaml).
+
+## Chain Rules
+
+- Chain to `repurposing` for an existing long-form source or `linkedin-posts` for a short companion post.

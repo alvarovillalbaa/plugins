@@ -1,0 +1,16 @@
+slug: entrepreneurship
+version: 1.0.0
+mission: Test venture assumptions and make founder decisions against evidence and runway.
+platforms:
+  - claude
+  - codex
+  - cursor
+skills:
+  - venture-model
+  - venture-validation
+commands:
+agents:
+  - venture-analyst
+team:
+  - Founder
+  - Venture Builder

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "career",
+  "displayName": "Career",
+  "version": "1.0.0",
+  "description": "Assess role fit and prepare evidence-backed application materials and interviews.",
+  "author": {
+    "name": "Agent Company"
+  },
+  "repository": "https://github.com/alvarovillalbaa/plugins",
+  "license": "MIT",
+  "extensions": {
+    "io.github.alvarovillalbaa.plugins": {
+      "component": "plugin:career",
+      "skillsGraph": "https://raw.githubusercontent.com/alvarovillalbaa/plugins/main/component-graph.json",
+      "activation": "host-selected"
+    }
+  }
+}

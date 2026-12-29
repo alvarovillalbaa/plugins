@@ -1,0 +1,135 @@
+{
+  "work_id": "release-42",
+  "definition_version": "release-check-v2",
+  "event_id": "review-revision-5",
+  "excluded": {"mobile": "No native client in this release."},
+  "limits": {"runs": 10, "seconds": 900, "cost": 0},
+  "carried": {"runs": 0, "seconds": 0, "cost": 0},
+  "plan": {
+    "schema_version": "1.0",
+    "goal": "Check a compatible API and UI release.",
+    "integration_owner": "release-controller",
+    "status": "planned",
+    "global_acceptance": ["End-to-end check passes against the current schema."],
+    "global_acceptance_results": [false],
+    "global_verification": [],
+    "revisions": [],
+    "nodes": [
+      {
+        "id": "contract",
+        "objective": "Define and validate the shared response schema.",
+        "dependencies": [],
+        "owner": "api-architect",
+        "acceptance": [
+          "The schema validator passes."
+        ],
+        "acceptance_results": [
+          false
+        ],
+        "writes": [
+          "contracts/release.json"
+        ],
+        "status": "planned",
+        "artifacts": [
+          "contract-v2",
+          "contract-test-log"
+        ],
+        "handoff": null,
+        "retry_count": 0,
+        "max_retries": 1,
+        "replaces": null
+      },
+      {
+        "id": "api",
+        "objective": "Implement the API against contract v2.",
+        "dependencies": [
+          "contract"
+        ],
+        "owner": "backend-engineer",
+        "acceptance": [
+          "API contract tests pass."
+        ],
+        "acceptance_results": [
+          false
+        ],
+        "writes": [
+          "services/api"
+        ],
+        "status": "planned",
+        "artifacts": [
+          "api-diff",
+          "api-test-log"
+        ],
+        "handoff": null,
+        "retry_count": 0,
+        "max_retries": 2,
+        "replaces": null
+      },
+      {
+        "id": "ui",
+        "objective": "Render contract v2 responses in the client.",
+        "dependencies": [
+          "contract"
+        ],
+        "owner": "frontend-engineer",
+        "acceptance": [
+          "Component tests pass with contract fixtures."
+        ],
+        "acceptance_results": [
+          false
+        ],
+        "writes": [
+          "apps/web"
+        ],
+        "status": "planned",
+        "artifacts": [
+          "ui-diff",
+          "component-test-log"
+        ],
+        "handoff": null,
+        "retry_count": 0,
+        "max_retries": 2,
+        "replaces": null
+      },
+      {
+        "id": "integrate",
+        "objective": "Integrate the API and UI and run the release test.",
+        "dependencies": [
+          "api",
+          "ui"
+        ],
+        "owner": "release-controller",
+        "acceptance": [
+          "End-to-end release test passes."
+        ],
+        "acceptance_results": [
+          false
+        ],
+        "writes": [
+          "release/evidence"
+        ],
+        "status": "planned",
+        "artifacts": [
+          "e2e-test-log"
+        ],
+        "handoff": null,
+        "retry_count": 0,
+        "max_retries": 1,
+        "replaces": null
+      }
+    ]
+  },
+  "events": [
+    {"kind":"start","node":"contract","inputs":{},"effect":"contract-v2","seconds":10,"cost":0},
+    {"kind":"accept","node":"contract","results":[true],"handoff":{"verification_evidence":["contract-test-log"],"changed_artifacts":["contract-v2"],"residual_risks":[],"discovered_work":[]},"seconds":20,"cost":0},
+    {"kind":"start","node":"api","inputs":{"contract":2},"effect":"api-v1","seconds":30,"cost":0},
+    {"kind":"start","node":"ui","inputs":{"contract":2},"effect":"ui-v1","seconds":40,"cost":0},
+    {"kind":"accept","node":"api","results":[true],"handoff":{"verification_evidence":["api-test-log"],"changed_artifacts":["api-diff"],"residual_risks":[],"discovered_work":[]},"seconds":50,"cost":0},
+    {"kind":"reject","node":"ui","evidence":"ui-v1-failed-check","seconds":60,"cost":0},
+    {"kind":"start","node":"ui","inputs":{"contract":2},"effect":"ui-v2","seconds":70,"cost":0},
+    {"kind":"accept","node":"ui","results":[true],"handoff":{"verification_evidence":["component-test-log"],"changed_artifacts":["ui-diff"],"residual_risks":[],"discovered_work":[]},"seconds":80,"cost":0},
+    {"kind":"start","node":"integrate","inputs":{"api":5,"ui":8},"effect":"combined-v1","seconds":90,"cost":0},
+    {"kind":"accept","node":"integrate","results":[true],"handoff":{"verification_evidence":["e2e-test-log"],"changed_artifacts":["e2e-test-log"],"residual_risks":[],"discovered_work":[]},"seconds":100,"cost":0},
+    {"kind":"finish","inputs":{"contract":2,"api":5,"ui":8,"integrate":10},"results":[true],"verification":["e2e-test-log"],"seconds":110,"cost":0}
+  ]
+}

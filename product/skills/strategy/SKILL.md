@@ -5,19 +5,31 @@ description: Use for product strategy, quarterly direction, roadmap themes, visi
 
 # Product Strategy
 
-This child skill owns product strategy, quarterly direction, roadmap themes, vision, OKRs, portfolio tradeoffs, and decision memos. It carries the detailed assets for this lane after the corrected fragmentation split.
+Use for a choice about which problem, market or outcome merits investment
+of product capacity. The [product router](../product-development/SKILL.md)
+handles specifications and delivery handoffs.
 
-## Use When
+## Decision memo
 
-- The request is primarily about product strategy, quarterly direction, roadmap themes, vision, OKRs, portfolio tradeoffs, and decision memos.
-- The parent router [`../product-development/SKILL.md`](../product-development/SKILL.md) selects this child.
-- The work needs this lane's references, examples, or templates.
+1. State the decision, accountable owner, deadline and reversible scope.
+   Check prior decisions and record which assumption or evidence changed.
+2. Explain the constraint, customer evidence and plausible competing explanation.
+   Describe the mechanism that connects each option to its expected outcome.
+   Include keeping the current approach and what each alternative displaces.
+3. Agree on non-negotiable constraints before weighting benefits, timing, effort,
+   uncertainty and downside. Reject options that fail a hard requirement.
+   Show whether the preferred option changes when a contested input varies.
+4. Recommend a choice or a specific evidence-gathering step. Identify what
+   would reverse it. Give one outcome measure with baseline, target, time
+   horizon, guardrail and review trigger. Mark any unknowns explicitly.
+5. Record proposed and accepted decisions separately. A roadmap date, price
+   or staffing change still needs the accountable owner's authorization.
 
 ## Assets
 
-- `references/` contains lane-specific guidance moved from the original parent skill.
-- `templates/` contains reusable output or implementation templates for this lane.
-- `examples/` contains sample inputs, outputs, or usage artifacts.
+Use [competitive strategy](references/competitive-strategy.md) when comparing
+alternatives and the [operating model](references/strategy-operating-model.md)
+when turning a decision into a review cadence.
 
 ## Chain Rules
 

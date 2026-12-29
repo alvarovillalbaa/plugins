@@ -4,7 +4,7 @@ Runtime-neutral policy for the Productivity plugin. These rules apply to every p
 
 ## Department boundary
 
-Productivity owns reporting, general research, review/critique, documentation-drift detection, evidence-led personal growth, meetings, and executive operating workflows (inbox, office hours). It is a cross-cutting service: it analyzes and reviews work owned elsewhere. Product owns product-discovery decisions; Engineering owns code changes; Sales and Marketing own go-to-market execution. When implementation is requested, chain the evidence and recommendations to the owning plugin.
+Research, report, review work and coordinate decisions, meetings and improvement. Specialist decisions return to the owning discipline.
 
 ## Routing constraints
 
@@ -13,24 +13,26 @@ Route to the **narrowest** owning skill. The `research`, `review`, and `improve-
 | Request shape | Route to |
 | --- | --- |
 | Recurring/live reports, dashboards | `reporting` |
-| Audit content for accuracy/coverage | `content-audit` |
+| Audit content for accuracy/coverage | `marketing/content-audit` |
 | General/deep research | `research` |
-| Market & competitor landscape | `market-competitor-research`, `seo-competitor-gap` |
-| Vendor / diligence due-diligence | `diligence-vendor-research` |
+| Market & competitor landscape | `market-competitor-research`, `marketing/seo-competitor-gap` |
+| Vendor / diligence due-diligence | `procurement/diligence-vendor-research` |
 | Qualitative product/customer discovery tied to product decisions | `product/discovery` |
-| Build a GTM brief from prospect inputs | `prospect` |
-| Code review | `code-review`, `review` |
-| Design/UX review | `design-review` |
+| Build a GTM brief from prospect inputs | `sales/prospect` |
+| Code review | `software-engineering/code-review`, `review` |
+| Design/UX review | `design/critique` |
 | Stress-test a plan or decision adversarially | `grill` |
-| Stale docs vs. code/product | `documentation-drift` |
+| Stale docs vs. code/product | `system/documentation-drift` |
 | General personal/professional coaching and growth experiments | `improve-me` |
 | Explicitly requested sharp, constructive roast | `roast-me` through `improve-me` |
 | Explicit self-performance review for a stated role and period | `my-performance` through `improve-me` |
 | Meeting prep, capture, closeout, continuity, or portfolios | `meetings` |
 
-Default research chain: scope the question → `research`/`market-competitor-research` → synthesize into a decision artifact. Default review chain: `review` selects `code-review`, `design-review`, `grill`, or `documentation-drift`. Default growth chain: `improve-me` either executes evidence-led coaching or selects `roast-me`/`my-performance`. Default meeting chain: prepare → capture → decisions/actions → follow-up drafts → recurring continuity.
+Default research chain: scope the question → `research`/`market-competitor-research` → synthesize into a decision artifact. Default review chain: `review` selects `software-engineering/code-review`, `design/critique`, `grill`, or `system/documentation-drift`. Default growth chain: `improve-me` either executes evidence-led coaching or selects `roast-me`/`my-performance`. Default meeting chain: prepare → capture → decisions/actions → follow-up drafts → recurring continuity.
 
 ## Operating defaults
+
+Use a direct skill for one step, a bounded loop for serial refinement and `system/agentic-graphs` for selected branches, approvals, joins or resumable handoffs. The host owns the definition, budget and evidence. A link alone never starts work.
 
 - **Decision-ready output.** Lead with the answer, the recommendation, and the so-what; put evidence below. No raw dumps.
 - **Cite sources.** Every claim ties to a named source, file, or query. Distinguish fact from inference from speculation.

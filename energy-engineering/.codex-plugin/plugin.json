@@ -1,0 +1,28 @@
+{
+  "name": "energy-engineering",
+  "description": "Reconcile energy flows and compare storage or demand strategies under explicit constraints.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Agent Company"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "energy-engineering",
+    "energy-balance",
+    "storage-dispatch"
+  ],
+  "homepage": "https://github.com/alvarovillalbaa/plugins",
+  "repository": "https://github.com/alvarovillalbaa/plugins",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Energy Engineering",
+    "shortDescription": "Energy Engineering workflows",
+    "longDescription": "Reconcile energy flows and compare storage or demand strategies under explicit constraints.",
+    "developerName": "Agent Company",
+    "websiteURL": "https://github.com/alvarovillalbaa/plugins",
+    "defaultPrompt": [
+      "Reconcile energy flows and compare storage or demand strategies under explicit constraints."
+    ]
+  }
+}

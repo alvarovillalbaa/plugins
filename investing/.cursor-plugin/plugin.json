@@ -1,0 +1,16 @@
+{
+  "name": "investing",
+  "description": "Research securities and evaluate portfolio exposure, allocation and performance against a mandate.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Agent Company"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "investing",
+    "investment-thesis",
+    "portfolio-review"
+  ],
+  "displayName": "Investing"
+}

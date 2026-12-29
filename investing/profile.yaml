@@ -1,0 +1,16 @@
+slug: investing
+version: 1.0.0
+mission: Research securities and evaluate portfolio exposure, allocation and performance against a mandate.
+platforms:
+  - claude
+  - codex
+  - cursor
+skills:
+  - investment-thesis
+  - portfolio-review
+commands:
+agents:
+  - investment-analyst
+team:
+  - Investment Analyst
+  - Portfolio Manager

@@ -75,13 +75,13 @@ HOOKISH_NAME = re.compile(r"(?:^|[-_])(hook|pre[-_]?tool|post[-_]?tool|session[-
 SCRIPT_ASSET_CLAIM = "`scripts/` contains executable helpers owned by this lane."
 GENERIC_SCRIPT_ASSET_CLAIM = "The work needs this lane's references, scripts, examples, or templates."
 OWNERSHIP_DECISIONS = (
-    ("Agent orchestration", "engineering/skills/multi-agent", "Removed the agent-system-architecture copy."),
-    ("Agentic development Stop loop", "engineering/skills/agent-harness", "Removed the unused agentic-development workspace scaffold."),
-    ("Prompt optimization", "engineering/skills/prompt-engineering", "Removed architecture and prompt-tool-design copies."),
-    ("RAG evaluation", "engineering/skills/ai-evals-observability", "Removed the architecture copy."),
-    ("Test coverage analysis and reporting", "engineering/skills/testing", "Removed architecture, backend-testing, and test-strategy-coverage copies."),
-    ("CI/CD pipeline generation", "engineering/skills/cicd", "Removed the release-landing copy."),
-    ("Passive source and secret scanning", "engineering/skills/security", "Removed the overlapping web-vuln-validation scanner; kept a dedicated secrets scanner and removed secret rules from the broad source scanner."),
+    ("Agent orchestration", "system/skills/multi-agent", "Removed the agent-system-architecture copy."),
+    ("Agentic development Stop loop", "system/skills/agent-harness", "Removed the unused agentic-development workspace scaffold."),
+    ("Prompt optimization", "ai-engineering/skills/prompt-engineering", "Removed architecture and prompt-tool-design copies."),
+    ("RAG evaluation", "ai-engineering/skills/ai-evals-observability", "Removed the architecture copy."),
+    ("Test coverage analysis and reporting", "software-engineering/skills/testing", "Removed architecture, backend-testing, and test-strategy-coverage copies."),
+    ("CI/CD pipeline generation", "software-engineering/skills/cicd", "Removed the release-landing copy."),
+    ("Passive source and secret scanning", "software-engineering/skills/security", "Removed the overlapping web-vuln-validation scanner; kept a dedicated secrets scanner and removed secret rules from the broad source scanner."),
     ("Dependency vulnerability intelligence", "current external advisory data", "Removed two overlapping scripts with frozen miniature CVE tables; use current ecosystem or advisory-backed tools."),
     ("Marketing experiment lifecycle", "marketing/skills/growth-engine", "Removed the sales/growth fork and made experiment thresholds explicit."),
     ("Two-proportion experiment sample sizing", "product/skills/experiments", "Removed the CRO calculator and chained CRO to this owner."),

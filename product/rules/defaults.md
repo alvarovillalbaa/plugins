@@ -4,7 +4,7 @@ Runtime-neutral policy for the Product plugin. These rules apply to every produc
 
 ## Department boundary
 
-Product owns direction, discovery, requirements, product experiments, product marketing, positioning, packaging/pricing strategy, and design (taste, systems, polish, critique). Finances owns pricing economics and financial guardrails; Marketing owns demand-generation assets and distribution; Sales owns deal execution; Engineering owns implementation. Product decides what outcome to pursue and why, then chains to the relevant domain owner for execution.
+Own discovery, product scope, positioning, pricing strategy and product experiments. Design owns visual systems and critique. Sales owns qualification. Finance validates pricing economics.
 
 ## Routing constraints
 
@@ -12,19 +12,21 @@ Route to the **narrowest** owning skill. The `product-development` router select
 
 | Request shape | Route to |
 | --- | --- |
-| Vision, strategy, roadmap framing | `strategy`, `direction` |
+| Vision, strategy, roadmap framing | `strategy`, `design/direction` |
 | Customer discovery, JTBD, prioritization (RICE/ICE/WSJF), assumption tests | `discovery` |
 | Write a PRD / spec | `prds` |
 | Design or analyze an experiment | `experiments` |
 | User stories, acceptance criteria | `user-stories` |
-| Positioning, messaging, packaging, pricing strategy, launch narrative | `product-marketing`; chain `finances/fundamentals` for economic validation |
+| Positioning, messaging, packaging, pricing strategy, launch narrative | `product-marketing`; chain `finance/fundamentals` for economic validation |
 | Conversion optimization | `cro`, `buyer-psychology` |
 | Content-led growth, lead magnets | `content-led`, `lead-magnets` |
-| Visual/interaction design, design systems, polish | `design`, `design-systems`, `taste`, `polish`, `critique` |
+| Visual/interaction design, design systems, polish | `design/design`, `design/design-systems`, `design/taste`, `design/polish`, `design/critique` |
 
-Default discovery → delivery chain: `discovery` → `prds`/`user-stories` → hand off to `engineering`; validate with `experiments`.
+Default discovery → delivery chain: `discovery` → `prds`/`user-stories` → hand off to `software-engineering`; validate with `experiments`.
 
 ## Operating defaults
+
+Use a direct skill for one step, a bounded loop for serial refinement and `system/agentic-graphs` for selected branches, approvals, joins or resumable handoffs. The host owns the definition, budget and evidence. A link alone never starts work.
 
 - **Start from the user problem**, not the solution. Frame work as jobs/outcomes before features.
 - **Make assumptions explicit and testable.** Separate what is known from what is believed; attach a cheap test to risky assumptions.
@@ -38,7 +40,7 @@ Default discovery → delivery chain: `discovery` → `prds`/`user-stories` → 
 The request may authorize local product artifacts and analysis. Confirm at the point of action before committing shared roadmap scope, changing live experiences, contacting participants, or publishing externally.
 
 - **Roadmap and scope commitments**: propose dates, cuts, and resource allocations unless the request explicitly authorizes the decision and its affected scope.
-- **Customer-facing experiments**: live UX, packaging, or pricing changes require explicit authorization plus coordination with Engineering and, for financial impact, Finances.
+- **Customer-facing experiments**: live UX, packaging, or pricing changes require explicit authorization plus coordination with Engineering and, for financial impact, Finance.
 - **External communication**: launch posts, customer emails, and public roadmaps are drafts until final content and recipients are authorized.
 - **Discovery with people**: interview scripts and outreach are drafts by default; contact participants only with explicit authorization. Treat research data as confidential.
 

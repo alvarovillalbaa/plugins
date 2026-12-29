@@ -1,0 +1,17 @@
+{
+  "name": "hardware-engineering",
+  "description": "Define electronic interfaces and review evidence from prototypes before hardware changes.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Agent Company"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "hardware-engineering",
+    "hardware-architecture",
+    "hardware-verification"
+  ],
+  "homepage": "https://github.com/alvarovillalbaa/plugins",
+  "repository": "https://github.com/alvarovillalbaa/plugins"
+}

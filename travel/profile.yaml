@@ -1,0 +1,16 @@
+slug: travel
+version: 1.0.0
+mission: Plan feasible trips and compare live offers or disruption options before commitment.
+platforms:
+  - claude
+  - codex
+  - cursor
+skills:
+  - itinerary
+  - travel-options
+commands:
+agents:
+  - trip-planner
+team:
+  - Traveler
+  - Travel Coordinator

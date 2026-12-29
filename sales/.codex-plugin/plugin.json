@@ -1,27 +1,36 @@
 {
   "name": "sales",
-  "version": "3.0.0",
-  "description": "GTM, sales pipeline, outreach, launches, virality, and growth workflows for Codex.",
-  "skills": "./skills/",
+  "description": "Research and qualify prospects, manage deals and grow commercial relationships.",
+  "version": "5.0.0",
   "author": {
     "name": "Agent Company"
   },
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "sales",
+    "collateral",
+    "commercial-docs",
+    "first-customers",
+    "follow-up"
+  ],
   "homepage": "https://github.com/alvarovillalbaa/plugins",
   "repository": "https://github.com/alvarovillalbaa/plugins",
-  "license": "MIT",
-  "keywords": ["agent-skills", "sales", "GTM", "outreach", "pipeline", "growth"],
+  "skills": "./skills/",
   "interface": {
-    "displayName": "Sales Agent Workflows",
-    "shortDescription": "GTM, outreach, pipeline, launch, and growth workflows.",
-    "longDescription": "Reusable sales skills for go-to-market planning, prospecting, outreach, pipeline operations, launches, virality, and growth.",
+    "displayName": "Sales",
+    "shortDescription": "Sales workflows",
+    "longDescription": "Research and qualify prospects, manage deals and grow commercial relationships.",
     "developerName": "Agent Company",
     "category": "Sales",
-    "capabilities": ["Agent skills", "GTM planning", "Sales operations"],
+    "capabilities": [
+      "Agent skills",
+      "GTM planning",
+      "Sales operations"
+    ],
     "websiteURL": "https://github.com/alvarovillalbaa/plugins",
     "defaultPrompt": [
-      "Build a go-to-market plan for this product.",
-      "Draft personalized outreach for this audience.",
-      "Review this sales pipeline and next actions."
+      "Research and qualify prospects, manage deals and grow commercial relationships."
     ],
     "brandColor": "#15A36D"
   }

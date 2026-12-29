@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "aerospace-engineering",
+  "displayName": "Aerospace Engineering",
+  "version": "1.0.0",
+  "description": "Model civilian aircraft requirements and assess verification evidence without authorizing flight.",
+  "author": {
+    "name": "Agent Company"
+  },
+  "repository": "https://github.com/alvarovillalbaa/plugins",
+  "license": "MIT",
+  "extensions": {
+    "io.github.alvarovillalbaa.plugins": {
+      "component": "plugin:aerospace-engineering",
+      "skillsGraph": "https://raw.githubusercontent.com/alvarovillalbaa/plugins/main/component-graph.json",
+      "activation": "host-selected"
+    }
+  }
+}

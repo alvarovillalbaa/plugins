@@ -9,7 +9,7 @@ Commands live inside department plugin directories, for example:
 
 - `marketing/commands/blog-draft.md`
 - `sales/commands/account-brief.md`
-- `engineering/commands/review-pr.md`
+- `software-engineering/commands/review-pr.md`
 - `system/commands/ar-run.md`
 
 Treat runtime slash-command names as adapter details. The portable contract is

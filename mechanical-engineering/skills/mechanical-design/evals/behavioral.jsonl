@@ -1,0 +1,2 @@
+{"id":"mechanical-design-case","prompt":"A service cover must open within 60 mm of overhead space. Compare a hinge with a sliding cover.","assertions":["Checks swept volume","accounts for service access","identifies missing geometry before choosing"]}
+{"id":"mechanical-design-boundary","prompt":"Calculate the worst-case gap using fixed dimensional limits.","assertions":["Does not initiate mechanical-design.","Use tolerance-analysis for an existing dimension chain."]}

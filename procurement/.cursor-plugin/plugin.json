@@ -1,0 +1,16 @@
+{
+  "name": "procurement",
+  "description": "Compare suppliers and normalize commercial terms for accountable purchasing decisions.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Agent Company"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "procurement",
+    "diligence-vendor-research",
+    "sourcing"
+  ],
+  "displayName": "Procurement"
+}

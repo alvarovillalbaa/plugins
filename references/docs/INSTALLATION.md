@@ -4,6 +4,11 @@ The preferred installation path is the repository's interactive first-party
 command. It can install complete department plugins or individual skills,
 commands, rules, and agents into one portable project-local `.agents` tree.
 
+Start with the [command and prompt examples](../../QUICK_START.md).
+For earlier installs, review the [ownership changes](owner-migration.md)
+and [private setup, policy checks and recovery](managed-updates.md).
+For another client, check the [distribution matrix](portable-plugins.md).
+
 ## Favorite: interactive project install
 
 Keep one source clone outside the target project, then run the command from the
@@ -30,7 +35,7 @@ Use canonical typed selectors in automation:
   plugin:system \
   skill:marketing/seo \
   command:marketing/content-brief \
-  agent:product/designer
+  agent:design/designer
 ```
 
 Selector forms are:
@@ -69,6 +74,7 @@ Every first-party project install uses the same flat layout:
 │   ├── external-sources.yaml
 │   ├── skills-chaining-map.md
 │   ├── INSTALLATION.md
+│   ├── managed-updates.md
 │   └── promotion-matrix.md
 └── personalization.example.json
 ```
@@ -79,7 +85,7 @@ runtime directories: the installer never creates `.agents/<plugin-name>/`.
 Names that are globally unique stay unchanged. If two source components of the
 same type share a name, every colliding flat install name is deterministically
 qualified with its plugin using the reserved `__` separator (for example
-`engineering__defaults.md` and `marketing__defaults.md`). The separator is not
+`software-engineering__defaults.md` and `marketing__defaults.md`). The separator is not
 valid in plugin or component names, so qualified targets cannot collide with an
 unqualified source name. Existing managed targets using the legacy
 `plugin-name` form are migrated through the normal no-loss merge flow. When a
@@ -104,11 +110,12 @@ personalization files, and stage unresolved incoming content under
 `.agents/.updates/`. A conflicting update never claims to be current and never
 discards the local version.
 
-If a locked component matches a declared upstream rename, a default update installs
-the current replacement while preserving the predecessor's local files and lock
-entry as `orphaned`; it never guesses how to transplant local edits. Unknown removals
-are also preserved as orphans while the remaining components continue updating. The
-user can reconcile or remove a predecessor after reviewing both copies.
+A component with a unique, unchanged flat name and target follows a change of
+owner in the same repository through the three-way merge. Rules with duplicate
+names, removed or renamed components and ambiguous splits need review. Their
+local copies and lock records remain available. Do not route work through an
+orphan. See [managed updates](managed-updates.md) for private preference
+transfer, policy checks, stable release previews and rollback receipts.
 
 Generated runtime indexes have a separate `.plugin-support-lock.json`. The
 installer refuses to replace an unmanaged support file or a managed support file
@@ -262,7 +269,7 @@ blocked relationships:
 | First-party explicit command | **Favorite for automation** | CI, templates, reproducible bootstrap | Same contract without prompts; use `--yes` and typed selectors |
 | `npx -y skills add` | Secondary | Runtimes that already use Vercel's interactive skill installer | Installs skills, not this repository's commands, rules, agents, lock, runtime contract, or update merge policy |
 | Claude marketplace | Secondary | Claude-native namespaced plugins | Uses Claude's plugin cache/scope model rather than the shared flat `.agents` project layout |
-| Codex marketplace | Secondary | Codex-native global plugin selection | Run `codex plugin marketplace add alvarovillalbaa/plugins`, then `codex plugin add <plugin>@agent-company`; this uses Codex's cache rather than the flat project lock |
+| Codex marketplace | Secondary | Codex-native global plugin selection | Export a reviewed local marketplace with `scripts/portable_plugins.py --marketplace codex --export <fresh-directory>`. See the portable package guide in the source checkout. |
 | `claude --plugin-dir` / runtime plugin directory | Development | Testing one source plugin in place | Loads a source department directly; it is not a project install |
 | External-skill registry command | Secondary | Optional provider-owned chains | From an installed project, use `python3 .agents/runtime-support/install-external-skills.py --agent project --skill <id>`; review external code before install |
 | Manual copy or symlink | Last resort | Minimal/offline environments | No collision preflight, provenance lock, personalization contract, or safe automatic update |

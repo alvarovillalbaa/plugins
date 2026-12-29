@@ -12,16 +12,8 @@ from pathlib import Path
 
 def discover(root: Path) -> list[Path]:
     tests = set(root.glob("scripts/tests/test_*.py"))
-    for department in (
-        "system",
-        "marketing",
-        "sales",
-        "engineering",
-        "product",
-        "finances",
-        "productivity",
-    ):
-        tests.update((root / department / "skills").glob("*/scripts/test_*.py"))
+    for profile in root.glob("*/profile.yaml"):
+        tests.update((profile.parent / "skills").glob("*/scripts/test_*.py"))
     discovered: list[Path] = []
     for path in tests:
         if not path.is_file():

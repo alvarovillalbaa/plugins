@@ -12,11 +12,12 @@
       "organization.name",
       "user.name",
       "user.role",
-      "output.language"
+      "output.language",
+      "tools.preferred"
     ]
   },
   "variables": {
-    "resolution_order": ["invocation", "session", "project", "default"],
+    "resolution_order": ["invocation", "session", "project", "user", "organization", "default"],
     "placeholder_syntax": ["{{variable.name}}", "$ARGUMENTS"],
     "definitions": {
       "project.name": {
@@ -61,6 +62,13 @@
         "required": false,
         "sensitive": false,
         "default": "match-the-user"
+      },
+      "tools.preferred": {
+        "scope": "project",
+        "type": "string-list",
+        "prompt": "Which approved tools do you prefer (names only)?",
+        "required": false,
+        "sensitive": false
       },
       "request.goal": {
         "scope": "invocation",

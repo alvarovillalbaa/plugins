@@ -1,6 +1,6 @@
 # Review
 
-Deep review workflow for code, plans, and executive reasoning. This is the "pressure-test it properly" skill in the `productivity` plugin.
+Review a deliverable or process against named acceptance criteria. Use specialist owners for code, design and documentation checks.
 
 ## Use this for
 
@@ -11,10 +11,11 @@ Deep review workflow for code, plans, and executive reasoning. This is the "pres
 
 ## Install
 
+From the source clone, select a target project and preview the managed install.
+
 ```bash
-npx -y skills add ./productivity/skills/review
-mkdir -p ~/.codex/skills
-cp -R productivity/skills/review ~/.codex/skills/
+./scripts/plugins install --project /path/to/project --dry-run skill:productivity/review
+./scripts/plugins install --project /path/to/project skill:productivity/review
 ```
 
 Codex `$skill-installer` path:

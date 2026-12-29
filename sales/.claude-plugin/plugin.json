@@ -1,18 +1,19 @@
 {
   "name": "sales",
-  "description": "GTM, sales pipeline, outreach, launches, virality, and growth workflows for the agent company.",
-  "version": "3.0.0",
+  "description": "Research and qualify prospects, manage deals and grow commercial relationships.",
+  "version": "5.0.0",
   "author": {
     "name": "Agent Company"
   },
-  "homepage": "https://github.com/alvarovillalbaa/plugins",
-  "repository": "https://github.com/alvarovillalbaa/plugins",
   "license": "MIT",
   "keywords": [
+    "agent-skills",
     "sales",
-    "gtm",
-    "outreach",
-    "pipeline",
-    "growth"
-  ]
+    "collateral",
+    "commercial-docs",
+    "first-customers",
+    "follow-up"
+  ],
+  "homepage": "https://github.com/alvarovillalbaa/plugins",
+  "repository": "https://github.com/alvarovillalbaa/plugins"
 }

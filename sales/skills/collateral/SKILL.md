@@ -10,3 +10,7 @@ Use this skill for the named lane in the current taxonomy. Route to sibling skil
 Use `scripts/collateral_inventory.py` to inventory collateral files deterministically before identifying gaps. It is an on-demand helper, not a lifecycle hook.
 
 See [`../../../skills-chaining-map.md`](../../../skills-chaining-map.md) for the complete skills-chaining graph.
+
+## Chain Rules
+
+- Chain to `commercial-docs` for a proposal with commercial terms and `technical-sales` for evidence about integrations.

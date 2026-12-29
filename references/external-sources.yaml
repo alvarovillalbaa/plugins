@@ -2,6 +2,7 @@
 # methodology references. These are not copied by install-external-skills.py.
 sources:
   open-evals:
+    provenance: owner-maintained
     owner: alvarovillalbaa
     repo: https://github.com/alvarovillalbaa/open-evals.git
     ref: main
@@ -31,3 +32,48 @@ sources:
     ref: main
     homepage: https://github.com/NicoAcosta/llm-seo
     domain: seo-geo-reference
+  agent-plugins-spec:
+    owner: Agent Plugins
+    repo: https://agent-plugins.org
+    ref: 1.1.0
+    homepage: https://agent-plugins.org/specification
+    domain: portable-packaging
+    authority: normative
+    purpose: Check manifest fields, containment and client extension behavior.
+    review: Recheck the target schema before changing the exporter.
+  skill-authoring-guide:
+    owner: OpenAI
+    repo: https://developers.openai.com
+    ref: 2026-09-11
+    homepage: https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra
+    domain: agent-guidance
+    authority: vendor-guidance
+    purpose: Narrow activation descriptions and load resources only on demand.
+    review: Recheck on changes to the host model or routing evaluations.
+  ste-standard:
+    owner: ASD
+    repo: https://www.asd-ste100.org
+    ref: Issue 9
+    homepage: https://www.asd-ste100.org/about_STE.html
+    domain: controlled-english
+    authority: standards-background
+    purpose: Select controlled English for technical instructions and verify the edition before claiming compliance.
+    review: Check the current standard for each formal compliance request.
+  prompt-guide-lead:
+    owner: bradleybernard
+    repo: https://x.com/bradleybernard
+    ref: "2095983699728953836"
+    homepage: https://x.com/bradleybernard/status/2095983699728953836
+    domain: agent-guidance
+    authority: unverified-lead
+    purpose: Locate primary model guidance before changing a prompt.
+    review: Verify the original post and any linked primary source before use.
+  rendering-leads:
+    owner: Community
+    repo: https://x.com
+    ref: 2026-12-29
+    homepage: https://x.com/alexalbert__/status/2135109365401309225
+    domain: visual-examples
+    authority: unverified-lead
+    purpose: Identify visual targets to compare against an authorized scene benchmark.
+    review: Check attribution, accessibility and reuse rights before considering examples.

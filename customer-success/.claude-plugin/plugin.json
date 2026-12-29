@@ -1,0 +1,17 @@
+{
+  "name": "customer-success",
+  "description": "Translate commitments into customer outcomes and detect adoption or retention risks.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Agent Company"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "customer-success",
+    "customer-health",
+    "customer-onboarding"
+  ],
+  "homepage": "https://github.com/alvarovillalbaa/plugins",
+  "repository": "https://github.com/alvarovillalbaa/plugins"
+}

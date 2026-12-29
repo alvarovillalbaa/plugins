@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "product",
+  "displayName": "Product",
+  "version": "5.0.0",
+  "description": "Own discovery, product scope, positioning, pricing strategy and product experiments.",
+  "author": {
+    "name": "Agent Company"
+  },
+  "repository": "https://github.com/alvarovillalbaa/plugins",
+  "license": "MIT",
+  "extensions": {
+    "io.github.alvarovillalbaa.plugins": {
+      "component": "plugin:product",
+      "skillsGraph": "https://raw.githubusercontent.com/alvarovillalbaa/plugins/main/component-graph.json",
+      "activation": "host-selected"
+    }
+  }
+}

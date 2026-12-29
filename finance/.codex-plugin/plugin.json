@@ -1,0 +1,39 @@
+{
+  "name": "finance",
+  "description": "Manage budgets, accounting, personal finances, runway, taxes and fundraising.",
+  "version": "5.0.0",
+  "author": {
+    "name": "Agent Company"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "finance",
+    "expenses",
+    "finance",
+    "fiscal-close",
+    "fundamentals"
+  ],
+  "homepage": "https://github.com/alvarovillalbaa/plugins",
+  "repository": "https://github.com/alvarovillalbaa/plugins",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Finance",
+    "shortDescription": "Finance workflows",
+    "longDescription": "Manage budgets, accounting, personal finances, runway, taxes and fundraising.",
+    "developerName": "Agent Company",
+    "category": "Finance",
+    "capabilities": [
+      "Agent skills",
+      "Financial operations",
+      "Planning and analysis"
+    ],
+    "websiteURL": "https://github.com/alvarovillalbaa/plugins",
+    "defaultPrompt": [
+      "Build a finance plan for this business.",
+      "Review this reconciliation and flag exceptions.",
+      "Prepare a decision-ready financial analysis."
+    ],
+    "brandColor": "#D08A00"
+  }
+}

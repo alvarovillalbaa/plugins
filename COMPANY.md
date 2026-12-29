@@ -6,13 +6,11 @@ other agents that read `.agents`.
 
 ## Company Shape
 
-- `system`: plugins management, skill evaluation, memory, knowledge base, brain ingestion, personalization, and loops
-- `marketing`: content, discoverability, social, slides, video, images, and visualization
-- `sales`: prospecting, outreach, GTM, pipeline support
-- `engineering`: architecture, implementation, QA, security, docs, cloud
-- `product`: product development, product marketing, and design
-- `finances`: expenses, reconciliation, planning, taxes, fundraising, fiscal close, and analysis
-- `productivity`: reporting, research, review, documentation drift, and operational cadence
+Choose one of the [21 disciplines](README.md#active-plugins) by the outcome
+you need. Use the [catalog](catalog.json) to find its skills and agents.
+Keep an owner for each decision. For example, Product sets the acceptance
+criteria, Design reviews the interaction, Software Engineering verifies the
+implementation and System coordinates the handoff if required.
 
 ## Agent Model
 
@@ -49,7 +47,8 @@ company-root/
 ├── assets/
 ├── scripts/
 ├── references/
-└── <department>/
+└── <discipline>/
+    ├── plugin.json
     ├── .claude-plugin/plugin.json
     ├── .codex-plugin/plugin.json
     ├── .cursor-plugin/plugin.json

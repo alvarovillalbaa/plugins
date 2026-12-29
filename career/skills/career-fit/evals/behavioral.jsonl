@@ -1,0 +1,2 @@
+{"id":"career-fit-case","prompt":"Role A pays more but requires weekly travel. I cannot travel every week. Role B has a smaller base and an unspecified bonus.","assertions":["Applies the travel constraint","keeps the bonus uncertain","identifies a decision-changing question"]}
+{"id":"career-fit-boundary","prompt":"Rewrite my résumé for the role I already chose.","assertions":["Does not initiate career-fit.","Use application-prep with verified examples."]}

@@ -1,0 +1,2 @@
+{"id":"venture-validation-case","prompt":"Ten friends liked the idea but no buyers have tried it. Should we build a marketplace?","assertions":["Separates opinions from observed demand","tests both sides of the market","predefines decision criteria without contacting anyone"]}
+{"id":"venture-validation-boundary","prompt":"Draft an outreach sequence for our first agreed pilot accounts.","assertions":["Does not initiate venture-validation.","Use first-customers for the selling motion and obtain approval before outreach."]}

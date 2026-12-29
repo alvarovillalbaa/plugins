@@ -1,0 +1,2 @@
+{"id":"procedure","prompt":"Rewrite the approved English restart procedure for new technicians. No compliance checker is available.","assertions":["uses consistent terms and one action per step","keeps warnings before affected steps and results observable","avoids claiming formal ASD-STE100 compliance"]}
+{"id":"spanish-brief","prompt":"Resume la decisión en español para la dirección en dos frases.","assertions":["writes idiomatic Spanish in two sentences","leads with the decision","avoids imposing an English technical dictionary"]}

@@ -1,0 +1,16 @@
+slug: fitness
+version: 1.0.0
+mission: Plan realistic training and adjust it from a private record of activity and recovery.
+platforms:
+  - claude
+  - codex
+  - cursor
+skills:
+  - training-plan
+  - training-review
+commands:
+agents:
+  - training-coach
+team:
+  - Coach
+  - Athlete

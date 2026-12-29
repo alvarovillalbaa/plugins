@@ -1,0 +1,16 @@
+slug: energy-engineering
+version: 1.0.0
+mission: Reconcile energy flows and compare storage or demand strategies under explicit constraints.
+platforms:
+  - claude
+  - codex
+  - cursor
+skills:
+  - energy-balance
+  - storage-dispatch
+commands:
+agents:
+  - energy-analyst
+team:
+  - Energy Analyst
+  - Energy Systems Engineer

@@ -427,7 +427,7 @@ SSRF occurs when a web application fetches a remote resource without validating 
 | 5 | URL encoding bypass | Submit `http://0x7f000001` (hex localhost) | Request blocked |
 | 6 | Open redirect chain | Find open redirect, chain to internal URL | Request blocked |
 
-For SSRF payloads and bypass techniques, see [references/attack-patterns.md](../../../../engineering/skills/web-vuln-validation/references/attack-patterns.md#ssrf-detection-techniques).
+For SSRF payloads and bypass techniques, see [references/attack-patterns.md](../../../../software-engineering/skills/web-vuln-validation/references/attack-patterns.md#ssrf-detection-techniques).
 
 ### Code Patterns to Detect
 

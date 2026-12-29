@@ -11,10 +11,11 @@ Pipeline skill for forecast calls, stage review, deal inspection, CRM hygiene, a
 
 ## Install
 
+From the source clone, select a target project and preview the managed install.
+
 ```bash
-npx -y skills add ./sales/skills/sales-pipeline
-mkdir -p ~/.codex/skills
-cp -R sales/skills/sales-pipeline ~/.codex/skills/
+./scripts/plugins install --project /path/to/project --dry-run skill:sales/sales-pipeline
+./scripts/plugins install --project /path/to/project skill:sales/sales-pipeline
 ```
 
 Codex `$skill-installer` path:

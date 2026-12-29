@@ -1,19 +1,18 @@
 {
   "name": "system",
-  "displayName": "System",
-  "version": "3.2.0",
-  "description": "Skills, memory, knowledge, learning, transparent explanations, personalization, brain ingestion, and loop workflows",
+  "description": "Coordinate agents, maintain context, capture knowledge and improve local workflows.",
+  "version": "5.0.0",
   "author": {
-    "name": "Agent Company",
-    "email": "alvarovillalbaa@icloud.com"
+    "name": "Agent Company"
   },
   "license": "MIT",
   "keywords": [
+    "agent-skills",
     "system",
-    "skills",
-    "memory",
-    "learning",
-    "loops",
-    "transparency"
-  ]
+    "agent-harness",
+    "agentic-goals",
+    "agentic-graphs",
+    "agentic-loops"
+  ],
+  "displayName": "System"
 }

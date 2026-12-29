@@ -4,7 +4,7 @@ Runtime-neutral policy for the System plugin. These rules apply to every system 
 
 ## Department boundary
 
-System owns skills, memory, knowledge, learning, source ingestion, personalization-context capture, auditable work explanations, and repeatable improvement loops. It improves how domain plugins work without taking over their decisions or deliverables. In particular, `positioning` and `icp` capture, refine, and supply approved context; Product and go-to-market owners remain responsible for positioning, market, and commercial decisions.
+Coordinate agents, maintain context, capture knowledge and improve local workflows. Domain owners retain their decisions. Work definitions live with the authorized host and its knowledge workspace.
 
 ## Routing constraints
 
@@ -31,7 +31,17 @@ current project's agent context, Markdown, personalization store, or installed
 `.agents` components. Canonical plugin source maintenance requires a separate,
 explicit `plugins-management` request.
 
+- `agent-harness` — Maintain agent instructions, workspace readiness, hooks, scratch space and completion gates when an agent workflow needs more reliable execution.
+- `agentic-goals` — Define, persist, resume, and pursue an explicit user-authorized goal across turns with success criteria and evidence. Use when the agent must keep pursuing an outcome over time.
+- `agentic-graphs` — Coordinate selected branches, approvals, joins or resumable handoffs in a Work Graph. Validate dependencies and reopen stale work without repeating accepted steps.
+- `agentic-loops` — Run a bounded inspect-act-verify-adapt loop that picks the next action until acceptance criteria are met or the budget runs out. For implementation, debugging, and investigation.
+- `council` — Convene a bounded panel of expert personas to independently analyze a decision, critique each other, and produce one ruling with evidence and dissent. For high-uncertainty decisions.
+- `documentation-drift` — Detect outdated guidance across domains and maintain uppercase Markdown files within user-confirmed scope.
+- `multi-agent` — Route and coordinate multi-agent work across expert councils, adaptive loops, dependency graphs, and persistent goals. Use when several agents or workstreams must collaborate.
+
 ## Operating defaults
+
+Use a direct skill for one step, a bounded loop for serial refinement and `system/agentic-graphs` for selected branches, approvals, joins or resumable handoffs. The host owns the definition, budget and evidence. A link alone never starts work.
 
 - **Stage memory changes surgically.** Propose the exact create, update, supersession, or removal; check for duplicates and conflicts; mutate only after an explicit user request and applicable runtime approval. Never bulk-rewrite.
 - **Provenance on everything.** Lessons, KB entries, and memories record their source and date so future readers can judge staleness.

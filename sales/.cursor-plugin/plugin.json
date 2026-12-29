@@ -1,18 +1,18 @@
 {
   "name": "sales",
-  "displayName": "Sales",
-  "version": "3.0.0",
-  "description": "GTM, sales pipeline, outreach, launches, virality, and growth workflows",
+  "description": "Research and qualify prospects, manage deals and grow commercial relationships.",
+  "version": "5.0.0",
   "author": {
-    "name": "Agent Company",
-    "email": "alvarovillalbaa@icloud.com"
+    "name": "Agent Company"
   },
   "license": "MIT",
   "keywords": [
+    "agent-skills",
     "sales",
-    "gtm",
-    "outreach",
-    "pipeline",
-    "growth"
-  ]
+    "collateral",
+    "commercial-docs",
+    "first-customers",
+    "follow-up"
+  ],
+  "displayName": "Sales"
 }

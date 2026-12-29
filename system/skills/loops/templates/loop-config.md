@@ -1,92 +1,39 @@
----
-type: loop-config
-loop_id: [domain/name]
-loop_type: [improvement|evaluation|memory|experimentation]
----
+# Experiment contract
 
-# Loop Config: [Loop Name]
+Use one private `.autoresearch/<domain>/<name>/` directory per comparable
+experiment. Keep the same target, evaluator, metric and data version.
 
-## Identity
+## program.md
 
-| Field | Value |
-|-------|-------|
-| Loop ID | `[domain/name]` |
-| Branch | `autoresearch/[domain]/[name]` |
-| State dir | `.autoresearch/[domain]/[name]/` |
-| Type | [improvement / evaluation / memory / experimentation] |
+- Work ID, owner, authorized branch and exact target
+- Hypothesis, observable acceptance criteria and failure conditions
+- Evaluator version, reviewed effects, data version and baseline evidence
+- Maximum iterations, total elapsed time, cost ceiling and current consumption
+- Before-state, recovery method, last result, next hypothesis and stop reason
 
----
+## config.cfg
 
-## Hypothesis
-
-[What are you trying to learn or improve? State it as a testable hypothesis.]
-
-**Hypothesis**: "[If we do X, then Y will change by Z.]"
-
----
-
-## Initial State (`state.json`)
-
-```json
-{
-  "loop_id": "[domain/name]",
-  "iteration": 0,
-  "status": "running",
-  "hypothesis": "[Your hypothesis]",
-  "target_metric": "[metric to optimize or measure]",
-  "min_iterations": 3,
-  "max_iterations": 10,
-  "convergence_threshold": 0.05,
-  "variants": []
-}
+```ini
+target = relative/path/to/target
+evaluate_cmd = python3 evaluate.py
+metric = score
+metric_direction = higher
 ```
 
----
+Use a reviewed shell command that prints exactly one finite number as
+`score=1.0`. Set direction to `higher` or `lower`. A changed metric or
+evaluator requires separate results and a fresh baseline.
 
-## Per-Iteration Plan
+## results.tsv
 
-What the loop does on each iteration:
+Use tab-separated columns `candidate`, `metric`, `status`, `description`. Record
+the starting SHA-256 digest and measured value as `baseline` before editing.
+The runner records `keep`, `discard` or `crash`. Compare strict improvements
+against the baseline and prior keeps. Without a baseline the first valid
+measurement initializes the comparison and proves no improvement.
 
-1. **Read state**: Load `state.json`, check current iteration count.
-2. **Generate**: Produce next variant/action based on hypothesis and prior results.
-3. **Evaluate**: Run configured evaluation (metric check, LLM judge, A/B test, etc.).
-4. **Update state**: Write outcome to `variants[]` in state.json.
-5. **Decide**: Continue / converge / abort based on threshold or max iterations.
+## Recovery
 
----
-
-## Convergence Criteria
-
-Stop the loop when:
-- [ ] Metric delta < `convergence_threshold` for 2+ consecutive iterations
-- [ ] `max_iterations` reached
-- [ ] Winner identified with high confidence
-
----
-
-## Failure / Abort Criteria
-
-Abort and discard branch when:
-- [ ] All variants underperform control
-- [ ] Loop diverges (oscillating results)
-- [ ] Evaluation tool returns errors for 2+ iterations
-
----
-
-## Merge Plan (on convergence)
-
-```bash
-git checkout main
-git merge autoresearch/[domain]/[name] --squash
-git commit -m "Apply [loop-id] winner: [summary of outcome]"
-```
-
----
-
-## Discard Plan (on abort)
-
-```bash
-git checkout main
-git branch -D autoresearch/[domain]/[name]
-rm -rf .autoresearch/[domain]/[name]
-```
+Record the initial bytes privately before each permitted edit. On rejection
+reverse only the exact trial diff after verifying the current candidate.
+Retain pending evidence on conflict. Never use a branch reset for recovery.

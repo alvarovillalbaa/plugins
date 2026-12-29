@@ -22,8 +22,8 @@ Should the eval capability keep ai-evals or add a new evals alias?
 
 ## Evidence
 
-- **Verified:** The Engineering profile already lists ai-evals. — Source: engineering/profile.yaml
-- **Verified:** The existing ai-evals directory is the canonical entrypoint. — Source: engineering/skills/ai-evals/SKILL.md
+- **Verified:** The Engineering profile already lists ai-evals. — Source: software-engineering/profile.yaml
+- **Verified:** The existing ai-evals directory is the canonical entrypoint. — Source: ai-engineering/skills/ai-evals/SKILL.md
 
 ## Reasoning summary
 

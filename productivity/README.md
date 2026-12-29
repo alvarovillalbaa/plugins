@@ -1,6 +1,6 @@
 # Productivity
 
-Owns reporting, research, review, documentation drift, evidence-led personal growth, meetings, and executive operating workflows.
+Research, report, review work and coordinate decisions, meetings and improvement.
 
 Route general coaching and growth experiments through `improve-me`; route only explicit roast requests to `roast-me` and explicit period-and-rubric self-reviews to `my-performance`. Use `meetings` for preparation, capture, closeout, recurring continuity, and multi-meeting portfolios.
 

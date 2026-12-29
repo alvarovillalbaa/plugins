@@ -1,0 +1,2 @@
+{"id":"game-design-case","prompt":"Prototype a game about guiding a lantern through fog. Make movement choices matter and check restart.","assertions":["Defines competing choices with observable consequences","specifies recovery and restart invariants","tests the same inputs at different render rates"]}
+{"id":"game-design-boundary","prompt":"Improve reflections in my existing level without touching its rules.","assertions":["Does not initiate game-design.","Use scene-rendering and protect the gameplay baseline."]}

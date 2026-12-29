@@ -1,0 +1,28 @@
+{
+  "name": "fitness",
+  "description": "Plan realistic training and adjust it from a private record of activity and recovery.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Agent Company"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "fitness",
+    "training-plan",
+    "training-review"
+  ],
+  "homepage": "https://github.com/alvarovillalbaa/plugins",
+  "repository": "https://github.com/alvarovillalbaa/plugins",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Fitness",
+    "shortDescription": "Fitness workflows",
+    "longDescription": "Plan realistic training and adjust it from a private record of activity and recovery.",
+    "developerName": "Agent Company",
+    "websiteURL": "https://github.com/alvarovillalbaa/plugins",
+    "defaultPrompt": [
+      "Plan realistic training and adjust it from a private record of activity and recovery."
+    ]
+  }
+}

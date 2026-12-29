@@ -1,0 +1,28 @@
+{
+  "name": "legal",
+  "description": "Research jurisdiction-specific questions and review agreements for decisions requiring counsel.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Agent Company"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "legal",
+    "contract-review",
+    "legal-research"
+  ],
+  "homepage": "https://github.com/alvarovillalbaa/plugins",
+  "repository": "https://github.com/alvarovillalbaa/plugins",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Legal",
+    "shortDescription": "Legal workflows",
+    "longDescription": "Research jurisdiction-specific questions and review agreements for decisions requiring counsel.",
+    "developerName": "Agent Company",
+    "websiteURL": "https://github.com/alvarovillalbaa/plugins",
+    "defaultPrompt": [
+      "Research jurisdiction-specific questions and review agreements for decisions requiring counsel."
+    ]
+  }
+}

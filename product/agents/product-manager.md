@@ -45,4 +45,4 @@ description: Owns product contracts, discovery, PRDs, prioritization, acceptance
 ## Routing boundaries
 
 - Own the product problem, target user, scope, prioritization, discovery, requirements, value proposition, and validation plan.
-- Hand off interaction and visual design to `designer`, channel execution to marketing, revenue execution to sales, and technical architecture or implementation to engineering.
+- Hand off interaction and visual design to `designer`, channel execution to marketing, revenue execution to sales, and technical architecture or implementation to software-engineering.

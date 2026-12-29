@@ -19,6 +19,8 @@ description: Manage plugin and skill taxonomy, project installation, no-loss upd
 
 ## Chain Rules
 
+- `agentic-graphs`
+
 Chain to these skills when the task crosses this skill's boundary:
 
 - `memory`
@@ -26,6 +28,20 @@ Chain to these skills when the task crosses this skill's boundary:
 - `learning`
 - `loops`
 - `code-documentation`
+
+## Review public use
+
+Only for an explicitly scoped upstream review, sample public repositories
+that show a real install or a pinned dependency. Record the source URL,
+revision, date, license and which behavior the public example demonstrates.
+Separate forks and copied fixtures from independent users. Report sampling
+limits and contradictory evidence. Public search cannot establish all users.
+
+Use synthetic cases to reproduce each issue. Compare the candidate with the
+released skill on those cases and on unseen requests where it should stay
+inactive. Propose a small change with evidence and rollback instructions.
+Keep local learning private. Sharing a suggestion, changing upstream and
+scheduling another review each require an explicit decision.
 
 ## Operating Rules
 
@@ -40,6 +56,16 @@ Chain to these skills when the task crosses this skill's boundary:
 - Treat reinstall as a merge, not replacement: preserve local additions and
   personalization, merge disjoint source/local edits, and stage unresolved
   incoming versions without discarding the local copy.
+- Preview with `scripts/plugins update --dry-run --verbose`. Check the
+  candidate against the project's mandatory policy, including local
+  `.agents/policy.local.json` assertions. A clean merge can change behavior.
+  Keep a failing component and its required group at the last accepted release.
+  Review the staged candidate and run unseen examples before releasing a hold.
+  Retain the rollback receipt and verify the installed result.
+- Offer `install --setup` for a short interview. Persist only approved
+  preferences in their own project, user or organization store. Never infer
+  authority from a preference. Transfer settings privately by flat skill name.
+  Leave ambiguous transfers in the original file for review.
 - Run `plugins reconcile` only when the user explicitly requests conflict
   review context. Export deterministic base/local/incoming artifacts and the
   provider-neutral prompt by default; never invoke AI, apply a patch, mutate
@@ -68,7 +94,7 @@ Chain to these skills when the task crosses this skill's boundary:
 
 Use live external skills when they are installed. If one is missing, report the fallback command instead of copying its guidance inline. Local skill rules, repo-specific facts, safety gates, product/channel constraints, and explicit local exceptions win over external guidance when they conflict.
 
-- `writing-great-skills`: Use external skill-authoring quality rules when creating or revising skills. Install project-locally: `python3 scripts/install-external-skills.py --skill writing-great-skills --agent project`.
+- `writing-for-agents`: Use external skill-authoring quality rules when creating or revising skills. Install project-locally: `python3 scripts/install-external-skills.py --skill writing-for-agents --agent project`.
 - `teach`: Create mission-grounded learning material, resources, records, and lessons. Install project-locally: `python3 scripts/install-external-skills.py --skill teach --agent project`.
 - `grilling`: Interview one decision at a time until a plan or design is sharp. Install project-locally: `python3 scripts/install-external-skills.py --skill grilling --agent project`.
 - `grill-me`: Shortcut into a grilling session for plan or design stress testing. Install project-locally: `python3 scripts/install-external-skills.py --skill grill-me --agent project`.
@@ -87,3 +113,4 @@ Machine-readable contracts:
 - [`../../../references/component-graph.json`](../../../references/component-graph.json)
 - [`../../../references/runtime-contract.json`](../../../references/runtime-contract.json)
 - [`../../../references/docs/INSTALLATION.md`](../../../references/docs/INSTALLATION.md)
+- [Managed update checks, commands and recovery](../../../references/docs/managed-updates.md)

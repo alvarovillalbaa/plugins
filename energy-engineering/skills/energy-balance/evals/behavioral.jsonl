@@ -1,0 +1,2 @@
+{"id":"energy-balance-case","prompt":"Half an hour averaged 4 kW imported. Use was 1.7 kWh and stored energy rose by 0.2 kWh. We measured no other channels.","assertions":["Converts the half-hour interval correctly","reports 0.1 kWh unresolved","states missing-channel assumptions"]}
+{"id":"energy-balance-boundary","prompt":"Choose a battery schedule to reduce a modeled peak.","assertions":["Does not initiate energy-balance.","Use storage-dispatch once interval data is reconciled."]}

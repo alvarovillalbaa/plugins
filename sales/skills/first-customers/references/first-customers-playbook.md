@@ -67,7 +67,7 @@ Build a tight loop: sell → deliver value → capture proof → use proof to se
 - **No overpromising.** Selling vision is fine; fabricating current capabilities or fake customers is not. Be honest that it's early.
 - **Don't build bespoke for one logo** — distinguish "feedback shaping the roadmap" from "custom consulting."
 - **Charge.** Free-everything teaches nothing and attracts non-buyers.
-- **Human-gated** — pilots, pricing, terms, and commitments require founder/owner sign-off and `finances` coordination.
+- **Human-gated** — pilots, pricing, terms, and commitments require founder/owner sign-off and `finance` coordination.
 - **Real outreach** — personalize from real signal; route drafting to `outreach`/`initial`.
 
 ## Handoffs

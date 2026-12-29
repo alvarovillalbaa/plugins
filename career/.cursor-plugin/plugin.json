@@ -1,0 +1,16 @@
+{
+  "name": "career",
+  "description": "Assess role fit and prepare evidence-backed application materials and interviews.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Agent Company"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "career",
+    "application-prep",
+    "career-fit"
+  ],
+  "displayName": "Career"
+}

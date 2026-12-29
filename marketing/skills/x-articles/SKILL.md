@@ -18,3 +18,7 @@ Use live external skills when they are installed. If one is missing, report the 
 
 Registry: [`../../../references/external-skills.yaml`](../../../references/external-skills.yaml).
 Reference-only sources: [`../../../references/external-sources.yaml`](../../../references/external-sources.yaml).
+
+## Chain Rules
+
+- Chain to `x-posts` for a short launch excerpt or `syndication` for distribution of an existing edition.

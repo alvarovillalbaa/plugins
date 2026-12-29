@@ -74,7 +74,7 @@ threshold assumptions.
 | **Sales** | Prioritize pipeline, tailor messaging, set the wedge |
 | **Marketing** | Target content/campaigns, choose channels, shape positioning |
 | **Product** | Prioritize features for the best-fit segment, guide discovery |
-| **Finances** | Model deal economics by segment (CAC/LTV by fit) |
+| **Finance** | Model deal economics by segment (CAC/LTV by fit) |
 
 A shared ICP keeps these aligned — everyone targets the same "best customer."
 

@@ -1,0 +1,2 @@
+{"id":"tolerance-analysis-case","prompt":"A pocket measures 10.00 ± 0.05 mm and an insert 9.90 ± 0.08 mm. Can we assume positive clearance?","assertions":["Reports −0.03 and 0.23 mm","flags possible interference","limits the conclusion to a scalar stack"]}
+{"id":"tolerance-analysis-boundary","prompt":"Invent an alternate mechanism for a latch.","assertions":["Does not initiate tolerance-analysis.","Use mechanical-design to compare concepts."]}

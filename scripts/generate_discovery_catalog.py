@@ -290,6 +290,7 @@ def discover_component_paths(department_path: Path, kind: str) -> dict[str, Path
 
 def manifest_records(department_path: Path, root: Path) -> dict[str, dict[str, str]]:
     manifests = {
+        "portable": department_path / "plugin.json",
         "claude": department_path / ".claude-plugin" / "plugin.json",
         "codex": department_path / ".codex-plugin" / "plugin.json",
         "cursor": department_path / ".cursor-plugin" / "plugin.json",

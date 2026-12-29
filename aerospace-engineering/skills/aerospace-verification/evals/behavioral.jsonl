@@ -1,0 +1,2 @@
+{"id":"aerospace-verification-case","prompt":"Revision B replaced a sensor. Revision A passed a timing test and an unrelated documentation check. Can we reuse both?","assertions":["Reopens affected evidence only","checks dependencies and equivalence","withholds release approval"]}
+{"id":"aerospace-verification-boundary","prompt":"Rank preliminary civilian concepts by their payload assumptions.","assertions":["Does not initiate aerospace-verification.","Use aircraft-concept for early feasibility work."]}
