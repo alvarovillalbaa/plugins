@@ -1,6 +1,6 @@
 # Agent guidance
 
-Last updated: 2026-10-10
+Last updated: 2026-12-29
 
 This repository is the canonical source for the Agent Company plugin catalog.
 Before changing a component, identify its source owner in `catalog.json`, its
@@ -28,6 +28,8 @@ relationships in `references/component-graph.json` plus
 - Resolve component relationships without a fixed depth cap. Parallelize safe
   breadth-level work, visit each node once, and report rather than re-enter
   cycle edges.
+- A discovered link is a candidate. The host selects and authorizes work
+  under the [Work Graph contract](references/docs/skills-graphs.md).
 
 ## Source changes
 
@@ -35,7 +37,11 @@ relationships in `references/component-graph.json` plus
   and generated discovery artifacts aligned.
 - Preserve user work in a dirty checkout and keep changes scoped to the actual
   owner.
-- Run `python3 scripts/run_skill_tests.py .`,
+- Maintain Children and Chain Rules with the skill. Refresh the table with
+  `python3 scripts/skill_routes.py` before rebuilding the component graph.
+- Run `python3 scripts/skill_routes.py --check`,
+  `python3 scripts/portable_plugins.py --check`,
+  `python3 scripts/run_skill_tests.py .`,
   `python3 scripts/component_graph.py build --check`, and
   `python3 scripts/generate_discovery_catalog.py --check` before claiming the
   relevant contracts are current.
@@ -73,6 +79,7 @@ record its provenance in `SOURCES.md`. `REFERENCES.md` is the reference catalog;
 synthesis. Repo operations belong to their technical guides. Research uses
 living unit folders with ordered questions, hypotheses, reasoning, method,
 evidence, status, and next action. Goals remain canonical in Notion, linked from
-`ROADMAP.md` where relevant. Keep logs to at most two lines per change; link
+`ROADMAP.md` where relevant. Add as many log entries as needed. Keep each
+change to at most two lines. Link
 longer evidence from dated results or audits. Templates stay with their skill or
 content owner; never introduce a global template intake directory.

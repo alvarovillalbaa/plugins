@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -14,6 +15,11 @@ from typing import Any, Callable
 
 
 ROOT = Path(__file__).resolve().parents[1]
+SCOPES = ("project", "user", "organization")
+PRIVATE_VALUE = re.compile(
+    r"(?i)(?:api[_-]?key|secret|token|password)\s*[:=]|bearer\s+\S+|sk-[\w-]{12,}|"
+    r"(?:gh[pousr]_|github_pat_)[a-z0-9_]+|-----BEGIN .*PRIVATE KEY|://[^/\s]+@"
+)
 COMPONENT_ID_RE = re.compile(
     r"^(?:plugin|skill|command|rule|agent|external-skill):[a-z0-9][a-z0-9-]*(?:/[a-z0-9][a-z0-9-]*)?$"
 )
@@ -24,6 +30,10 @@ NAMED_PLACEHOLDER_RE = re.compile(
 
 class RuntimeContextError(Exception):
     pass
+
+
+class SetupDeclined(RuntimeContextError):
+    """Optional setup was skipped after an otherwise successful installation."""
 
 
 def read_json(path: Path) -> dict[str, Any]:
@@ -182,33 +192,38 @@ def render_placeholders(
     return rendered
 
 
-def local_store_path(project: Path, contract: dict[str, Any]) -> Path:
+def local_store_path(project: Path, contract: dict[str, Any], scope: str = "project") -> Path:
+    if scope not in SCOPES:
+        raise RuntimeContextError("invalid personalization scope")
     personalization = contract.get("personalization", {})
     relative = ".agents/personalization.local.json"
     if isinstance(personalization, dict):
         relative = str(personalization.get("project_store", relative))
+    if scope != "project":
+        relative = f".agents/personalization.{scope}.local.json"
     relative_path = Path(relative)
     if (
         relative_path.is_absolute()
         or not relative_path.parts
         or relative_path.parts[0] != ".agents"
+        or (scope == "project" and relative != ".agents/personalization.local.json")
         or any(part in {"", ".", ".."} for part in relative_path.parts)
     ):
         raise RuntimeContextError(
-            "runtime personalization.project_store must remain under .agents/"
+            "runtime personalization.project_store must use personalization.local.json under .agents/"
         )
     project_root = project.expanduser().resolve()
     candidate = project_root / relative_path
     resolved = candidate.resolve(strict=False)
-    if not resolved.is_relative_to(project_root):
+    if resolved != candidate or candidate.is_symlink():
         raise RuntimeContextError(
             "runtime personalization.project_store escapes the project through a symlink"
         )
     return candidate
 
 
-def load_local_values(project: Path, contract: dict[str, Any]) -> dict[str, Any]:
-    path = local_store_path(project, contract)
+def load_local_values(project: Path, contract: dict[str, Any], scope: str = "project") -> dict[str, Any]:
+    path = local_store_path(project, contract, scope)
     return read_json(path) if path.exists() else {}
 
 
@@ -266,12 +281,17 @@ def resolve_context(
         not isinstance(resolution_order, list)
         or not resolution_order
         or any(
-            source not in {"invocation", "session", "project", "default"}
+            source not in {"invocation", "session", *SCOPES, "default"}
             for source in resolution_order
         )
     ):
         raise RuntimeContextError("runtime contract variables.resolution_order is invalid")
-    project_values = load_local_values(project, contract)
+    stores = {scope: load_local_values(project, contract, scope) for scope in SCOPES if scope in resolution_order}
+    skill = component.split("/")[-1] if component.startswith("skill:") and "/" in component else None
+    if (skill and any(get_nested(values, f"skills.{skill}") for values in stores.values())
+            and not _installed_skill(project, skill, component)):
+        # A split can make a once-unique override ambiguous. Keep it private and inactive.
+        skill = None
     invocation = invocation or {}
     session = session or {}
 
@@ -285,11 +305,13 @@ def resolve_context(
         candidates = {
             "invocation": invocation.get(name),
             "session": session.get(name),
-            "project": get_nested(project_values, name),
             "default": definition.get("default"),
         }
+        for scope, values in stores.items():
+            override = get_nested(values, f"skills.{skill}.{name}") if skill else None
+            candidates[scope] = override if override is not None else get_nested(values, name)
         for source in resolution_order:
-            if source == "project" and (
+            if source in SCOPES and (
                 definition.get("scope") != "project" or definition.get("sensitive")
             ):
                 continue
@@ -314,29 +336,141 @@ def resolve_context(
     }
 
 
+def _validate_preference(name, value, definitions):
+    definition = definitions.get(name)
+    if not isinstance(definition, dict) or definition.get("sensitive") is not False:
+        raise RuntimeContextError(f"refusing to persist unknown or sensitive runtime variable: {name}")
+    if definition.get("scope") != "project":
+        raise RuntimeContextError(f"{name} is {definition.get('scope')}-scoped and must be supplied per run")
+    if PRIVATE_VALUE.search(str(value)) or PRIVATE_VALUE.search(name + "="):
+        raise RuntimeContextError(f"refusing to persist possible credential in {name}")
+    if coerce_value(value, definition) != value:
+        raise RuntimeContextError(f"invalid preference type: {name}")
+
+
+def _installed_skill(project, skill, component=None):
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", skill):
+        return False
+    registry = project / ".agents/registry.json"
+    if registry.is_symlink() or not registry.is_file():
+        return False
+    entries = read_json(registry).get("components", [])
+    matches = [e for e in entries if e.get("kind") == "skill" and e.get("name") == skill]
+    return (len(matches) == 1 and matches[0].get("status") in {"current", "held"}
+            and (component is None or matches[0].get("id") == component))
+
+
+def _save_preferences(path, values, definitions, *, dry_run=False):
+    if path.exists():
+        old = read_json(path)
+        if old == values:
+            return
+        overrides = old.get("skills", {})
+        if not isinstance(overrides, dict):
+            raise RuntimeContextError("invalid skill preferences, review the store before saving")
+        for skill, record in [(None, {k: v for k, v in old.items() if k != "skills"}), *overrides.items()]:
+            if (not isinstance(record, dict)
+                    or (skill is not None and not re.fullmatch(r"[a-z0-9][a-z0-9-]*", skill))):
+                raise RuntimeContextError("invalid preference record")
+            allowed = {}
+            for name in definitions:
+                previous = get_nested(record, name)
+                if previous is not None:
+                    _validate_preference(name, previous, definitions)
+                    set_nested(allowed, name, previous)
+            if allowed != record:
+                raise RuntimeContextError("undeclared preferences, review the private store before saving")
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        backup = path.with_name(f"personalization.{path.stem}.{digest}.local.json")
+        if backup.is_symlink() or (backup.exists() and (
+            not backup.is_file() or backup.stat().st_mode & 0o077 or read_json(backup) != old
+        )):
+            raise RuntimeContextError("personalization backup modified")
+        if not dry_run and not backup.exists():
+            atomic_write_json(backup, old, private=True)
+    if not dry_run:
+        atomic_write_json(path, values, private=True)
+
+
 def configure_project(
-    *, project: Path, assignments: list[str], contract_file: Path | None = None
+    *, project: Path, assignments: list[str], contract_file: Path | None = None,
+    scope: str = "project", skill: str | None = None, dry_run: bool = False,
 ) -> Path:
     contract = read_json(contract_file or contract_path(project))
     variables = contract.get("variables", {})
     definitions = variables.get("definitions", {}) if isinstance(variables, dict) else {}
     if not isinstance(definitions, dict):
         raise RuntimeContextError("runtime contract variables.definitions must be an object")
-    values = load_local_values(project, contract)
+    if skill and not _installed_skill(project, skill):
+        raise RuntimeContextError("expected a unique, current installed skill name")
+    values = load_local_values(project, contract, scope)
     for name, value in assignment_values(assignments, definitions).items():
-        definition = definitions[name]
-        if definition.get("sensitive"):
-            raise RuntimeContextError(f"refusing to persist sensitive runtime variable: {name}")
-        if definition.get("scope") != "project":
-            raise RuntimeContextError(f"{name} is {definition.get('scope')}-scoped and must be supplied per run")
-        set_nested(values, name, value)
-    out = local_store_path(project, contract)
-    atomic_write_json(out, values, private=True)
+        _validate_preference(name, value, definitions)
+        set_nested(values, f"skills.{skill}.{name}" if skill else name, value)
+    out = local_store_path(project, contract, scope)
+    _save_preferences(out, values, definitions, dry_run=dry_run)
     return out
 
 
+def transfer_preferences(project, scope, file, *, restore=False, renames=(), apply=False):
+    """Transfer only consented settings. No source, policy, usage logs or credentials."""
+    contract = read_json(project / ".agents/runtime-contract.json")
+    definitions = contract["variables"]["definitions"]
+    path = local_store_path(project, contract, scope)
+    current = load_local_values(project, contract, scope)
+    mapping = {}
+    for pair in renames:
+        old, new = parse_assignment(pair)
+        if old in mapping or new in mapping.values() or not _installed_skill(project, new):
+            raise RuntimeContextError("ambiguous migration, keep the source file for review")
+        mapping[old] = new
+    if restore:
+        data = read_json(file)
+        if set(data) != {"version", "scope", "values"} or data["version"] != 1 or data["scope"] != scope:
+            raise RuntimeContextError("unexpected preference version or scope")
+        source = data["values"]
+    else:
+        if os.path.lexists(file) or mapping:
+            raise RuntimeContextError("export needs a new filename and no renames")
+        source = current
+    if not isinstance(source, dict) or not isinstance(source.get("skills", {}), dict):
+        raise RuntimeContextError("invalid preference file")
+    output = current if restore else {}
+    planned, quarantined = [], []
+    seen = set()
+    for skill, record in [(None, source), *source.get("skills", {}).items()]:
+        target = mapping.get(skill, skill)
+        if skill is not None and (not target or not _installed_skill(project, target)):
+            quarantined.append(str(skill))
+            continue
+        if target in seen or not isinstance(record, dict):
+            raise RuntimeContextError("ambiguous skill preferences, review source file")
+        seen.add(target)
+        for name in definitions:
+            value = get_nested(record, name)
+            if value is None:
+                continue
+            _validate_preference(name, value, definitions)
+            key = f"skills.{target}.{name}" if target else name
+            old = get_nested(output, key)
+            if old is not None and old != value:
+                quarantined.append(key)
+                continue
+            set_nested(output, key, value)
+            planned.append(key)
+    if planned:
+        if restore:
+            _save_preferences(path, output, definitions, dry_run=not apply)
+        elif apply:
+            descriptor = os.open(file, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+            with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
+                json.dump({"version": 1, "scope": scope, "values": output}, handle, indent=2)
+    return {"selected": planned, "quarantined_in_source": quarantined}
+
+
 def interactive_configure(
-    *, project: Path, contract_file: Path | None = None, input_fn: Callable[[str], str] = input
+    *, project: Path, contract_file: Path | None = None, input_fn: Callable[[str], str] = input,
+    scope: str = "project", skill: str | None = None
 ) -> Path:
     contract = read_json(contract_file or contract_path(project))
     variables = contract.get("variables", {})
@@ -345,14 +479,18 @@ def interactive_configure(
     for name, definition in definitions.items():
         if not isinstance(definition, dict) or definition.get("scope") != "project" or definition.get("sensitive"):
             continue
-        current = get_nested(load_local_values(project, contract), name)
-        suffix = f" [{current}]" if current not in (None, "") else ""
+        current = get_nested(load_local_values(project, contract, scope), f"skills.{skill}.{name}" if skill else name)
+        suffix = " [already set, leave blank to keep]" if current not in (None, "") else ""
         answer = input_fn(f"{definition.get('prompt', name)}{suffix}: ").strip()
         if answer:
             assignments.append(f"{name}={answer}")
-    if not assignments and local_store_path(project, contract).exists():
-        return local_store_path(project, contract)
-    return configure_project(project=project, assignments=assignments, contract_file=contract_file)
+    if not assignments:
+        raise SetupDeclined("no preferences selected, nothing saved")
+    names = ", ".join(item.split("=", 1)[0] for item in assignments)
+    if input_fn(f"Save {names} for {scope} ({skill or 'all skills'})? [y/N] ").strip().lower() not in ("yes", "y"):
+        raise SetupDeclined("nothing saved")
+    return configure_project(project=project, assignments=assignments, contract_file=contract_file,
+                             scope=scope, skill=skill)
 
 
 def build_parser() -> argparse.ArgumentParser:

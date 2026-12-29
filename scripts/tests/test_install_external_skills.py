@@ -8,6 +8,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from dataclasses import replace
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 from pathlib import Path
@@ -70,7 +71,7 @@ class InstallExternalSkillsTests(unittest.TestCase):
             "  alpha:\n"
             "    owner: example\n"
             "    repo: https://example.invalid/skills.git\n"
-            "    ref: main\n"
+            "    ref: 0123456789abcdef0123456789abcdef01234567\n"
             "    path: skills/alpha\n"
             "    install_name: alpha\n"
             "    homepage: https://example.invalid/alpha\n"
@@ -108,6 +109,8 @@ class InstallExternalSkillsTests(unittest.TestCase):
                     "installed": True,
                 },
                 {"id": "skill:engineering/testing", "installed": True},
+                {"id": "external-source:manual", "kind": "external-source",
+                 "install_name": "alpha", "installed": True},
             ]
         )
         alpha = self.skills_root / "alpha"
@@ -124,6 +127,7 @@ class InstallExternalSkillsTests(unittest.TestCase):
         self.assertFalse(flags["external-skill:beta"])
         self.assertFalse(flags["external-skill:fluid-functionalism"])
         self.assertTrue(flags["skill:engineering/testing"])
+        self.assertFalse(flags["external-source:manual"])
         lock = json.loads(lock_path.read_text(encoding="utf-8"))
         self.assertEqual(
             lock["files"]["component-graph.json"],
@@ -260,6 +264,85 @@ class InstallExternalSkillsTests(unittest.TestCase):
         finally:
             os.chdir(previous_cwd)
         self.assertEqual(installed.read_text(encoding="utf-8"), "# Local alpha\n")
+
+    def test_pinned_setup_fetches_and_verifies_detached_commit(self) -> None:
+        skill = installer.load_registry(self._write_registry())["alpha"]
+        commands = []
+
+        def fake_git(command, *, cwd=None):
+            commands.append(command)
+            if command[1] == "init":
+                (Path(command[-1]) / ".git").mkdir(parents=True)
+
+        with mock.patch.object(installer, "cache_root", return_value=self.temporary / "cache"), \
+                mock.patch.object(installer, "run", side_effect=fake_git), \
+                mock.patch.object(installer.subprocess, "check_output",
+                                  side_effect=[skill.ref, b"", "b"*40, skill.ref, b"M SKILL.md"]):
+            cache = installer.sync_repo(skill, dry_run=False)
+            self.assertTrue(cache.is_dir())
+            self.assertEqual(commands[1][-2:], [skill.repo, skill.ref])
+            self.assertIn("--detach", commands[2])
+            self.assertFalse(any("--force" in cmd or "--branch" in cmd for cmd in commands))
+            with self.assertRaisesRegex(ValueError, "pinned revision"):
+                installer.sync_repo(skill, dry_run=False)
+            with self.assertRaisesRegex(ValueError, "modified external cache"):
+                installer.sync_repo(skill, dry_run=False)
+            with self.assertRaisesRegex(ValueError, "commit SHA"):
+                installer.sync_repo(replace(skill, ref="main"), dry_run=False)
+            self.assertEqual(len(commands), 3)
+
+    def test_force_stages_refresh_outside_discovery_and_preserves_local_files(self) -> None:
+        skill = installer.load_registry(self._write_registry())["alpha"]
+        repository = self._write_upstream("# Incoming")
+        destination = self.skills_root / "alpha"
+        destination.mkdir()
+        (destination / "SKILL.md").write_text("# Personalized")
+        (destination / "note").write_text("private")
+        with mock.patch.object(installer, "sync_repo", return_value=repository) as sync:
+            for _ in range(2):
+                installer.install_skill(skill, self.skills_root, dry_run=False, force=True)
+            sync.assert_called_once()
+        self.assertEqual((destination / "SKILL.md").read_text(), "# Personalized")
+        self.assertEqual((destination / "note").read_text(), "private")
+        candidate = self.skills_root.parent / ".external-incoming" / f"alpha-{skill.ref}"
+        self.assertEqual((candidate / "SKILL.md").read_text(), "# Incoming")
+        self.assertFalse((candidate / "note").exists())
+        receipt = json.loads((candidate / installer.RECEIPT_NAME).read_text())
+        self.assertEqual(receipt["resolved_revision"], skill.ref)
+        self.assertEqual(receipt["files"], installer.file_digests(candidate))
+
+    def test_chain_keeps_citations_out_of_setup(self) -> None:
+        registry = installer.load_registry(self._write_registry())
+        chain = self.temporary / "map.md"
+        chain.write_text("## External Chains\n| `one` | `external-source:alpha`, `guide` |\n"
+                         "| `two` | `external-skill:alpha`, `external-source:manual` |\n")
+        self.assertEqual(installer.selected_entries(registry, False, [], ["one"], chain), [])
+        self.assertEqual(installer.selected_entries(registry, False, [], ["two"], chain),
+                         [registry["alpha"]])
+        source = self.temporary / "external-sources.yaml"
+        source.write_text("sources:\n  alpha:\n")
+        with self.assertRaisesRegex(ValueError, "reference-only"):
+            installer.load_registry(self._write_registry())
+
+    def test_skill_root_and_unsafe_paths(self) -> None:
+        skill = installer.load_registry(self._write_registry())["alpha"]
+        for path in ("../escape", "/absolute", "sub/../escape", ".", ".git"):
+            if path == ".":
+                self.assertEqual(replace(skill, path=path).path, ".")
+            else:
+                with self.assertRaises(ValueError):
+                    replace(skill, path=path)
+        with self.assertRaises(ValueError):
+            replace(skill, install_name="../sibling")
+        source = self._write_upstream()
+        (source / "skills/alpha/link").symlink_to(self.skills_root)
+        with mock.patch.object(installer, "sync_repo", return_value=source):
+            with self.assertRaisesRegex(ValueError, "linked external"):
+                installer.install_skill(skill, self.skills_root, dry_run=False, force=False)
+        self.assertFalse(list(self.skills_root.iterdir()))
+        (self.skills_root / "alpha").symlink_to(source)
+        with self.assertRaisesRegex(ValueError, "unsafe install"):
+            installer.install_skill(skill, self.skills_root, dry_run=False, force=True)
 
     def test_modified_managed_graph_fails_before_external_copy(self) -> None:
         graph_path, _lock_path = self._write_runtime(

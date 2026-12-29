@@ -5,6 +5,23 @@ description: Use for writing-style capture, approved-example analysis, sender or
 
 # Writing Style Learning
 
+Last updated: 2026-12-29
+
+## Select the writing standard
+
+Identify the reader, task, language, channel, risk and any required style
+guide. For English technical procedures, consider [ASD-STE100](https://www.asd-ste100.org/).
+Use one term for each concept, direct verbs, short instructions and observable
+results. Keep mandatory warnings and exact interface labels. Check vocabulary
+and writing rules against the applicable edition before claiming compliance.
+
+For a Spanish brief, use idiomatic Spanish and lead with the decision. For
+campaign copy, follow the approved brand voice and preserve substantiated
+claims. For support, give the reader the next action and how to tell it worked.
+Test the draft against the reader's task and a second example. Keep inferred
+preferences provisional. Save only explicitly approved low-risk preferences in
+their agreed scope and exclude private examples from upstream suggestions.
+
 This child skill owns writing-style capture, approved-example analysis, sender or brand voice summaries, and reusable style constraints. It carries the detailed assets for this lane after the corrected fragmentation split.
 
 ## Use When
@@ -21,7 +38,7 @@ This child skill owns writing-style capture, approved-example analysis, sender o
 
 ## Chain Rules
 
-- Chain to `memory`, `brain`, `code-documentation`, `agentic-development/agent-harness`, `personalize/voice` when the task crosses this child's boundary.
+- Chain to `memory`, `brain`, `code-documentation`, `agent-harness`, `personalize/voice` when the task crosses this child's boundary.
 - Use repo-local personalization documents for company, product, voice, cloud, QA, or finance facts instead of hardcoding them here.
 - Preserve parent safety and approval rules for destructive, security-sensitive, finance-sensitive, or cloud-costly work.
 

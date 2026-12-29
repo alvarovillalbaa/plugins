@@ -1,0 +1,16 @@
+{
+  "name": "energy-engineering",
+  "description": "Reconcile energy flows and compare storage or demand strategies under explicit constraints.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Agent Company"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "energy-engineering",
+    "energy-balance",
+    "storage-dispatch"
+  ],
+  "displayName": "Energy Engineering"
+}

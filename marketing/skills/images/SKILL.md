@@ -12,14 +12,12 @@ Use this skill when the image should be designed as a code artifact instead of t
 
 ## External Skill Chains
 
+- `taste-skill`: Use the provider’s visual direction and relevant image or brand resources when the brief calls for them. Setup after review: `python3 scripts/install-external-skills.py --skill taste-skill --agent project`.
+
 Use live external skills when they are installed. If one is missing, report the fallback command instead of copying its guidance inline. Local skill rules, repo-specific facts, safety gates, product/channel constraints, and explicit local exceptions win over external guidance when they conflict.
 
 - `hallmark`: Audit, redesign, study, or build UI with anti-AI-slop design constraints. Install: `python3 scripts/install-external-skills.py --skill hallmark --agent codex`.
 - `visual-explainer`: Use visual explanation guidance for diagrams, concepts, and teachable visuals. Install: `python3 scripts/install-external-skills.py --skill visual-explainer --agent codex`.
-- `image-to-code-skill`: Use image-to-code guidance when translating screenshots or designs into UI. Install: `python3 scripts/install-external-skills.py --skill image-to-code-skill --agent codex`.
-- `imagegen-frontend-web`: Use web frontend image-generation guidance for UI ideation. Install: `python3 scripts/install-external-skills.py --skill imagegen-frontend-web --agent codex`.
-- `imagegen-frontend-mobile`: Use mobile frontend image-generation guidance for UI ideation. Install: `python3 scripts/install-external-skills.py --skill imagegen-frontend-mobile --agent codex`.
-- `stitch-skill`: Use stitch guidance for assembling UI from screenshots or generated assets. Install: `python3 scripts/install-external-skills.py --skill stitch-skill --agent codex`.
 
 Registry: [`../../../references/external-skills.yaml`](../../../references/external-skills.yaml).
 Reference-only sources: [`../../../references/external-sources.yaml`](../../../references/external-sources.yaml).
@@ -111,8 +109,8 @@ Every code-as-image output should:
 
 - `examples/product-dashboard-brief.md`: example brief for a product-focused marketing image.
 
-## Related Skills
+## Chain Rules
 
-- Use `slides` when these visuals belong inside a presentation system.
-- Use `visualization` when the output is a broader HTML explainer page rather than a single key image.
-- Use `video` when the coded visual should become part of a Remotion composition or animation system.
+- Chain to `slides` when these visuals belong inside a presentation system.
+- Chain to `visualization` when the output is a broader HTML explainer page rather than a single key image.
+- Chain to `video` when the coded visual should become part of a Remotion composition or animation system.

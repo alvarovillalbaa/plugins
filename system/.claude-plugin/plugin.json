@@ -1,19 +1,19 @@
 {
   "name": "system",
-  "description": "Skills, memory, knowledge, learning, transparent explanations, personalization, brain ingestion, and loop workflows.",
-  "version": "3.2.0",
+  "description": "Coordinate agents, maintain context, capture knowledge and improve local workflows.",
+  "version": "5.0.0",
   "author": {
     "name": "Agent Company"
   },
-  "homepage": "https://github.com/alvarovillalbaa/plugins",
-  "repository": "https://github.com/alvarovillalbaa/plugins",
   "license": "MIT",
   "keywords": [
+    "agent-skills",
     "system",
-    "skills",
-    "memory",
-    "learning",
-    "loops",
-    "transparency"
-  ]
+    "agent-harness",
+    "agentic-goals",
+    "agentic-graphs",
+    "agentic-loops"
+  ],
+  "homepage": "https://github.com/alvarovillalbaa/plugins",
+  "repository": "https://github.com/alvarovillalbaa/plugins"
 }

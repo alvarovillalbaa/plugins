@@ -48,11 +48,11 @@ All agent-generated content must pass these gates before delivery:
 Department-specific logos, templates, and media live inside each department plugin:
 
 ```
-engineering/    → technical diagrams, architecture templates
+software-engineering/    → technical diagrams, architecture templates
 marketing/      → content templates, brand copy, visual specs
 sales/          → pitch decks, battlecards, one-pagers
 product/        → PRD templates, UX specs, user story formats
-finances/       → financial model templates, report formats
+finance/       → financial model templates, report formats
 productivity/   → report templates, research brief formats
 system/         → skill templates, memory formats, loop configs
 ```

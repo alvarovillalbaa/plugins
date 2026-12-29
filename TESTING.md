@@ -28,13 +28,35 @@ Validate all JSON manifests (`.claude-plugin/`, `.codex-plugin/`, `.cursor-plugi
 ```bash
 bash scripts/validate-json.sh .
 claude plugin validate --strict .
-for department in engineering finances marketing product productivity sales system; do
-  claude plugin validate --strict "$department"
+for profile in */profile.yaml; do
+  claude plugin validate --strict "${profile%/profile.yaml}" || exit 1
 done
+python3 scripts/skill_routes.py --check
+python3 scripts/portable_plugins.py --check
 ```
 
 The `claude` commands are the authoritative Claude manifest/component check
 when the CLI is installed. The repository validators remain runtime-neutral.
+Use the [export and schema checks](references/docs/portable-plugins.md) to
+validate distribution packages separately from the native source tree.
+
+## Client import checks
+
+Run the `scripts/check_*_import.sh` checks on separate disposable GitHub
+runners with temporary homes, read-only repository access, no persisted
+Git credentials and no secrets. Each script pins the client or validator
+it uses. See the [host checks](references/docs/portable-plugins.md) and
+use the job logs to confirm what each client loaded.
+Do not pass account credentials or assign an agent to a production workspace.
+
+The local suite uses in-memory SQLite and skips the hosted disk case.
+On an approved disposable runner, run the following command and inspect
+all four cleanup records. Require the fixture directory to be absent in each case.
+
+```sh
+PLUGINS_SQLITE_EPHEMERAL=1 PLUGINS_SQLITE_RESERVE_BYTES=1073741824 \
+  python3 -B software-engineering/skills/testing/scripts/test_sqlite_storage.py -v
+```
 
 ## Hook and Script Boundary Audit
 

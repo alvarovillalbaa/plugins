@@ -237,3 +237,7 @@ Mark a deck complete only when all checks pass:
 8. Deck output matches the requested artifact: browser deck for `html`/`react-ts`, slide image pack for `ai-image`.
 9. `scripts/validate_deck.py` returns success when applicable.
 10. Slide compositions vary enough that the deck does not read like one template duplicated N times.
+
+## Chain Rules
+
+- Chain to `images` for individual visuals or `visualization` for interactive data exploration.

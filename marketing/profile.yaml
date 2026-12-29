@@ -1,39 +1,44 @@
 slug: marketing
-version: 3.1.0
-mission: Create, teach, adapt, distribute, and visualize growth content across courses, SEO, AEO, GEO, LLM discovery, social, slides, images, and video.
+version: 5.0.0
+mission: Generate demand with content, distribution, discoverability, launches and campaigns.
 platforms:
   - claude
   - codex
   - cursor
 skills:
-  - content
-  - humanizing
-  - repurposing
-  - syndication
-  - keywords
-  - context-to-content
-  - coursify
-  - copywrite
-  - discoverability
-  - seo
-  - technical-seo
   - aeo
+  - content
+  - content-audit
+  - context-to-content
+  - copywrite
+  - coursify
+  - discoverability
   - geo
   - growth-engine
-  - social-media
-  - x-posts
-  - linkedin-posts
-  - x-articles
-  - linkedin-articles
-  - video
+  - humanizing
   - images
+  - keywords
+  - launches
+  - linkedin-articles
+  - linkedin-posts
+  - repurposing
+  - seo
+  - seo-competitor-gap
   - slides
+  - social-media
+  - syndication
+  - technical-seo
+  - video
+  - virality
   - visualization
+  - x-articles
+  - x-posts
 commands:
   - blog-draft
   - content-brief
-  - social-pack
+  - launch-virality
   - linkedin-engage
+  - social-pack
   - x-engage
   - x-post
 agents:

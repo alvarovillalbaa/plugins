@@ -1,6 +1,6 @@
 ---
 name: go-to-market
-description: Router for GTM strategy, first customers, technical sales, lead signals, and revenue intelligence.
+description: Choose a sales motion and route first customers, technical sales, buying signals, prospect qualification and revenue intelligence.
 ---
 
 # Go To Market Router
@@ -11,6 +11,7 @@ description: Router for GTM strategy, first customers, technical sales, lead sig
 - [`technical-sales`](../technical-sales/SKILL.md) - Technical Sales work.
 - [`lead-signals`](../lead-signals/SKILL.md) - Prospect signal discovery, capture, relations, and record views.
 - [`revenue-intelligence`](../revenue-intelligence/SKILL.md) - Revenue Intelligence work.
+- [`prospect`](../prospect/SKILL.md) - Account research, enrichment and lead qualification.
 
 ## Route
 
@@ -20,6 +21,13 @@ description: Router for GTM strategy, first customers, technical sales, lead sig
 | technical sales requests | [`technical-sales`](../technical-sales/SKILL.md) |
 | lead or prospect signal discovery and database capture | [`lead-signals`](../lead-signals/SKILL.md) |
 | revenue intelligence requests | [`revenue-intelligence`](../revenue-intelligence/SKILL.md) |
+| Qualify a named account, enrich leads or rank an inbound queue | [`prospect`](../prospect/SKILL.md) |
+| Decide whether a recurring customer need merits a product change | [Product discovery](../../../product/skills/discovery/SKILL.md) |
+
+For a sales motion, state the target segment, evidence of need, buyer,
+channel and cost to serve. Define the smallest test and the conversion
+event that warrants continuing. A signal earns investigation. Qualify against
+approved criteria before proposing a pipeline change. Keep messages in draft.
 
 ## Chain Rules
 

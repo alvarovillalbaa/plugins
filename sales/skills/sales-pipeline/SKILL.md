@@ -16,6 +16,19 @@ description: Router for pipeline operations, commercial documents, collateral, a
 | --- | --- |
 | commercial docs requests | [`commercial-docs`](../commercial-docs/SKILL.md) |
 | collateral requests | [`collateral`](../collateral/SKILL.md) |
+| Qualify a lead before pipeline entry | [Prospect](../prospect/SKILL.md) |
+| Accepted customer handoff | [Customer onboarding](../../../customer-success/skills/customer-onboarding/SKILL.md) |
+| Adoption, retention or service risk | [Customer health](../../../customer-success/skills/customer-health/SKILL.md) |
+
+## Deal review
+
+Reconcile stage, value, currency, last verified buyer action, owner and
+next milestone against the current CRM and agreed exit criteria. Separate
+probable outcomes from commitments. Flag stale or duplicated records and
+show disputed values outside the forecast. Draft changes for approval.
+When a deal closes, transfer approved scope, commitments, unresolved risks
+and success criteria to Customer Success. Confirm receipt before closing
+the handoff. Sales retains commercial renewal and expansion decisions.
 
 ## Chain Rules
 
@@ -24,6 +37,8 @@ Chain to these skills when the task crosses this skill's boundary:
 - `go-to-market`
 - `outreach`
 - `growth`
+- `customer-onboarding`
+- `customer-health`
 
 ## Operating Rules
 

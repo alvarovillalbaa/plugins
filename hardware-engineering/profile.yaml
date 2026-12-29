@@ -1,0 +1,16 @@
+slug: hardware-engineering
+version: 1.0.0
+mission: Define electronic interfaces and review evidence from prototypes before hardware changes.
+platforms:
+  - claude
+  - codex
+  - cursor
+skills:
+  - hardware-architecture
+  - hardware-verification
+commands:
+agents:
+  - hardware-reviewer
+team:
+  - Electrical Engineer
+  - Validation Engineer

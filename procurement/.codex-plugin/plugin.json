@@ -1,0 +1,28 @@
+{
+  "name": "procurement",
+  "description": "Compare suppliers and normalize commercial terms for accountable purchasing decisions.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Agent Company"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "procurement",
+    "diligence-vendor-research",
+    "sourcing"
+  ],
+  "homepage": "https://github.com/alvarovillalbaa/plugins",
+  "repository": "https://github.com/alvarovillalbaa/plugins",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Procurement",
+    "shortDescription": "Procurement workflows",
+    "longDescription": "Compare suppliers and normalize commercial terms for accountable purchasing decisions.",
+    "developerName": "Agent Company",
+    "websiteURL": "https://github.com/alvarovillalbaa/plugins",
+    "defaultPrompt": [
+      "Compare suppliers and normalize commercial terms for accountable purchasing decisions."
+    ]
+  }
+}

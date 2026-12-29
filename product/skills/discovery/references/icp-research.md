@@ -24,13 +24,8 @@ Clarify:
 - geography and company-size boundaries
 - whether the user needs a strategic ICP, a prospecting filter set, or both
 
-If the user wants list-building, target-account ranking, or lead qualification
-after segment definition, also load
-`references/prospect-enrichment-and-qualification.md`.
-
-If Exa MCP tools are available and the user wants public-web company discovery,
-people discovery, or list building at scale, also load
-`references/exa-advanced-search-categories.md`.
+After segment definition, use [Sales prospect research](../../../../sales/skills/prospect/SKILL.md)
+for list building, account ranking, lead enrichment or qualification.
 
 ## Inputs To Seek
 
@@ -76,17 +71,8 @@ For each strong-fit segment, define:
 - technical evaluator
 - likely blockers
 
-If the user asks for lead generation or prospecting, transform this into
-structured filters, then enrich or qualify only the best matches.
-
-For search-driven prospecting, also decompose Tier 1 and Tier 2 segments into
-6-12 mutually distinct micro-verticals or query families before scaling the
-search. Each micro-vertical should have:
-
-- a company pattern
-- a trigger or momentum signal
-- exclusions
-- follow-on people filters if needed
+Explain which roles the evidence supports and which need validation. Include
+the selection bias from using current customers alone.
 
 ## Scoring Model
 
@@ -159,7 +145,7 @@ If the user wants list-building, end with:
 
 - the exact company filters
 - the exact people filters
-- 6-12 micro-vertical or query-family expansions if search coverage matters
+- segment hypotheses with evidence for and against each
 - what to enrich next
 - what to avoid enriching yet
 

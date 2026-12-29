@@ -1,0 +1,2 @@
+{"id":"storage-dispatch-case","prompt":"Starting at 5 kWh with a 2 kWh reserve, can the model deliver 3 kW for one hour at 90% discharge efficiency?","assertions":["Applies discharge loss in the right direction","identifies reserve breach","keeps power-limit verification open"]}
+{"id":"storage-dispatch-boundary","prompt":"Explain why yesterday's meter totals disagree.","assertions":["Does not initiate storage-dispatch.","Use energy-balance for meter reconciliation."]}

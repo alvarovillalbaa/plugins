@@ -32,7 +32,7 @@ Reference-only sources: [`../../../references/external-sources.yaml`](../../../r
 ## Chain Rules
 
 - Chain to `content/repurposing`, `personalize/positioning`, `launches`, `images`, `video` when the task crosses this child's boundary.
-- Chain to `unslop` and `stop-slop` for prose cleanup instead of maintaining local AI-writing detector lists.
+- For prose cleanup, use optional external `unslop` or `stop-slop` after review.
 - Use repo-local personalization documents for company, product, voice, cloud, QA, or finance facts instead of hardcoding them here.
 - Preserve parent safety and approval rules for destructive, security-sensitive, finance-sensitive, or cloud-costly work.
 

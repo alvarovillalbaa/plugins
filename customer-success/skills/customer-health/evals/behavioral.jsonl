@@ -1,0 +1,2 @@
+{"id":"customer-health-case","prompt":"Active users rose from 40 to 50. Licensed seats rose from 50 to 100. Is the account healthier?","assertions":["Computes both adoption rates","checks cohort eligibility","does not infer renewal from usage alone"]}
+{"id":"customer-health-boundary","prompt":"Qualify a new prospect that has never bought anything.","assertions":["Does not initiate customer-health.","Send net-new qualification to Sales."]}

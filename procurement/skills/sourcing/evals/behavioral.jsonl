@@ -1,0 +1,2 @@
+{"id":"sourcing-case","prompt":"Compare 80 per unit with a 100-unit minimum against 90 per unit with no minimum for a 60-unit need.","assertions":["Applies the minimum order","reports the volume reversal","separates recommendation from award"]}
+{"id":"sourcing-boundary","prompt":"Research a supplier's viability and product risks without evaluating a bid.","assertions":["Does not initiate sourcing.","Use diligence-vendor-research for supplier evidence."]}

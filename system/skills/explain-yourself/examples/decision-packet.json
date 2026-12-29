@@ -16,12 +16,12 @@
     {
       "level": "verified",
       "claim": "The Engineering profile already lists ai-evals.",
-      "source": "engineering/profile.yaml"
+      "source": "software-engineering/profile.yaml"
     },
     {
       "level": "verified",
       "claim": "The existing ai-evals directory is the canonical entrypoint.",
-      "source": "engineering/skills/ai-evals/SKILL.md"
+      "source": "ai-engineering/skills/ai-evals/SKILL.md"
     }
   ],
   "reasoning_summary": "Preserving the canonical slug avoids overlapping triggers and migration work while still allowing the capability to be upgraded. The profile and existing entrypoint are direct evidence of ownership.",

@@ -15,7 +15,7 @@ Router for all reporting work. Routes to the appropriate reporting skill.
 | CEO/Board | Weekly/Monthly | Executive summary | handle directly |
 | Marketing | Weekly | Growth metrics | handle directly |
 | Engineering | Sprint | Velocity and incidents | handle directly |
-| Finance | Monthly | P&L and cash | finances/fiscal-close |
+| Finance | Monthly | P&L and cash | finance/fiscal-close |
 | Product | Weekly | Experiment results | product/experiments |
 
 ## Routing Decision Tree
@@ -28,13 +28,13 @@ Is this a content quality audit?
   → content-audit
 
 Is this a design quality review?
-  → design-review
+  → critique
 
 Is this a market research report?
   → market-competitor-research
 
 Is this a financial performance report?
-  → finances plugin
+  → finance plugin
 
 Is this a general operational/executive report?
   → handle directly

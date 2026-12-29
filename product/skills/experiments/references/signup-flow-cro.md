@@ -1,8 +1,10 @@
 # Signup Flow CRO
 
+Last updated: 2026-12-29
+
 Use this reference when the user needs to improve account creation, trial signup, waitlist capture, or registration completion.
 
-This is a post-click conversion reference. Use `../product-marketing/` for the page that leads into signup; use this file for the flow itself.
+This is a post-click conversion reference. Use [product marketing](../../product-marketing/SKILL.md) for the page that leads into signup. Use this file for the flow itself.
 
 ---
 
@@ -245,4 +247,4 @@ Organize into:
 ## Handoffs
 
 - Use `onboarding-cro.md` for what happens after account creation.
-- Use `../../../../engineering/skills/onboarding-flows/references/signup-onboarding-flows.md` when the request shifts to browser implementation details, states, instrumentation, or accessibility.
+- Use `../../../../software-engineering/skills/onboarding-flows/references/signup-onboarding-flows.md` when the request shifts to browser implementation details, states, instrumentation, or accessibility.

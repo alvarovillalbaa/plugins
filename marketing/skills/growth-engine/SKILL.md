@@ -33,8 +33,8 @@ Do NOT use for:
 ### Setup
 ```bash
 pip install -r scripts/requirements.txt
-cp scripts/.env.example .env
-# Edit .env with your channel names and API tokens
+# Optional. Choose a private project data directory.
+export GROWTH_ENGINE_DATA_DIR="$PWD/data/experiments"
 ```
 
 ### Create an experiment
@@ -120,12 +120,13 @@ See [`references/statistical-methods.md`](references/statistical-methods.md) for
 
 ## Configuration
 
-All configuration via environment variables. See `scripts/.env.example` for the full list.
+Set only the environment variables needed for this run. The local analysis
+script reads the process environment and needs no API tokens.
 
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `GROWTH_ENGINE_DATA_DIR` | `./data/experiments` | Where experiment data is stored |
-| `GROWTH_ENGINE_AGENTS` | auto-discovered | Optional comma-separated agent/channel names |
+| `BATCH_MODE_MAX_VARIANTS` | `10` | Maximum variants in batch mode |
 | `TRENDING_MIN_SAMPLES` | `15` | Minimum observations per variant before an early watch signal |
 
 ## Shared Map

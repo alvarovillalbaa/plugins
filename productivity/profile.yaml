@@ -1,36 +1,29 @@
 slug: productivity
-version: 3.1.0
-mission: Own reporting, research, review, evidence-led personal growth, meetings, and executive operating workflows.
+version: 5.0.0
+mission: Research, report, review work and coordinate decisions, meetings and improvement.
 platforms:
   - claude
   - codex
   - cursor
 skills:
-  - reporting
-  - content-audit
-  - research
-  - market-competitor-research
-  - diligence-vendor-research
-  - seo-competitor-gap
-  - prospect
-  - review
-  - code-review
-  - design-review
   - grill
-  - documentation-drift
   - improve-me
-  - roast-me
-  - my-performance
+  - market-competitor-research
   - meetings
+  - my-performance
+  - reporting
+  - research
+  - review
+  - roast-me
 commands:
-  - office-hours
-  - inbox-triage
   - grill-me
+  - inbox-triage
+  - office-hours
 agents:
   - ceo
+  - deep-research
   - executive-assistant
   - reviewer
-  - deep-research
   - vp-of-operations
 team:
   - CEO

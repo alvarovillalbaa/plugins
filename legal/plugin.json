@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "legal",
+  "displayName": "Legal",
+  "version": "1.0.0",
+  "description": "Research jurisdiction-specific questions and review agreements for decisions requiring counsel.",
+  "author": {
+    "name": "Agent Company"
+  },
+  "repository": "https://github.com/alvarovillalbaa/plugins",
+  "license": "MIT",
+  "extensions": {
+    "io.github.alvarovillalbaa.plugins": {
+      "component": "plugin:legal",
+      "skillsGraph": "https://raw.githubusercontent.com/alvarovillalbaa/plugins/main/component-graph.json",
+      "activation": "host-selected"
+    }
+  }
+}

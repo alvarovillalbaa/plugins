@@ -1,0 +1,16 @@
+slug: legal
+version: 1.0.0
+mission: Research jurisdiction-specific questions and review agreements for decisions requiring counsel.
+platforms:
+  - claude
+  - codex
+  - cursor
+skills:
+  - contract-review
+  - legal-research
+commands:
+agents:
+  - legal-analyst
+team:
+  - Legal Counsel
+  - Contract Manager

@@ -17,6 +17,8 @@ This skill owns on-page SEO and combined SEO + GEO optimization: headings, inter
 
 ## Children
 
+- [`seo-competitor-gap`](../seo-competitor-gap/SKILL.md)
+
 - [`technical-seo`](../technical-seo/SKILL.md) - Technical Seo work.
 
 ## Route

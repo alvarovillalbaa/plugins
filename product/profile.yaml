@@ -1,33 +1,25 @@
 slug: product
-version: 3.0.0
-mission: Shape product direction, clarify user needs, design product experiences, and turn market insight into execution.
+version: 5.0.0
+mission: Own discovery, product scope, positioning, pricing strategy and product experiments.
 platforms:
   - claude
   - codex
   - cursor
 skills:
-  - product-development
-  - strategy
-  - discovery
-  - prds
-  - experiments
-  - user-stories
-  - product-marketing
-  - cro
-  - content-led
-  - lead-magnets
   - buyer-psychology
-  - design
-  - taste
-  - direction
-  - design-systems
-  - polish
-  - critique
+  - content-led
+  - cro
+  - discovery
+  - experiments
+  - lead-magnets
+  - prds
+  - product-development
+  - product-marketing
+  - strategy
+  - user-stories
 commands:
   - product-review
 agents:
   - product-manager
-  - designer
 team:
   - Product Manager
-  - Designer

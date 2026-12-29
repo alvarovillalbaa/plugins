@@ -1,46 +1,58 @@
 slug: system
-version: 3.2.0
-mission: Maintain plugins, skills, memory, knowledge, learning, brain ingestion, personalization, auditable work explanations, and repeatable improvement loops.
+version: 5.0.0
+mission: Coordinate agents, maintain context, capture knowledge and improve local workflows.
 platforms:
   - claude
   - codex
   - cursor
 skills:
+  - agent-harness
+  - agentic-goals
+  - agentic-graphs
+  - agentic-loops
   - auto-improve
-  - plugins-management
-  - skill-eval-loop
-  - memory
+  - brain
+  - calibration
+  - communication-style
+  - council
+  - documentation-drift
   - explain-yourself
+  - icp
+  - ingestion
   - knowledge-base
   - learning
   - lessons
-  - brain
-  - ingestion
-  - personalize
-  - communication-style
-  - voice
-  - calibration
-  - positioning
-  - icp
   - loops
+  - memory
+  - multi-agent
+  - personalize
+  - plugins-management
+  - positioning
+  - skill-eval-loop
+  - voice
 commands:
-  - learning-sync
-  - ar-run
-  - ar-status
   - ar-loop
+  - ar-run
   - ar-setup
+  - ar-status
+  - cancel-dev-loop
+  - check-agent-compat
   - compile-raw
+  - dev-loop
+  - harness-loop
   - ingest
+  - learning-sync
+  - orchestrate
   - si-extract
   - si-promote
   - si-remember
   - si-review
   - si-status
 agents:
-  - system-steward
   - experiment-runner
   - memory-analyst
   - skill-extractor
+  - system-steward
 team:
   - CEO
   - Executive Assistant

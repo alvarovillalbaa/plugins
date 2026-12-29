@@ -1,0 +1,30 @@
+{
+  "name": "ai-engineering",
+  "description": "Build AI systems, prompts, retrieval, model pipelines, evaluations and governance.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Agent Company"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "ai-engineering",
+    "agent-system-architecture",
+    "ai-engineering",
+    "ai-evals",
+    "ai-evals-observability"
+  ],
+  "homepage": "https://github.com/alvarovillalbaa/plugins",
+  "repository": "https://github.com/alvarovillalbaa/plugins",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "AI Engineering",
+    "shortDescription": "AI Engineering workflows",
+    "longDescription": "Build AI systems, prompts, retrieval, model pipelines, evaluations and governance.",
+    "developerName": "Agent Company",
+    "websiteURL": "https://github.com/alvarovillalbaa/plugins",
+    "defaultPrompt": [
+      "Build AI systems, prompts, retrieval, model pipelines, evaluations and governance."
+    ]
+  }
+}

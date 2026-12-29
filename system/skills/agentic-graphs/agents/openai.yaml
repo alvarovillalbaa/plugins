@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agentic Graphs"
+  short_description: "Coordinate dynamic dependency work graphs"
+  default_prompt: "Use $agentic-graphs to select applicable branches, check authority and verify each handoff against the current work definition."

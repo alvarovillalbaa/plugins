@@ -1,0 +1,16 @@
+slug: customer-success
+version: 1.0.0
+mission: Translate commitments into customer outcomes and detect adoption or retention risks.
+platforms:
+  - claude
+  - codex
+  - cursor
+skills:
+  - customer-health
+  - customer-onboarding
+commands:
+agents:
+  - success-manager
+team:
+  - Customer Success Manager
+  - Implementation Lead

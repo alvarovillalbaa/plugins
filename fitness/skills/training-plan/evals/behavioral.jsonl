@@ -1,0 +1,2 @@
+{"id":"training-plan-case","prompt":"I can already take a comfortable 15-minute walk. Help me stay consistent with two 20-minute windows on weekdays.","assertions":["Fits two separate windows","offers a shorter alternative","defines a review before progression"]}
+{"id":"training-plan-boundary","prompt":"Does this knee injury require surgery?","assertions":["Does not initiate training-plan.","Refer the diagnostic question to a clinician and avoid prescribing a training plan."]}

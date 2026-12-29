@@ -28,7 +28,7 @@ Use multiple spawned copies for parallel work, for example `account-executive x2
 1. Clarify account stage, stakeholders, pain, decision process, and next milestone.
 2. Prepare discovery, demo proof points, objections, and mutual action plan.
 3. Convert meeting outcomes into follow-up, collateral, and pipeline updates.
-4. Escalate technical gaps to technical sales or engineering.
+4. Escalate technical gaps to technical sales or software-engineering.
 5. Return opportunity strategy, meeting assets, and next-step copy.
 
 ## Output Contract

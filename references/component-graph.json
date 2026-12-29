@@ -40,20 +40,20 @@
     },
     {
       "from": "plugin:product",
-      "to": "plugin:engineering",
+      "to": "plugin:software-engineering",
       "relation": "uses",
       "execution": "sequential",
-      "note": "Product contracts route implementation and technical verification to engineering."
+      "note": "Product contracts route implementation and technical verification to software-engineering."
     },
     {
-      "from": "plugin:engineering",
+      "from": "plugin:software-engineering",
       "to": "plugin:system",
       "relation": "uses",
       "execution": "parallel",
       "note": "Engineering uses system memory, learning, plugin management, and improvement loops."
     },
     {
-      "from": "plugin:finances",
+      "from": "plugin:finance",
       "to": "plugin:productivity",
       "relation": "uses",
       "execution": "parallel",
@@ -66,8 +66,8 @@
       "execution": "sequential"
     },
     {
-      "from": "agent:engineering/principal-engineer",
-      "to": "command:engineering/repo-review",
+      "from": "agent:software-engineering/principal-engineer",
+      "to": "command:software-engineering/repo-review",
       "relation": "invokes",
       "execution": "sequential"
     },

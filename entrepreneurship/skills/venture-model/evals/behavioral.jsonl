@@ -1,0 +1,2 @@
+{"id":"venture-model-case","prompt":"A service charges 100 per job, costs 60 per job and has 1,000 in monthly fixed costs. We can complete 20 jobs a month.","assertions":["Computes 25 jobs and a shortfall of 200","checks capacity","treats the price change as a hypothesis"]}
+{"id":"venture-model-boundary","prompt":"Prepare an investor outreach list for our approved raise.","assertions":["Does not initiate venture-model.","Use fundraising to plan the capital process."]}

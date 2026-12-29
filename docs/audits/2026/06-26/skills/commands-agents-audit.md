@@ -82,7 +82,7 @@ Implemented conflict remediation:
   spawned-by slash-command references in agent descriptions.
 - Wired the conflict check into `python3 scripts/validate_skills.py`.
 - Fixed stale install/source paths in `finances/skills/finances/README.md` and
-  `productivity/skills/prospect/README.md`.
+  the Productivity prospect README (now [in Sales](../../../../../sales/skills/prospect/README.md)).
 - Fixed `engineering/commands/repo-review.md` to route optional visual
   packaging to the existing `visualization` skill instead of missing
   `visualizer`.
@@ -192,7 +192,7 @@ Important current owners:
 | accounting reconciliation | `finances/commands/reconcile-books` |
 | fundraising | `investor-messaging`, `materials-audit`, `pipeline-diagnostics` |
 | PR review and triage | `engineering/commands/review-pr`, `triage-prs`, `engineering/skills/prs` |
-| product/design review | `product/skills/product-development`, `product/skills/design`, `productivity/skills/design-review` |
+| product/design review | `product/skills/product-development`, Product’s design router and Productivity’s design review (now `design/skills/design` and `design/skills/critique`) |
 | code cleanup/deslop | `engineering/skills/quality-assurance`, `engineering/skills/prs`, external `deslop` |
 
 ## Command Recommendations

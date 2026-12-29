@@ -1,0 +1,2 @@
+{"id":"customer-onboarding-case","prompt":"Kickoff happened, but the customer's administrator cannot grant permissions. Can we call onboarding complete?","assertions":["Preserves kickoff evidence","identifies the permission owner","does not close the outcome or grant access"]}
+{"id":"customer-onboarding-boundary","prompt":"Redesign the in-product welcome tour.","assertions":["Does not initiate customer-onboarding.","Use onboarding-flows for product interaction design."]}

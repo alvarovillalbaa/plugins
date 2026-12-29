@@ -1,0 +1,32 @@
+slug: finance
+version: 5.0.0
+mission: Manage budgets, accounting, personal finances, runway, taxes and fundraising.
+platforms:
+  - claude
+  - codex
+  - cursor
+skills:
+  - expenses
+  - finance
+  - fiscal-close
+  - fundamentals
+  - fundraising
+  - macro
+  - planning
+  - quantitative
+  - reconciliation
+  - taxes
+commands:
+  - investor-messaging
+  - materials-audit
+  - model-scenarios
+  - pipeline-diagnostics
+  - reconcile-books
+agents:
+  - accountant
+  - cfo
+  - financial-analyst
+team:
+  - Financial Analyst
+  - CFO
+  - Accountant

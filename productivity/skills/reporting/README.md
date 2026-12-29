@@ -29,8 +29,8 @@ The workflow is now explicitly stateful and source-driven:
 3. fetch live data from source systems
 4. compare current state against prior state or targets
 5. isolate the few deltas that change decisions
-6. publish actions, owners, and escalations
-7. save only the state needed to make the next run comparative
+6. propose actions, owners and escalation paths for approval
+7. with consent, save only the state needed to compare the next run
 
 This rewrite was shaped by automation patterns similar to engagement analysis,
 audience growth comparison, expense summarization, savings-goal tracking,
@@ -57,21 +57,19 @@ Added reporting lanes:
 
 ## External Access Requirement
 
-Proper reporting requires connecting to source systems:
-
-1. CLI first
-2. MCP second
-3. direct API only as a fallback
+Use an authorized source or a dated export. For live reporting verify the
+connection, access scope and source freshness before relying on its results.
 
 If live data cannot be collected, the report should say so instead of pretending
 to be current.
 
 ## Install
 
+From the source clone, select a target project and preview the managed install.
+
 ```bash
-npx -y skills add ./productivity/skills/reporting
-mkdir -p ~/.codex/skills
-cp -R productivity/skills/reporting ~/.codex/skills/
+./scripts/plugins install --project /path/to/project --dry-run skill:productivity/reporting
+./scripts/plugins install --project /path/to/project skill:productivity/reporting
 ```
 
 Codex `$skill-installer` path:

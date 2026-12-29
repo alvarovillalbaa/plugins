@@ -10,6 +10,7 @@ Router for GTM strategy and execution. Routes to specialist sales skills.
 | `technical-sales` | Technical discovery, POC, technical evaluation |
 | `lead-signals` | Timely prospect evidence, Signals database capture, People/Companies relations and filtered record views |
 | `revenue-intelligence` | Pipeline analysis, deal signals, forecast |
+| `prospect` | Account research, qualification against an approved rubric and follow-up prioritization |
 
 ## When to Use This Skill Directly
 
@@ -23,7 +24,7 @@ Router for GTM strategy and execution. Routes to specialist sales skills.
 ```
 Is the request about finding and recording prospect or lead signals?
   → Use: lead-signals
-  → Chain to prospect only when a full account/persona brief is needed
+  → Use prospect to qualify an account or prepare a ranked queue
 
 Is the product self-serve with a free tier?
   → Product-Led Growth (PLG) motion
@@ -33,7 +34,7 @@ Is the product sold to technical buyers or requires POC?
   → Technical Sales-Led motion
   → Use: technical-sales for discovery and evaluation
 
-Is the ACV > $50K?
+Does the account meet the organization's enterprise criteria?
   → Enterprise Sales-Led motion
   → Use: first-customers (warm intros) → technical-sales → revenue-intelligence
 

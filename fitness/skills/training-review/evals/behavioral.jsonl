@@ -1,0 +1,2 @@
+{"id":"training-review-case","prompt":"I planned four walks. Two were recorded, one was skipped for a meeting and I forgot to log Friday.","assertions":["Reports two confirmed completions","keeps Friday unknown","targets the calendar conflict"]}
+{"id":"training-review-boundary","prompt":"Give me my first weekly exercise schedule.","assertions":["Does not initiate training-review.","Use training-plan for a new schedule."]}

@@ -15,7 +15,27 @@ This child skill owns customer discovery, qualitative research, interviews, them
 - The request is primarily about customer discovery, JTBD, opportunity mapping, RICE/ICE/WSJF prioritization, and assumption testing.
 - The parent router [`../product-development/SKILL.md`](../product-development/SKILL.md) selects this child.
 - The work needs this lane's references, scripts, examples, or templates.
-- The work needs account research, prospect enrichment, lead qualification, or evidence-backed product and GTM insight.
+- Use this skill to learn which users share a problem. For named accounts,
+  enrichment, lead qualification or a ranked queue, use [Sales prospect research](../../../sales/skills/prospect/SKILL.md).
+
+## Discovery and invention
+
+1. Define the user, situation and observable unmet need. Review existing
+   decisions, support evidence and contrary cases before asking for new input.
+   Draft neutral questions about the last real occurrence. Obtain permission
+   before contacting or recording anyone.
+2. Record the observed workaround, frequency, impact, switching cost and sample
+   limitations. Separate what someone did from what they said they would do.
+   Look for a plausible alternative explanation.
+3. For invention, express the constraint as a measurable function. Compare the
+   current approach, an adaptation from a neighboring field and a different
+   mechanism. Search earlier work and record the closest match, its limits and
+   the unproven difference. Refer novelty and rights questions to qualified
+   counsel before disclosure. Keep trade secrets in approved stores.
+4. Choose the smallest safe comparison that could disprove the proposed
+   advantage. Name its baseline, success threshold, failure condition and owner.
+   Hand off a problem statement, evidence, options and unresolved risks.
+   Leave a hypothesis open when the sample or comparison is insufficient.
 
 ## Assets
 
@@ -24,7 +44,9 @@ This child skill owns customer discovery, qualitative research, interviews, them
 - `templates/` contains reusable output or implementation templates for this lane.
 - `examples/` contains sample inputs, outputs, or usage artifacts.
 
-For qualitative research, load `references/customer-research.md`, `references/icp-research.md`, `references/account-research.md`, or `references/prospect-enrichment-and-qualification.md` and reuse the corresponding examples and templates.
+Use [interview methods](references/customer-research.md) for individual
+experiences and [ICP research](references/icp-research.md) for segment
+hypotheses. Pass approved segment criteria to Sales without raw interview data.
 
 ## Chain Rules
 

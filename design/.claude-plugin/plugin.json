@@ -1,0 +1,19 @@
+{
+  "name": "design",
+  "description": "Shape product interfaces, visual systems, interactive experiences and rendered scenes.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Agent Company"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "design",
+    "critique",
+    "design",
+    "design-systems",
+    "direction"
+  ],
+  "homepage": "https://github.com/alvarovillalbaa/plugins",
+  "repository": "https://github.com/alvarovillalbaa/plugins"
+}

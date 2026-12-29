@@ -1,0 +1,19 @@
+{
+  "name": "software-engineering",
+  "description": "Build, operate, test and document software, infrastructure and secure services.",
+  "version": "5.0.0",
+  "author": {
+    "name": "Agent Company"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "software-engineering",
+    "accessibility",
+    "agentic-development",
+    "api-pentest",
+    "apis"
+  ],
+  "homepage": "https://github.com/alvarovillalbaa/plugins",
+  "repository": "https://github.com/alvarovillalbaa/plugins"
+}

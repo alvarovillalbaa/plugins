@@ -1,0 +1,64 @@
+slug: software-engineering
+version: 5.0.0
+mission: Build, operate, test and document software, infrastructure and secure services.
+platforms:
+  - claude
+  - codex
+  - cursor
+skills:
+  - accessibility
+  - agentic-development
+  - api-pentest
+  - apis
+  - architecture
+  - aws-ops
+  - azure-ops
+  - backend
+  - cicd
+  - cloud
+  - cloud-architecture
+  - cloud-incidents
+  - code-documentation
+  - code-review
+  - databases
+  - flake
+  - frontend
+  - frontend-e2e
+  - gcp-ops
+  - onboarding-flows
+  - paas-ops
+  - pentest
+  - performance
+  - prs
+  - quality-assurance
+  - release-landing
+  - resources
+  - security
+  - simplify
+  - tech-debt
+  - testing
+  - web-vuln-validation
+commands:
+  - browser-trace
+  - deslop
+  - docs-pass
+  - docs-site
+  - fix-ci
+  - grill-with-docs
+  - pr-merge
+  - repo-review
+  - retro
+  - review-architecture
+  - review-pr
+  - triage-prs
+agents:
+  - cloud-architect
+  - cto
+  - pr-reviewer
+  - pr-triage
+  - principal-engineer
+  - software-engineer
+team:
+  - Software Engineer
+  - Cloud Architect
+  - CTO

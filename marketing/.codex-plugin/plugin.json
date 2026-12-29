@@ -1,27 +1,36 @@
 {
   "name": "marketing",
-  "version": "3.1.0",
-  "description": "Content, course creation, SEO, AEO, GEO, LLM discoverability, social media, images, slides, visualization, and video workflows for Codex.",
-  "skills": "./skills/",
+  "description": "Generate demand with content, distribution, discoverability, launches and campaigns.",
+  "version": "5.0.0",
   "author": {
     "name": "Agent Company"
   },
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "marketing",
+    "aeo",
+    "content",
+    "content-audit",
+    "context-to-content"
+  ],
   "homepage": "https://github.com/alvarovillalbaa/plugins",
   "repository": "https://github.com/alvarovillalbaa/plugins",
-  "license": "MIT",
-  "keywords": ["agent-skills", "marketing", "SEO", "AEO", "GEO", "LLM-discoverability"],
+  "skills": "./skills/",
   "interface": {
-    "displayName": "Marketing Agent Workflows",
-    "shortDescription": "Content, growth, SEO, AEO, GEO, and media workflows.",
-    "longDescription": "Reusable marketing skills for content, courses, organic growth, answer and generative engine optimization, social media, and visual production.",
+    "displayName": "Marketing",
+    "shortDescription": "Marketing workflows",
+    "longDescription": "Generate demand with content, distribution, discoverability, launches and campaigns.",
     "developerName": "Agent Company",
     "category": "Marketing",
-    "capabilities": ["Agent skills", "Content production", "Search and LLM discoverability"],
+    "capabilities": [
+      "Agent skills",
+      "Content production",
+      "Search and LLM discoverability"
+    ],
     "websiteURL": "https://github.com/alvarovillalbaa/plugins",
     "defaultPrompt": [
-      "Audit this site's SEO, AEO, and GEO readiness.",
-      "Create a content brief for this audience.",
-      "Plan a multi-channel launch campaign."
+      "Generate demand with content, distribution, discoverability, launches and campaigns."
     ],
     "brandColor": "#F05A47"
   }

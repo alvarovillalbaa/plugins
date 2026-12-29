@@ -1,0 +1,16 @@
+{
+  "name": "travel",
+  "description": "Plan feasible trips and compare live offers or disruption options before commitment.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Agent Company"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "travel",
+    "itinerary",
+    "travel-options"
+  ],
+  "displayName": "Travel"
+}

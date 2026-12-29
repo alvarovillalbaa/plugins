@@ -2,7 +2,7 @@
 
 > Portable department plugins, skills, commands, agents, and runtime-neutral rules for Claude, Codex, and Cursor.
 
-This source repository currently catalogs 7 plugins, 147 skills, 49 commands, 26 agents, and 7 rule sets.
+This source repository currently catalogs 21 plugins, 171 skills, 49 commands, 38 agents, and 21 rule sets.
 
 ## Canonical Sources
 
@@ -24,13 +24,27 @@ This source repository currently catalogs 7 plugins, 147 skills, 49 commands, 26
 
 ## Plugins
 
-- [`engineering`](https://github.com/alvarovillalbaa/plugins/tree/main/engineering): Own architecture, multi-agent execution, AI evaluation, delivery, quality, documentation, cloud operations, security testing, and technical risk. (46 skills, 17 commands, 7 agents)
-- [`finances`](https://github.com/alvarovillalbaa/plugins/tree/main/finances): Run finance operations, reconciliation, planning, taxes, fundraising, fiscal close, and analysis. (10 skills, 5 commands, 3 agents)
-- [`marketing`](https://github.com/alvarovillalbaa/plugins/tree/main/marketing): Create, teach, adapt, distribute, and visualize growth content across courses, SEO, AEO, GEO, LLM discovery, social, slides, images, and video. (23 skills, 6 commands, 1 agent)
-- [`product`](https://github.com/alvarovillalbaa/plugins/tree/main/product): Shape product direction, clarify user needs, design product experiences, and turn market insight into execution. (17 skills, 1 command, 2 agents)
-- [`productivity`](https://github.com/alvarovillalbaa/plugins/tree/main/productivity): Own reporting, research, review, evidence-led personal growth, meetings, and executive operating workflows. (16 skills, 3 commands, 5 agents)
-- [`sales`](https://github.com/alvarovillalbaa/plugins/tree/main/sales): Run go-to-market, pipeline, outreach, launches, virality, and revenue growth workflows. (18 skills, 5 commands, 4 agents)
-- [`system`](https://github.com/alvarovillalbaa/plugins/tree/main/system): Maintain plugins, skills, memory, knowledge, learning, brain ingestion, personalization, auditable work explanations, and repeatable improvement loops. (17 skills, 12 commands, 4 agents)
+- [`aerospace-engineering`](https://github.com/alvarovillalbaa/plugins/tree/main/aerospace-engineering): Model civilian aircraft requirements and assess verification evidence without authorizing flight. (2 skills, 0 commands, 1 agent)
+- [`ai-engineering`](https://github.com/alvarovillalbaa/plugins/tree/main/ai-engineering): Build AI systems, prompts, retrieval, model pipelines, evaluations and governance. (9 skills, 0 commands, 1 agent)
+- [`career`](https://github.com/alvarovillalbaa/plugins/tree/main/career): Assess role fit and prepare evidence-backed application materials and interviews. (2 skills, 0 commands, 1 agent)
+- [`customer-success`](https://github.com/alvarovillalbaa/plugins/tree/main/customer-success): Translate commitments into customer outcomes and detect adoption or retention risks. (2 skills, 0 commands, 1 agent)
+- [`design`](https://github.com/alvarovillalbaa/plugins/tree/main/design): Shape product interfaces, visual systems, interactive experiences and rendered scenes. (8 skills, 0 commands, 1 agent)
+- [`energy-engineering`](https://github.com/alvarovillalbaa/plugins/tree/main/energy-engineering): Reconcile energy flows and compare storage or demand strategies under explicit constraints. (2 skills, 0 commands, 1 agent)
+- [`entrepreneurship`](https://github.com/alvarovillalbaa/plugins/tree/main/entrepreneurship): Test venture assumptions and make founder decisions against evidence and runway. (2 skills, 0 commands, 1 agent)
+- [`finance`](https://github.com/alvarovillalbaa/plugins/tree/main/finance): Manage budgets, accounting, personal finances, runway, taxes and fundraising. (10 skills, 5 commands, 3 agents)
+- [`fitness`](https://github.com/alvarovillalbaa/plugins/tree/main/fitness): Plan realistic training and adjust it from a private record of activity and recovery. (2 skills, 0 commands, 1 agent)
+- [`hardware-engineering`](https://github.com/alvarovillalbaa/plugins/tree/main/hardware-engineering): Define electronic interfaces and review evidence from prototypes before hardware changes. (2 skills, 0 commands, 1 agent)
+- [`investing`](https://github.com/alvarovillalbaa/plugins/tree/main/investing): Research securities and evaluate portfolio exposure, allocation and performance against a mandate. (2 skills, 0 commands, 1 agent)
+- [`legal`](https://github.com/alvarovillalbaa/plugins/tree/main/legal): Research jurisdiction-specific questions and review agreements for decisions requiring counsel. (2 skills, 0 commands, 1 agent)
+- [`marketing`](https://github.com/alvarovillalbaa/plugins/tree/main/marketing): Generate demand with content, distribution, discoverability, launches and campaigns. (27 skills, 7 commands, 1 agent)
+- [`mechanical-engineering`](https://github.com/alvarovillalbaa/plugins/tree/main/mechanical-engineering): Evaluate mechanical concepts, fits and manufacturing tolerances against requirements. (2 skills, 0 commands, 1 agent)
+- [`procurement`](https://github.com/alvarovillalbaa/plugins/tree/main/procurement): Compare suppliers and normalize commercial terms for accountable purchasing decisions. (2 skills, 0 commands, 1 agent)
+- [`product`](https://github.com/alvarovillalbaa/plugins/tree/main/product): Own discovery, product scope, positioning, pricing strategy and product experiments. (11 skills, 1 command, 1 agent)
+- [`productivity`](https://github.com/alvarovillalbaa/plugins/tree/main/productivity): Research, report, review work and coordinate decisions, meetings and improvement. (9 skills, 3 commands, 5 agents)
+- [`sales`](https://github.com/alvarovillalbaa/plugins/tree/main/sales): Research and qualify prospects, manage deals and grow commercial relationships. (17 skills, 4 commands, 4 agents)
+- [`software-engineering`](https://github.com/alvarovillalbaa/plugins/tree/main/software-engineering): Build, operate, test and document software, infrastructure and secure services. (32 skills, 12 commands, 6 agents)
+- [`system`](https://github.com/alvarovillalbaa/plugins/tree/main/system): Coordinate agents, maintain context, capture knowledge and improve local workflows. (24 skills, 17 commands, 4 agents)
+- [`travel`](https://github.com/alvarovillalbaa/plugins/tree/main/travel): Plan feasible trips and compare live offers or disruption options before commitment. (2 skills, 0 commands, 1 agent)
 
 ## Instructions for Large Language Models
 

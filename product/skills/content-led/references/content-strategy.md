@@ -1,5 +1,7 @@
 # Content Strategy Reference
 
+Last updated: 2026-12-29
+
 Use this reference when the user needs to plan, prioritize, or structure content that drives traffic, builds authority, and generates leads.
 
 Every content decision should be either **searchable** (capturing existing demand) or **shareable** (creating new demand). Build on search as the foundation, then layer shareability.
@@ -107,7 +109,7 @@ Best-fit lead magnet formats:
 | ROI, pricing, or efficiency tradeoff | Calculator |
 | Creative or copy problem | Swipe file |
 
-If the request is primarily about turning raw survey data into ranked lead magnet opportunities, load `survey-to-lead-magnet.md` directly instead of staying at the general content-strategy layer.
+If the request is primarily about turning raw survey data into ranked lead magnet opportunities, load [survey-to-lead-magnet.md](../../lead-magnets/references/survey-to-lead-magnet.md) directly instead of staying at the general content-strategy layer.
 
 ---
 

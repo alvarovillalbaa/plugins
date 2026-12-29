@@ -1,6 +1,6 @@
 # Sales Collateral Types Reference
 
-Reference for creating and adapting sales collateral: one-pagers, decks, case studies, battlecards, and buyer-facing enablement. Each artifact serves a specific stage and audience — match the format to the job. Use only approved, sourced claims; pull product/positioning facts from repo-local docs. Publishing is human-gated.
+Reference for creating and adapting sales collateral: one-pagers, decks, case studies, battlecards, and buyer-facing enablement. Each artifact serves a specific stage and audience — match the format to the job. Use only approved, sourced claims; pull system/positioning facts from repo-local docs. Publishing is human-gated.
 
 ## Collateral by funnel stage
 
@@ -42,7 +42,7 @@ Internal enablement for competitive deals.
 
 The decision-stage justification document.
 - **Includes**: recap of buyer's goals/pain, proposed solution scope, expected outcomes/ROI, pricing and terms, timeline, success criteria, next steps.
-- **Rules**: mirror the buyer's stated language and goals; quantify ROI/TCO with their numbers; make the "yes" easy (clear scope, clear price, clear next step). Pricing/terms require approval and `finances` coordination.
+- **Rules**: mirror the buyer's stated language and goals; quantify ROI/TCO with their numbers; make the "yes" easy (clear scope, clear price, clear next step). Pricing/terms require approval and `finance` coordination.
 
 ## ROI / business-value tools
 
@@ -68,4 +68,4 @@ Helps your internal advocate sell up.
 - **Audience-matched** — exec vs. practitioner vs. procurement read differently; tailor.
 - **On-brand voice** — pull from voice/positioning docs; route polish to `marketing`/`humanizing`.
 - **Current** — collateral drifts as product/pricing change; flag stale assets.
-- **Human-gated** — present drafts; a human approves and sends. Pricing/terms need `finances` sign-off.
+- **Human-gated** — present drafts; a human approves and sends. Pricing/terms need `finance` sign-off.

@@ -11,6 +11,10 @@ Use this agent when the user wants coordinated growth work that spans messaging,
 
 ## Primary skills
 
+- `content-audit`
+- `launches`
+- `seo-competitor-gap`
+- `virality`
 - `content`
 - `humanizing`
 - `repurposing`

@@ -22,14 +22,19 @@ Invocation values stay ephemeral.
 
 ## Variable resolution
 
-Values resolve in the following order:
+Apply mandatory policy to every action. For allowed preferences, use this order.
 
-1. explicit invocation input, including values already present in the request;
-2. current session context;
-3. project personalization;
-4. a declared default.
+1. Explicit request.
+2. Current session.
+3. Project.
+4. User.
+5. Organization.
+6. Upstream default.
 
-The contract supports project, session, and invocation scopes, required values,
+At each persistent level, a skill-specific value wins over a general one.
+See [managed updates](managed-updates.md) for setup, transfer and recovery.
+
+The contract supports organization, user, project, session and invocation scopes, required values,
 prompts, types, and sensitive-value handling. Components use canonical typed IDs such
 as `skill:marketing/content` or `command:marketing/blog-draft`.
 
@@ -47,9 +52,11 @@ supplied raw invocation string. Unresolved canonical placeholders fail closed.
 
 ## Relationship resolution
 
-The component graph supports plugin, skill, command, rule, agent, and external-skill
-nodes. Its resolver produces a relationship candidate closure, not an unconditional
-execution plan: the host selects only task-relevant edges. Resolution has no fixed
+The component graph includes plugins, skills, commands, rules, agents,
+external skills and read-only sources. The host selects relevant relationships.
+Use `--direct` to inspect the requested component alone. Repeat `--select ID`
+for a connected set of candidates. A citation never authorizes installation
+or execution. See [Skills Graphs](skills-graphs.md). Resolution has no fixed
 nesting depth. Independent candidates at the same breadth level form a possible
 parallel group, while sequential edges remain ordered. Cycles are legal: the resolver
 visits each node once per resolution and reports edges that would re-enter an already

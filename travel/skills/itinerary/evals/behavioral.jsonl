@@ -1,0 +1,2 @@
+{"id":"itinerary-case","prompt":"My train reaches the station at 17:20. The walk takes 25 minutes and the museum's last entry is 17:40. Fit it into that evening.","assertions":["Computes arrival after last entry","avoids an impossible itinerary","offers a conditional alternative"]}
+{"id":"itinerary-boundary","prompt":"Compare live fare rules for the two trains I selected.","assertions":["Does not initiate itinerary.","Use travel-options for a time-stamped offer comparison."]}

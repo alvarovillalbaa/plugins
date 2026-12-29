@@ -1,0 +1,16 @@
+slug: aerospace-engineering
+version: 1.0.0
+mission: Model civilian aircraft requirements and assess verification evidence without authorizing flight.
+platforms:
+  - claude
+  - codex
+  - cursor
+skills:
+  - aerospace-verification
+  - aircraft-concept
+commands:
+agents:
+  - aircraft-reviewer
+team:
+  - Systems Engineer
+  - Airworthiness Specialist

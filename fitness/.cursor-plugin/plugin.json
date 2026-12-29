@@ -1,0 +1,16 @@
+{
+  "name": "fitness",
+  "description": "Plan realistic training and adjust it from a private record of activity and recovery.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Agent Company"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "fitness",
+    "training-plan",
+    "training-review"
+  ],
+  "displayName": "Fitness"
+}

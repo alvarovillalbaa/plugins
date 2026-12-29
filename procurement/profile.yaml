@@ -1,0 +1,16 @@
+slug: procurement
+version: 1.0.0
+mission: Compare suppliers and normalize commercial terms for accountable purchasing decisions.
+platforms:
+  - claude
+  - codex
+  - cursor
+skills:
+  - diligence-vendor-research
+  - sourcing
+commands:
+agents:
+  - sourcing-analyst
+team:
+  - Procurement Lead
+  - Buyer

@@ -222,8 +222,8 @@ class ProjectInstallerTests(unittest.TestCase):
 
     def test_canonical_command_installs_include_required_owner_skills(self) -> None:
         selectors = [
-            "command:engineering/dev-loop",
-            "command:engineering/browser-trace",
+            "command:system/dev-loop",
+            "command:software-engineering/browser-trace",
             "command:sales/account-brief",
         ]
 
@@ -233,9 +233,9 @@ class ProjectInstallerTests(unittest.TestCase):
             set(result.selected),
             {
                 *selectors,
-                "skill:engineering/agent-harness",
-                "skill:engineering/frontend-e2e",
-                "skill:productivity/prospect",
+                "skill:system/agent-harness",
+                "skill:software-engineering/frontend-e2e",
+                "skill:sales/prospect",
             },
         )
         for relative in (
@@ -292,6 +292,7 @@ class ProjectInstallerTests(unittest.TestCase):
             / "references"
             / "docs"
             / "INSTALLATION.md",
+            "managed-updates.md": ROOT / "references/docs/managed-updates.md",
         }
         for name, source in support_sources.items():
             shutil.copy2(source, runtime_support / name)
@@ -1353,7 +1354,7 @@ class ProjectInstallerTests(unittest.TestCase):
         self.assertIn("command:engineering/review", self._lock()["components"])
         self.assertTrue(any("preserved orphaned" in action for action in result.actions))
 
-    def test_default_update_installs_known_rename_and_preserves_predecessor(self) -> None:
+    def test_unrelated_new_name_is_not_a_redirect_for_retired_component(self) -> None:
         old_identity = "command:engineering/review"
         new_identity = "command:engineering/review-next"
         installer.install_project(self.source, self.project, [old_identity])
@@ -1363,18 +1364,14 @@ class ProjectInstallerTests(unittest.TestCase):
         source_old.rename(source_new)
         source_new.write_text("current replacement\n", encoding="utf-8")
 
-        with mock.patch.dict(
-            installer.COMPONENT_RENAMES, {old_identity: new_identity}, clear=False
-        ):
-            result = installer.update_project(self.source, self.project)
+        result = installer.update_project(self.source, self.project)
 
         new_target = self.project / ".agents" / "commands" / "review-next.md"
         self.assertEqual(old_target.read_text(encoding="utf-8"), "alpha\nmiddle\nomega\n")
-        self.assertEqual(new_target.read_text(encoding="utf-8"), "current replacement\n")
-        self.assertTrue(
-            {old_identity, new_identity}.issubset(self._lock()["components"])
-        )
-        self.assertTrue(any("installed current replacement" in action for action in result.actions))
+        self.assertFalse(new_target.exists())
+        self.assertIn(old_identity, self._lock()["components"])
+        self.assertNotIn(new_identity, self._lock()["components"])
+        self.assertTrue(any("preserved orphaned" in action for action in result.actions))
 
     def test_deleted_single_file_and_skill_directory_remain_absent(self) -> None:
         selectors = ["command:engineering/review", "skill:engineering/craft"]

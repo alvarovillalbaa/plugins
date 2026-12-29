@@ -178,4 +178,4 @@ Include:
 ## Handoffs
 
 - Use `signup-flow-cro.md` when the main problem is registration friction before account creation.
-- Use `../../../../engineering/skills/onboarding-flows/references/signup-onboarding-flows.md` when the user needs implementation rules for checklist UI, tours, empty states, resume flows, or instrumentation.
+- Use `../../../../software-engineering/skills/onboarding-flows/references/signup-onboarding-flows.md` when the user needs implementation rules for checklist UI, tours, empty states, resume flows, or instrumentation.

@@ -5,6 +5,8 @@ description: Explain an agent's plan, status, decisions, or postmortem with conc
 
 # Explain Yourself
 
+Last updated: 2026-12-29
+
 Explain work so the user can inspect and act on it. Report outcomes, actions, evidence, assumptions, alternatives, and uncertainty without exposing or inventing hidden chain-of-thought.
 
 ## Workflow
@@ -21,6 +23,16 @@ Explain work so the user can inspect and act on it. Report outcomes, actions, ev
 6. End with the current state, known gaps, and next action when the selected mode calls for them.
 
 ## Output Rules
+
+- Match the reader's language, expertise and decision. For an English technical
+  procedure, consider [ASD-STE100](https://www.asd-ste100.org/) principles.
+  Give prerequisites, one action per step and a visible result. Reserve
+  compliance claims for a checked edition and vocabulary. Use plain,
+  audience-specific language for other outputs.
+- For a large handoff, summarize the outcomes and link the complete change
+  trace. Consult Git or native history for uncertain intent or reversals.
+  Without revisions, rely on authorized before and after records and state
+  what could not be reconstructed.
 
 - Do not claim an action, test, review, or source that did not occur.
 - Distinguish completed work from intended work and current state from historical state.

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "energy-engineering",
+  "displayName": "Energy Engineering",
+  "version": "1.0.0",
+  "description": "Reconcile energy flows and compare storage or demand strategies under explicit constraints.",
+  "author": {
+    "name": "Agent Company"
+  },
+  "repository": "https://github.com/alvarovillalbaa/plugins",
+  "license": "MIT",
+  "extensions": {
+    "io.github.alvarovillalbaa.plugins": {
+      "component": "plugin:energy-engineering",
+      "skillsGraph": "https://raw.githubusercontent.com/alvarovillalbaa/plugins/main/component-graph.json",
+      "activation": "host-selected"
+    }
+  }
+}

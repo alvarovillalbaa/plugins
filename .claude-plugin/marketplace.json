@@ -1,55 +1,138 @@
 {
   "name": "agent-company",
   "owner": {
-    "name": "Agent Company",
-    "email": "alvarovillalbaa@icloud.com"
+    "name": "Agent Company"
   },
   "metadata": {
-    "description": "Department plugins for a multi-platform agent company spanning Claude, Codex, and Cursor.",
-    "version": "3.2.0"
+    "description": "Independently installable disciplines with shared agent workflows.",
+    "version": "5.0.0"
   },
   "plugins": [
     {
-      "name": "system",
-      "source": "./system",
-      "description": "Skills, memory, knowledge, learning, transparent explanations, personalization, brain ingestion, and loop workflows.",
-      "version": "3.2.0"
+      "name": "aerospace-engineering",
+      "source": "./aerospace-engineering",
+      "description": "Model civilian aircraft requirements and assess verification evidence without authorizing flight.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "ai-engineering",
+      "source": "./ai-engineering",
+      "description": "Build AI systems, prompts, retrieval, model pipelines, evaluations and governance.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "career",
+      "source": "./career",
+      "description": "Assess role fit and prepare evidence-backed application materials and interviews.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "customer-success",
+      "source": "./customer-success",
+      "description": "Translate commitments into customer outcomes and detect adoption or retention risks.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "design",
+      "source": "./design",
+      "description": "Shape product interfaces, visual systems, interactive experiences and rendered scenes.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "energy-engineering",
+      "source": "./energy-engineering",
+      "description": "Reconcile energy flows and compare storage or demand strategies under explicit constraints.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "entrepreneurship",
+      "source": "./entrepreneurship",
+      "description": "Test venture assumptions and make founder decisions against evidence and runway.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "finance",
+      "source": "./finance",
+      "description": "Manage budgets, accounting, personal finance, runway, taxes and fundraising.",
+      "version": "5.0.0"
+    },
+    {
+      "name": "fitness",
+      "source": "./fitness",
+      "description": "Plan realistic training and adjust it from a private record of activity and recovery.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "hardware-engineering",
+      "source": "./hardware-engineering",
+      "description": "Define electronic interfaces and review evidence from prototypes before hardware changes.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "investing",
+      "source": "./investing",
+      "description": "Research securities and evaluate portfolio exposure, allocation and performance against a mandate.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "legal",
+      "source": "./legal",
+      "description": "Research jurisdiction-specific questions and review agreements for decisions requiring counsel.",
+      "version": "1.0.0"
     },
     {
       "name": "marketing",
       "source": "./marketing",
-      "description": "Content, course creation, SEO, AEO, GEO, LLM discoverability, social, visual, slides, and video workflows.",
-      "version": "3.1.0"
+      "description": "Generate demand with content, distribution, discoverability, launches and campaigns.",
+      "version": "5.0.0"
     },
     {
-      "name": "sales",
-      "source": "./sales",
-      "description": "GTM, sales pipeline, outreach, launches, virality, and growth workflows.",
-      "version": "3.0.0"
+      "name": "mechanical-engineering",
+      "source": "./mechanical-engineering",
+      "description": "Evaluate mechanical concepts, fits and manufacturing tolerances against requirements.",
+      "version": "1.0.0"
     },
     {
-      "name": "engineering",
-      "source": "./engineering",
-      "description": "Architecture, multi-agent execution, AI evals, implementation, QA, cloud, pentest, PR, and documentation workflows.",
-      "version": "3.2.0"
+      "name": "procurement",
+      "source": "./procurement",
+      "description": "Compare suppliers and normalize commercial terms for accountable purchasing decisions.",
+      "version": "1.0.0"
     },
     {
       "name": "product",
       "source": "./product",
-      "description": "Product development, product marketing, and product design workflows.",
-      "version": "3.0.0"
-    },
-    {
-      "name": "finances",
-      "source": "./finances",
-      "description": "Finance operations, planning, reconciliation, taxes, fundraising, close, and analysis workflows.",
-      "version": "3.0.0"
+      "description": "Own discovery, product scope, positioning, pricing strategy and product experiments.",
+      "version": "5.0.0"
     },
     {
       "name": "productivity",
       "source": "./productivity",
-      "description": "Reporting, research, review, personal improvement, performance, meetings, and operating cadence workflows.",
-      "version": "3.1.0"
+      "description": "Research, report, review work and coordinate decisions, meetings and improvement.",
+      "version": "5.0.0"
+    },
+    {
+      "name": "sales",
+      "source": "./sales",
+      "description": "Research and qualify prospects, manage deals and grow commercial relationships.",
+      "version": "5.0.0"
+    },
+    {
+      "name": "software-engineering",
+      "source": "./software-engineering",
+      "description": "Build, operate, test and document software, infrastructure and secure services.",
+      "version": "5.0.0"
+    },
+    {
+      "name": "system",
+      "source": "./system",
+      "description": "Coordinate agents, maintain context, capture knowledge and improve local workflows.",
+      "version": "5.0.0"
+    },
+    {
+      "name": "travel",
+      "source": "./travel",
+      "description": "Plan feasible trips and compare live offers or disruption options before commitment.",
+      "version": "1.0.0"
     }
   ]
 }

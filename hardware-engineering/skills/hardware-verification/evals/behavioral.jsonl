@@ -1,0 +1,2 @@
+{"id":"hardware-verification-case","prompt":"The maximum is 10 ms. I measured 9.9 ms with a stated uncertainty of 0.3 ms and no decision rule.","assertions":["Shows the interval","preserves the result as indeterminate","does not declare a release pass"]}
+{"id":"hardware-verification-boundary","prompt":"Draw the initial interface map for a future board.","assertions":["Does not initiate hardware-verification.","Use hardware-architecture to define the interfaces first."]}

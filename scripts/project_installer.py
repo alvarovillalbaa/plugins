@@ -18,6 +18,7 @@ import os
 import re
 import shutil
 import stat
+import subprocess
 import sys
 import tempfile
 from collections import Counter
@@ -60,13 +61,6 @@ SOURCE_IGNORED_FILES = {
     ".skill-lock.json",
     LOCK_NAME,
 }
-COMPONENT_RENAMES = {
-    "skill:system/skills-management": "skill:system/plugins-management",
-    "skill:engineering/computer-vision-systems": "skill:engineering/computer-vision",
-    "skill:engineering/context-memory-rag": "skill:engineering/context-engineering",
-    "skill:engineering/prompt-tool-design": "skill:engineering/prompt-engineering",
-    "skill:marketing/seo-and-geo": "skill:marketing/seo",
-}
 SOURCE_EXTERNAL_INSTALLER_RE = re.compile(
     r"\bpython(?:3)? scripts/install-external-skills\.py"
 )
@@ -100,6 +94,7 @@ SHARED_RUNTIME_TARGETS = {
         "runtime-support/promotion-matrix.md"
     ),
     "references/docs/INSTALLATION.md": Path("runtime-support/INSTALLATION.md"),
+    "references/docs/managed-updates.md": Path("runtime-support/managed-updates.md"),
     "references/component-graph.json": Path("component-graph.json"),
     "references/runtime-contract.json": Path("runtime-contract.json"),
 }
@@ -218,7 +213,7 @@ class Catalog:
 
         expanded = list(components)
         seen = {component.identity for component in expanded}
-        for component in tuple(expanded):
+        for component in expanded:
             for identity in self.dependencies.get(component.identity, ()):
                 if identity in seen:
                     continue
@@ -249,6 +244,7 @@ class ComponentPlan:
     conflict_records: list[dict[str, str]] = field(default_factory=list)
     actions: list[str] = field(default_factory=list)
     conflicts: list[str] = field(default_factory=list)
+    reviewed_files: dict[str, str] | None = None
 
 
 @dataclass(frozen=True)
@@ -257,6 +253,7 @@ class InstallResult:
     actions: tuple[str, ...]
     conflicts: tuple[str, ...]
     dry_run: bool
+    held: tuple[str, ...] = ()
 
     @property
     def changed(self) -> bool:
@@ -700,7 +697,12 @@ def _capture_directory(root: Path, *, reject_symlinks: bool, source_content: boo
         raise UnsafePathError(f"expected directory component: {root}")
 
     entries: dict[str, FileValue] = {}
-    for current_raw, directory_names, file_names in os.walk(root, topdown=True, followlinks=False):
+    def unreadable(error: OSError) -> None:
+        raise InstallerError(f"cannot verify directory contents: {error.filename}") from error
+
+    for current_raw, directory_names, file_names in os.walk(
+        root, topdown=True, followlinks=False, onerror=unreadable
+    ):
         current = Path(current_raw)
         retained_directories: list[str] = []
         for name in sorted(directory_names):
@@ -1104,6 +1106,8 @@ def load_lock(project_root: str | Path) -> dict[str, object]:
     agents_root = project / ".agents"
     _assert_safe_container(agents_root, agents_root / LOCK_NAME)
     lock_path = agents_root / LOCK_NAME
+    if _lexists(lock_path) and (lock_path.is_symlink() or not lock_path.is_file()):
+        raise UnsafePathError(f"expected a regular plugin lock: {lock_path}")
     if not lock_path.exists():
         return _empty_lock()
     try:
@@ -1244,17 +1248,25 @@ def load_lock(project_root: str | Path) -> dict[str, object]:
 
 def _repository_identity(source_root: Path) -> str:
     config = source_root / ".git" / "config"
-    if config.is_file():
-        try:
+    try:
+        if (source_root / ".git").is_file():
+            # Linked worktrees store the remote in their common Git directory.
+            remote = subprocess.check_output(
+                ["git", "-C", str(source_root), "config", "--local", "--get", "remote.origin.url"],
+                text=True, stderr=subprocess.DEVNULL,
+            ).strip()
+        elif config.is_file():
             text = config.read_text(encoding="utf-8")
             match = re.search(r'\[remote "origin"\][^\[]*?\n\s*url\s*=\s*(\S+)', text, re.MULTILINE)
-            if match:
-                remote = match.group(1).removesuffix(".git")
-                remote = re.sub(r"^git@[^:]+:", "", remote)
-                remote = re.sub(r"^https?://[^/]+/", "", remote)
-                return remote.strip("/")
-        except OSError:
-            pass
+            remote = match.group(1) if match else ""
+        else:
+            remote = ""
+        if remote:
+            remote = re.sub(r"^git@[^:]+:", "", remote.removesuffix(".git"))
+            remote = re.sub(r"^https?://[^/]+/", "", remote)
+            return remote.strip("/")
+    except (OSError, subprocess.CalledProcessError):
+        pass
     return source_root.name
 
 
@@ -1275,6 +1287,7 @@ def _preflight(
     project_root: Path,
     components: Sequence[Component],
     lock: dict[str, object],
+    predecessors: dict[str, str] | None = None,
 ) -> list[ComponentPlan]:
     agents_root = project_root / ".agents"
     source_repository = _repository_identity(catalog.source_root)
@@ -1300,6 +1313,7 @@ def _preflight(
     plans: list[ComponentPlan] = []
     for component in components:
         target_text = component.target_relative.as_posix()
+        prior = (predecessors or {}).get(component.identity, component.identity)
         if target_text in requested_targets and requested_targets[target_text] != component.identity:
             raise OwnershipConflictError(
                 f"install plan target conflict for {target_text}: "
@@ -1310,7 +1324,7 @@ def _preflight(
         owner = target_owners.get(target_text)
         if (
             owner is not None
-            and owner != component.identity
+            and owner != prior
             and vacating_target_owners.get(target_text) != owner
         ):
             raise OwnershipConflictError(
@@ -1327,7 +1341,7 @@ def _preflight(
         local_path = target
         previous_target: Path | None = None
         existing_conflicts: list[dict[str, str]] = []
-        raw_lock_entry = lock_components.get(component.identity)
+        raw_lock_entry = lock_components.get(prior)
         if raw_lock_entry is None:
             if _lexists(target):
                 displaced_owner = target_owners.get(target_text)
@@ -1357,7 +1371,7 @@ def _preflight(
                     f"{recorded_repository!r}, current source is {source_repository!r}"
                 )
             recorded_source = raw_lock_entry.get("source")
-            expected_source = component.source_relative.as_posix()
+            expected_source = _expected_lock_source(prior)
             if recorded_source != expected_source:
                 raise OwnershipConflictError(
                     f"source path changed for {component.identity}: lock has "
@@ -1383,7 +1397,7 @@ def _preflight(
                             f"cannot migrate {component.identity}; {target_text} is owned by {new_owner}"
                         )
             base_relative = _safe_relative(str(raw_lock_entry["base_snapshot"]), "base snapshot")
-            expected_base = Path(STATE_DIRECTORY) / "bases" / component.state_tag
+            expected_base = Path(STATE_DIRECTORY) / "bases" / _state_tag(prior)
             if base_relative != expected_base:
                 raise OwnershipConflictError(
                     f"base snapshot mapping changed for {component.identity}: lock has "
@@ -1453,6 +1467,8 @@ def _preflight(
                 existing_conflicts=existing_conflicts,
             )
         )
+        if prior != component.identity:
+            plans[-1].actions.append(f"{component.identity}: transfer ownership from {prior}")
         if previous_target is not None:
             plans[-1].actions.append(
                 f"{component.identity}: migrate .agents/{recorded_target} -> "
@@ -2146,7 +2162,7 @@ def _prepare_component(
 def _lock_entry(
     component: Component,
     incoming: Snapshot,
-    source_root: Path,
+    source_repository: str,
     conflicts: Sequence[dict[str, str]],
 ) -> dict[str, object]:
     displayed_files = {
@@ -2157,7 +2173,7 @@ def _lock_entry(
         "kind": component.kind,
         "plugin": component.plugin,
         "name": component.name,
-        "source_repository": _repository_identity(source_root),
+        "source_repository": source_repository,
         "source": component.source_relative.as_posix(),
         "target": component.target_relative.as_posix(),
         "base_snapshot": (
@@ -2220,13 +2236,126 @@ def _rollback(swaps: Sequence[_Swap]) -> list[str]:
     failures: list[str] = []
     for swap in reversed(swaps):
         try:
+            if swap.backup is not None and not _lexists(swap.backup):
+                failures.append(f"missing backup for {swap.target}")
+                continue
             _remove_any(swap.target)
-            if swap.backup is not None and _lexists(swap.backup):
+            if swap.backup is not None:
                 swap.target.parent.mkdir(parents=True, exist_ok=True)
                 os.replace(swap.backup, swap.target)
         except OSError as exc:
             failures.append(f"{swap.target}: {exc}")
     return failures
+
+
+def _tree_digest(path: Path) -> str | None:
+    if not _lexists(path):
+        return None
+    root = _capture_entry(path, reject_symlinks=False)
+    if root.kind != "directory":
+        return root.digest
+    entries = _capture_directory(path, reject_symlinks=False).entries
+    digests = {key: value.digest for key, value in entries.items()}
+    digests["."] = root.digest
+    return hashlib.sha256(json.dumps(digests, sort_keys=True).encode()).hexdigest()
+
+
+def save_rollback(project: Path, transaction: Path, swaps: list[_Swap]) -> str | None:
+    """Keep only changed preimages from the first swap of each managed path."""
+    project = project.expanduser().resolve()
+    first = {}
+    for swap in swaps:
+        first.setdefault(swap.target, swap.backup)
+    lock = project / ".agents" / LOCK_NAME
+    if first.get(lock) is None:
+        return None  # No prior release to restore on initial installation.
+    bundle = transaction / "recovery"
+    bundle.mkdir(mode=0o700)
+    records = []
+    for path, backup in first.items():
+        before = _tree_digest(backup) if backup else None
+        after = _tree_digest(path)
+        if before == after:
+            continue
+        if backup:
+            _copy_existing(backup, bundle / str(len(records)), is_directory=backup.is_dir() and not backup.is_symlink())
+        records.append({"path": path.relative_to(project).as_posix(), "before": before, "after": after})
+    if not records:
+        return None
+    raw = json.dumps(records, sort_keys=True, indent=2).encode()
+    receipt = hashlib.sha256(raw).hexdigest()
+    (bundle / "manifest.json").write_bytes(raw)
+    destination = project / ".agents" / UPDATE_DIRECTORY / "rollback" / receipt
+    _assert_safe_container(project / ".agents", destination)
+    if _lexists(destination):
+        if _tree_digest(destination) != _tree_digest(bundle):
+            raise OwnershipConflictError(f"rollback point was locally modified: {destination}")
+    else:
+        swaps.append(_swap_into_place(bundle, destination, transaction / "recovery-backup", 0))
+    return receipt
+
+
+def rollback_release(project: Path, receipt: str, support: set[str], *, apply: bool) -> list[str]:
+    """Restore a reviewed receipt only if both sides still match, or change nothing."""
+    project = project.expanduser().resolve()
+    if not re.fullmatch(r"[a-f0-9]{64}", receipt):
+        raise InstallerError("expected the full rollback receipt from a trusted update")
+    if any(project.glob(".plugin-install-*")):
+        raise InstallerError("another installation or incomplete transaction needs review before retry")
+    bundle = project / ".agents" / UPDATE_DIRECTORY / "rollback" / receipt
+    manifest = bundle / "manifest.json"
+    _assert_safe_container(project / ".agents", manifest)
+    if manifest.is_symlink():
+        raise UnsafePathError("unsafe rollback manifest")
+    raw = manifest.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != receipt:
+        raise InstallerError("rollback receipt mismatch")
+    records = json.loads(raw)
+    targets = []
+    for i, record in enumerate(records):
+        relative = record["path"]
+        if relative not in support and not re.fullmatch(
+            r"\.agents/(?:\.plugin-lock\.json|(?:skills|commands|rules|agents|\.updates|"
+            r"\.plugin-state/(?:bases|conflict-bases))/[a-z0-9_-]+(?:\.md)?|"
+            r"\.updates/policy/[a-f0-9]{64})", relative
+        ):
+            raise InstallerError(f"unexpected rollback path: {relative}")
+        path = project / _safe_relative(relative, "rollback path")
+        _assert_safe_container(project, path)
+        backup = bundle / str(i)
+        if (_tree_digest(path) != record["after"] or _tree_digest(backup) != record["before"]):
+            raise OwnershipConflictError(f"rollback would discard changes or use a modified backup: {relative}")
+        if relative == ".gitignore":
+            # Older releases only ignored project preferences. A private profile
+            # or policy created since then must not become visible to Git.
+            previous = set(backup.read_text(encoding="utf-8").splitlines()) if backup.is_file() else set()
+            for pattern in (".agents/personalization.*.local.json", ".agents/policy.local.json"):
+                if pattern not in previous and any(project.glob(pattern)):
+                    raise OwnershipConflictError(
+                        f"rollback removes ignore rule {pattern}. Secure the affected private files "
+                        "outside this checkout before retrying"
+                    )
+        targets.append((path, backup))
+    if apply:
+        transaction = Path(tempfile.mkdtemp(prefix=".plugin-install-", dir=project))
+        swaps = []
+        try:
+            for i, (path, backup) in enumerate(targets):
+                if _lexists(backup):
+                    prepared = transaction / str(i)
+                    _copy_existing(backup, prepared, is_directory=backup.is_dir() and not backup.is_symlink())
+                    swaps.append(_swap_into_place(prepared, path, transaction / "backups", i))
+                else:
+                    removed = _remove_into_backup(path, transaction / "backups", i)
+                    if removed:
+                        swaps.append(removed)
+        except BaseException:
+            if _rollback(swaps) or any((transaction / "backups").glob("*")):
+                raise InstallerError(f"rollback needs manual recovery at {transaction}")
+            shutil.rmtree(transaction)
+            raise
+        shutil.rmtree(transaction)
+    return [record["path"] for record in records]
 
 
 def _preview_merge(plans: Sequence[ComponentPlan]) -> tuple[tuple[str, ...], tuple[str, ...]]:
@@ -2291,21 +2420,178 @@ def _preview_merge(plans: Sequence[ComponentPlan]) -> tuple[tuple[str, ...], tup
     return tuple(actions), tuple(conflicts)
 
 
+def _owner_moves(catalog: Catalog, locked: dict, transfers: Sequence[str] = ()) -> dict[str, str]:
+    """Infer stable flat identities. A qualified target or rename needs a one-time decision."""
+    by_target = {c.target_relative.as_posix(): c for c in catalog.components.values()}
+    moves = {}
+    for identity, entry in locked.items():
+        if identity in catalog.components or entry.get("conflicts"):
+            continue
+        current = by_target.get(entry["target"])
+        if (current and current.identity not in locked and current.kind != "rule"
+                and "__" not in current.target_relative.name
+                and (current.kind, current.name) == (entry["kind"], entry["name"])):
+            moves[current.identity] = identity
+    for transfer in transfers:
+        old, _, new = transfer.partition("=")
+        if (old not in locked or old in catalog.components or new in locked
+                or new not in catalog.components or locked[old].get("conflicts")
+                or old in moves.values() or new in moves
+                or locked[old]["kind"] != catalog.components[new].kind):
+            raise SelectorError(
+                "expected a unique --move OLD=NEW from an orphan without conflicts "
+                "to an uninstalled component of the same kind"
+            )
+        moves[new] = old
+    return moves
+
+
+def _review_candidate(
+    plan: ComponentPlan, decisions: dict[str, MergeDecision], check: dict
+) -> str:
+    """Bind the reviewer’s decision to the exact proposed tree and private acceptance cases."""
+    plan.reviewed_files = {
+        path: decision.value.digest
+        for path, decision in decisions.items() if decision.value is not None
+    }
+    payload = {
+        "version": 1,
+        "component": plan.component.identity,
+        "target": plan.component.target_relative.as_posix(),
+        "files": plan.reviewed_files,
+        "check": {key: value for key, value in check.items() if key != "reviewed_sha256"},
+    }
+    return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
+
+
+def _policy_holds(
+    project: Path, catalog: Catalog, plans: Sequence[ComponentPlan], prior_holds: set[str]
+) -> dict[str, str]:
+    """Replay project-owned, non-executable assertions on prospective merged files."""
+    path = project / ".agents/policy.local.json"
+    if not _lexists(path):
+        return {}
+    if path.is_symlink() or not path.is_file():
+        raise UnsafePathError(f"unsafe policy file: {path}")
+    try:
+        policy = json.loads(path.read_text(encoding="utf-8"))
+    except (ValueError, OSError) as exc:
+        raise InstallerError(f"cannot read update policy: {path}") from exc
+    if (not isinstance(policy, dict) or set(policy) != {"version", "checks"}
+            or type(policy["version"]) is not int or policy["version"] != 1
+            or not isinstance(policy["checks"], list)
+            or not policy["checks"]):
+        raise InstallerError(f"expected version 1 update checks: {path}")
+    by_id = {p.component.identity: p for p in plans}
+    held = {}
+    for index, check in enumerate(policy["checks"], 1):
+        if (not isinstance(check, dict)
+                or set(check) - {"component", "file", "require", "forbid", "cases", "reviewed_sha256"}
+                or not isinstance(check.get("component"), str)
+                or not isinstance(check.get("file"), str)
+                or not (check.get("require") or check.get("forbid") or "reviewed_sha256" in check)
+                or ("cases" in check and (not check["cases"] or "reviewed_sha256" not in check))
+                or not isinstance(check.get("reviewed_sha256", []), list)
+                or any(not isinstance(digest, str) or not re.fullmatch(r"[a-f0-9]{64}", digest)
+                       for digest in check.get("reviewed_sha256", []))
+                or any(not isinstance(check.get(key, []), list)
+                       or any(not isinstance(s, str) or not s.strip() for s in check[key])
+                       for key in ("require", "forbid", "cases") if key in check)):
+            raise InstallerError(f"invalid update check #{index} in {path}")
+        selector = check["component"]
+        matches = [c for c in catalog.components.values()
+                   if selector in (c.identity, f"{c.kind}:{c.name}")]
+        if len(matches) != 1:
+            raise InstallerError(f"ambiguous or missing policy component #{index}: {selector}")
+        component = matches[0]
+        relative = _safe_relative(check["file"], "policy file").as_posix()
+        if not component.is_directory:
+            if relative != component.target_relative.name:
+                raise InstallerError(f"wrong policy file for {selector}")
+            relative = SINGLE_FILE_KEY
+        plan = by_id.get(component.identity)
+        if not plan:
+            continue
+        decisions = _merge_decisions(plan)
+        decision = decisions.get(relative)
+        value = decision.value if decision else None
+        try:
+            text = value.data.decode("utf-8").casefold() if value and value.kind == "file" else None
+        except UnicodeDecodeError:
+            text = None
+        if (text is None or any(s.casefold() not in text for s in check.get("require", []))
+                or any(s.casefold() in text for s in check.get("forbid", []))):
+            held[component.identity] = f"policy check #{index} failed"
+        elif "reviewed_sha256" in check:
+            if any(d.value and d.value.kind == "symlink" for d in decisions.values()):
+                held[component.identity] = f"policy check #{index} cannot approve linked content"
+            elif any(d.conflict for d in decisions.values()) or (
+                plan.existing_conflicts and _preview_merge([plan])[1]
+            ):
+                held[component.identity] = f"policy check #{index} requires resolving merge conflicts"
+            else:
+                digest = _review_candidate(plan, decisions, check)
+                if digest not in check["reviewed_sha256"]:
+                    held.setdefault(component.identity, f"policy check #{index} needs review, candidate SHA-256 {digest}")
+    # Hard owner edges form groups. Conditional discovery links are not dependencies.
+    groups = []
+    for owner, dependencies in catalog.dependencies.items():
+        group = {owner, *dependencies}
+        selected = group & by_id.keys()
+        # A skill selector does not expand backwards to its installed commands.
+        # Require a full group replay before clearing an existing command hold.
+        if (group - selected) & prior_holds:
+            for identity in selected:
+                held.setdefault(identity, "include all held dependencies in the update")
+        groups.append(selected)
+    if not held:
+        return {}
+    # A target move, any destination it vacates and portable links into either
+    # layout must advance together. Other groups can still receive a release.
+    for mover in plans:
+        if not mover.previous_target:
+            continue
+        paths = {mover.previous_target, mover.target}
+        names = [b"/" + path.name.encode() for path in paths]
+        groups.append({
+            plan.component.identity for plan in plans
+            if plan.target in paths or plan.previous_target in paths or any(
+                name in value.data for snapshot in (plan.local, plan.incoming)
+                for value in snapshot.entries.values() if value.kind == "file"
+                for name in names
+            )
+        })
+    while True:
+        size = len(held)
+        for group in groups:
+            if group.intersection(held):
+                for identity in group:
+                    held.setdefault(identity, "required dependency group held")
+        if len(held) == size:
+            break
+    return held
+
+
 def install_project(
     source_root: str | Path,
     project_root: str | Path,
     selectors: Sequence[str],
     *,
     dry_run: bool = False,
+    finalize: Callable[[Path, list[_Swap], tuple[str, ...]], None] | None = None,
+    _refresh: bool = False,
+    _transfers: Sequence[str] = (),
 ) -> InstallResult:
     """Install or update selected components in a project's flat ``.agents`` tree."""
 
     catalog = scan_catalog(source_root)
-    requested = catalog.resolve(selectors, include_dependencies=False)
+    requested = [] if _refresh and not selectors else catalog.resolve(selectors, include_dependencies=False)
     selected = catalog.expand_dependencies(requested)
     project = Path(project_root).expanduser().resolve()
     if not project.is_dir():
         raise InstallerError(f"project root is not a directory: {project}")
+    if any(project.glob(".plugin-install-*")):
+        raise InstallerError("another installation or incomplete transaction needs review before retry")
 
     lock = load_lock(project)
     lock_components = lock["components"]
@@ -2347,8 +2633,21 @@ def install_project(
         for dependency in catalog.dependencies.get(component.identity, ()):
             if dependency not in requested_id_set:
                 dependency_reasons.setdefault(dependency, []).append(component.identity)
-    plans = _preflight(catalog, project, selected, lock)
-    selected_identities = tuple(component.identity for component in selected)
+    moves = _owner_moves(catalog, lock_components, _transfers)
+    plans = _preflight(catalog, project, selected, lock, moves)
+    prior_holds = {
+        identity for identity in catalog.components
+        if lock_components.get(moves.get(identity, identity), {}).get("policy_hold") is True
+    }
+    held = _policy_holds(project, catalog, plans, prior_holds)
+    withheld = [p for p in plans if p.component.identity in held]
+    plans = [p for p in plans if p.component.identity not in held]
+    holds = tuple(
+        f"{key}: {reason}, " + ("kept last installed version" if moves.get(key, key) in lock_components
+                                else "skipped installation")
+        for key, reason in held.items()
+    )
+    selected_identities = tuple(p.component.identity for p in plans)
     preview_actions = tuple(
         (
             f"plan {component.identity} -> .agents/{component.target_relative.as_posix()}"
@@ -2360,15 +2659,16 @@ def install_project(
                 else ""
             )
         )
-        for component in selected
+        for component in selected if component.identity not in held
     )
     if dry_run:
         merge_actions, merge_conflicts = _preview_merge(plans)
         return InstallResult(
             selected_identities,
             preview_actions + merge_actions,
-            merge_conflicts,
+            holds + merge_conflicts,
             True,
+            tuple(held),
         )
 
     transaction = Path(tempfile.mkdtemp(prefix=".plugin-install-", dir=project))
@@ -2384,6 +2684,25 @@ def install_project(
 
     preserve_transaction = False
     try:
+        # Stage only upstream bytes for manual review. Local policy and customizations
+        # never enter the candidate bundle or the managed lock.
+        if withheld:
+            staged = transaction / "policy"
+            staged.mkdir(mode=0o700)
+            for plan in withheld:
+                root = staged / plan.component.state_tag
+                root.mkdir()
+                for relative, value in sorted(plan.incoming.entries.items()):
+                    _write_value(root, _stage_relative(plan.component, relative), value, single_file=False)
+            digest = _tree_digest(staged)
+            destination = agents_root / UPDATE_DIRECTORY / "policy" / str(digest)
+            _assert_safe_container(agents_root, destination)
+            if _lexists(destination):
+                if _tree_digest(destination) != digest:
+                    raise OwnershipConflictError(f"modified policy review bundle: {destination}")
+            else:
+                update_stages.append((staged, destination))
+            preview_actions += (f"policy review: {destination}",)
         for index, plan in enumerate(plans):
             component = plan.component
             stage_target = prepared_targets / f"{index:04d}"
@@ -2401,6 +2720,10 @@ def install_project(
                 stage_conflict_bases,
                 existing_conflict_bases,
             )
+            if plan.reviewed_files is not None:
+                actual = _capture_component(stage_target, component.is_directory, reject_symlinks=True)
+                if {key: value.digest for key, value in actual.entries.items()} != plan.reviewed_files:
+                    raise OwnershipConflictError(f"staged files changed after policy check: {component.identity}")
             if has_updates:
                 update_stages.append((stage_updates, existing_updates))
             if has_conflict_bases:
@@ -2415,11 +2738,19 @@ def install_project(
         new_lock = json.loads(json.dumps(lock))
         new_components = new_lock["components"]
         assert isinstance(new_components, dict)
+        repository = _repository_identity(catalog.source_root)
+        for identity in held:
+            previous = moves.get(identity, identity)
+            if previous in new_components:
+                new_components[previous]["policy_hold"] = True
         for plan in plans:
+            if plan.component.identity in moves:
+                old = new_components.pop(moves[plan.component.identity])
+                conflict_base_stages.append((None, agents_root / old["base_snapshot"]))
             new_components[plan.component.identity] = _lock_entry(
                 plan.component,
                 plan.incoming,
-                catalog.source_root,
+                repository,
                 plan.conflict_records,
             )
         staged_lock = transaction / LOCK_NAME
@@ -2493,17 +2824,18 @@ def install_project(
             )
         )
 
+        if finalize:
+            finalize(transaction, swaps, tuple(held))
         actions = preview_actions + tuple(action for plan in plans for action in plan.actions)
-        conflicts = tuple(conflict for plan in plans for conflict in plan.conflicts)
+        conflicts = holds + tuple(conflict for plan in plans for conflict in plan.conflicts)
         preserve_transaction = False
-        return InstallResult(selected_identities, actions, conflicts, False)
+        return InstallResult(selected_identities, actions, conflicts, False, tuple(held))
     except BaseException as exc:
         rollback_failures = _rollback(swaps)
-        remaining_backups = (
-            sorted(path.name for path in backup_root.iterdir())
-            if backup_root.is_dir()
-            else []
-        )
+        remaining_backups = [
+            str(path.relative_to(transaction)) for root in (backup_root, transaction / "recovery-backup")
+            for path in root.glob("*")
+        ]
         if rollback_failures or remaining_backups:
             details = "; ".join(
                 [
@@ -2914,13 +3246,17 @@ def update_project(
     project_root: str | Path,
     *,
     selectors: Sequence[str] | None = None,
+    transfers: Sequence[str] = (),
     dry_run: bool = False,
+    finalize: Callable[[Path, list[_Swap], tuple[str, ...]], None] | None = None,
 ) -> InstallResult:
     """Refresh locked components, or a typed subset, through the same merge engine."""
 
     project = Path(project_root).expanduser().resolve()
     catalog = scan_catalog(source_root)
     if selectors:
+        if transfers:
+            raise SelectorError("--move requires a full update without selectors")
         resolved_selectors = list(selectors)
     else:
         lock = load_lock(project)
@@ -2929,41 +3265,64 @@ def update_project(
         if not components:
             raise InstallerError(f"no project-local plugin installs found under {project / '.agents'}")
         missing = sorted(identity for identity in components if identity not in catalog.components)
-        replacements = {
-            identity: COMPONENT_RENAMES[identity]
-            for identity in missing
-            if (
-                identity in COMPONENT_RENAMES
-                and COMPONENT_RENAMES[identity] in catalog.components
-            )
-        }
+        replacements = _owner_moves(catalog, components, transfers)
         resolved_selectors = sorted(
             {
                 *(identity for identity in components if identity in catalog.components),
-                *replacements.values(),
+                *replacements.keys(),
             }
         )
         orphan_actions = tuple(
-            (
-                f"preserved renamed predecessor {identity}; installed current replacement "
-                f"{replacements[identity]}"
-                if identity in replacements
-                else f"preserved orphaned locked component {identity}: no longer present upstream"
-            )
-            for identity in missing
+            f"preserved orphaned locked component {identity}: review removal, split or rename"
+            for identity in missing if identity not in replacements.values()
         )
-        if not resolved_selectors:
-            return InstallResult((), orphan_actions, (), dry_run)
         result = install_project(
-            source_root, project, resolved_selectors, dry_run=dry_run
+            source_root, project, resolved_selectors, dry_run=dry_run, finalize=finalize,
+            _refresh=True, _transfers=transfers,
         )
         return InstallResult(
             result.selected,
             orphan_actions + result.actions,
             result.conflicts,
             result.dry_run,
+            result.held,
         )
-    return install_project(source_root, project, resolved_selectors, dry_run=dry_run)
+    return install_project(source_root, project, resolved_selectors, dry_run=dry_run, finalize=finalize)
+
+
+def _inspect_candidate(catalog: Catalog, project: Path, args: argparse.Namespace) -> None:
+    """Local, read-only view. Reveal file contents only on an explicit file request."""
+    component = catalog.components.get(args.component)
+    if not component:
+        raise SelectorError("inspect requires one fully qualified component ID")
+    if any(project.glob(".plugin-install-*")):
+        raise InstallerError("another installation or incomplete transaction needs review before retry")
+    lock = load_lock(project)
+    moves = _owner_moves(catalog, lock["components"], args.move)
+    plan, = _preflight(catalog, project, [component], lock, moves)
+    entries = {}
+    for path, decision in sorted(_merge_decisions(plan).items()):
+        display = _stage_relative(component, path)
+        if args.file is not None and display != args.file:
+            continue
+        value = decision.value
+        item = {
+            "kind": value.kind if value else "removed",
+            "changed": value != plan.local.entries.get(path),
+            "conflict": decision.conflict,
+        }
+        if args.file is not None and value and value.kind == "file":
+            try:
+                item["merged_text"] = value.data.decode("utf-8")
+            except UnicodeDecodeError as exc:
+                raise InstallerError("inspect supports UTF-8 text only") from exc
+        entries[display] = item
+    if args.file is not None and not entries:
+        raise SelectorError("file not found in the candidate")
+    # Escape terminal control characters in untrusted paths and file text.
+    print(json.dumps({"component": component.identity, "entries": entries,
+                      "check": _policy_holds(project, catalog, [plan], set()).get(component.identity)},
+                     indent=2, ensure_ascii=True))
 
 
 def _print_catalog(catalog: Catalog) -> None:
@@ -2982,6 +3341,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     list_parser = subparsers.add_parser("list", help="List typed selectors and targets")
     list_parser.set_defaults(action="list")
+
+    inspect = subparsers.add_parser("inspect", help="Inspect a single proposed merge locally without writing")
+    inspect.add_argument("component")
+    inspect.add_argument("--file", help="Print this merged text file, which may contain private edits")
+    inspect.add_argument("--move", action="append", default=[], metavar="OLD=NEW")
+    inspect.set_defaults(action="inspect")
 
     install_parser = subparsers.add_parser("install", help="Install plugins or individual components")
     install_parser.add_argument("selectors", nargs="*")
@@ -3002,6 +3367,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         catalog = scan_catalog(args.source_root)
         if args.action == "list":
             _print_catalog(catalog)
+            return 0
+        if args.action == "inspect":
+            _inspect_candidate(catalog, Path(args.project_root).expanduser().resolve(), args)
             return 0
         selectors = list(args.selectors)
         if args.action == "install" and not selectors:
@@ -3026,7 +3394,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(action)
         for conflict in result.conflicts:
             print(f"conflict: {conflict}", file=sys.stderr)
-        return 0
+        return 2 if result.conflicts else 0
     except InstallerError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

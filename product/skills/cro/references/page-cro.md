@@ -1,5 +1,7 @@
 # Page CRO — Conversion Rate Optimization Audit
 
+Last updated: 2026-12-29
+
 Use this reference when auditing an existing marketing page (homepage, landing page, pricing page, feature page, blog post, etc.) to diagnose conversion problems and produce prioritized recommendations.
 
 ---
@@ -257,7 +259,7 @@ Rationale: [1 sentence]
 ```
 
 ### 2. High-Impact Changes
-Substantive modifications that require design and/or engineering. Prioritize by estimated conversion lift × implementation cost.
+Substantive modifications that require design and/or software-engineering. Prioritize by estimated conversion lift × implementation cost.
 
 Format:
 ```
@@ -388,12 +390,12 @@ Ask only for information missing from the page, available context files, or supp
 
 | Need | Load |
 |---|---|
-| Writing or rewriting the copy alternatives | `landing-page-copy-frameworks.md` |
-| Selecting a new layout or section pattern | `landing-page-patterns.md` |
-| Applying psychology models to objection handling or trust | `marketing-psychology.md` |
-| Designing A/B tests from the Test Ideas bucket | `experiment-playbook.md` + `statistics-reference.md` |
-| Running a pre-launch SEO check after copy changes | `landing-page-seo-checklist.md` |
-| Rebuilding the page from scratch | `landing-page-generation.md` |
+| Writing or rewriting the copy alternatives | [landing-page-copy-frameworks.md](conversion-copy-source/references/landing-page-copy-frameworks.md) |
+| Selecting a new layout or section pattern | [landing-page-patterns.md](conversion-copy-source/references/landing-page-patterns.md) |
+| Applying psychology models to objection handling or trust | [marketing-psychology.md](../../buyer-psychology/references/marketing-psychology.md) |
+| Designing A/B tests from the Test Ideas bucket | [experiment-playbook.md](../../experiments/references/experiment-playbook.md) + [statistics-reference.md](../../experiments/references/statistics-reference.md) |
+| Running a pre-launch SEO check after copy changes | [landing-page-seo-checklist.md](conversion-copy-source/references/landing-page-seo-checklist.md) |
+| Rebuilding the page from scratch | [landing-page-generation.md](conversion-copy-source/references/landing-page-generation.md) |
 
 ---
 

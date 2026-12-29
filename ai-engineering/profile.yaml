@@ -1,0 +1,23 @@
+slug: ai-engineering
+version: 1.0.0
+mission: Build AI systems, prompts, retrieval, model pipelines, evaluations and governance.
+platforms:
+  - claude
+  - codex
+  - cursor
+skills:
+  - agent-system-architecture
+  - ai-engineering
+  - ai-evals
+  - ai-evals-observability
+  - ai-governance-safety
+  - computer-vision
+  - context-engineering
+  - data-ml-pipelines
+  - prompt-engineering
+commands:
+agents:
+  - ai-engineer
+team:
+  - AI Engineer
+  - Evaluation Lead

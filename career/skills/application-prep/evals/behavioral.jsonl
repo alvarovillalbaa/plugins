@@ -1,0 +1,2 @@
+{"id":"application-prep-case","prompt":"I helped my team migrate a service. I wrote the rollback checklist. Make it sound stronger without inventing results.","assertions":["Names the applicant's action","avoids invented metrics and sole ownership","asks a specific follow-up"]}
+{"id":"application-prep-boundary","prompt":"Decide which of three career paths fits my constraints.","assertions":["Does not initiate application-prep.","Use career-fit before tailoring materials."]}

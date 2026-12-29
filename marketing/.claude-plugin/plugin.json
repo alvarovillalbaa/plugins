@@ -1,24 +1,19 @@
 {
   "name": "marketing",
-  "description": "Content, course creation, SEO, AEO, GEO, LLM discoverability, social media, images, slides, visualization, and video workflows.",
-  "version": "3.1.0",
+  "description": "Generate demand with content, distribution, discoverability, launches and campaigns.",
+  "version": "5.0.0",
   "author": {
     "name": "Agent Company"
   },
-  "homepage": "https://github.com/alvarovillalbaa/plugins",
-  "repository": "https://github.com/alvarovillalbaa/plugins",
   "license": "MIT",
   "keywords": [
+    "agent-skills",
     "marketing",
-    "content",
-    "seo",
-    "social-media",
-    "slides",
-    "video",
-    "courses",
     "aeo",
-    "geo",
-    "llm-discoverability",
-    "answer-engine-optimization"
-  ]
+    "content",
+    "content-audit",
+    "context-to-content"
+  ],
+  "homepage": "https://github.com/alvarovillalbaa/plugins",
+  "repository": "https://github.com/alvarovillalbaa/plugins"
 }

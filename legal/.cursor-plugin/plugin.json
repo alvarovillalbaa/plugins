@@ -1,0 +1,16 @@
+{
+  "name": "legal",
+  "description": "Research jurisdiction-specific questions and review agreements for decisions requiring counsel.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Agent Company"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "legal",
+    "contract-review",
+    "legal-research"
+  ],
+  "displayName": "Legal"
+}

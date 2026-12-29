@@ -3,135 +3,33 @@
   "selection_rule": "Commands are reserved for stable orchestration, lifecycle control, deterministic helpers, or a narrower outcome that is not already exposed by a same-name local skill.",
   "commands": [
     {
-      "path": "engineering/commands/browser-trace.md",
-      "capability": "engineering.browser-observability-capture",
-      "owner": "engineering/frontend-e2e",
-      "boundary": "Captures one browser trace; it does not perform a repository or change review."
-    },
-    {
-      "path": "engineering/commands/cancel-dev-loop.md",
-      "capability": "engineering.development-loop-cancel",
-      "owner": "engineering/agent-harness",
-      "boundary": "Cancels one development-loop state file; it does not alter experiment or orchestration state."
-    },
-    {
-      "path": "engineering/commands/check-agent-compat.md",
-      "capability": "engineering.agent-readiness-audit",
-      "owner": "engineering/agent-harness",
-      "boundary": "Audits readiness before autonomous work; it does not fix CI or review a code change."
-    },
-    {
-      "path": "engineering/commands/deslop.md",
-      "capability": "engineering.behavior-preserving-code-cleanup",
-      "owner": "engineering/simplify",
-      "boundary": "Removes maintainability noise without behavior changes; it does not redesign architecture."
-    },
-    {
-      "path": "engineering/commands/dev-loop.md",
-      "capability": "engineering.development-task-loop",
-      "owner": "engineering/agent-harness",
-      "boundary": "Converges on one implementation task; it is not a harness-hardening or measured-experiment loop."
-    },
-    {
-      "path": "engineering/commands/docs-pass.md",
-      "capability": "engineering.bounded-documentation-update",
-      "owner": "engineering/code-documentation",
-      "boundary": "Updates bounded technical documentation; it does not build a complete documentation site."
-    },
-    {
-      "path": "engineering/commands/docs-site.md",
-      "capability": "engineering.documentation-site-build",
-      "owner": "engineering/code-documentation",
-      "boundary": "Builds a complete documentation website; it is not a bounded docs patch."
-    },
-    {
-      "path": "engineering/commands/fix-ci.md",
-      "capability": "engineering.continuous-integration-repair",
-      "owner": "engineering/cicd",
-      "boundary": "Diagnoses and fixes failing CI; it does not perform general repository readiness or code review."
-    },
-    {
-      "path": "engineering/commands/grill-with-docs.md",
-      "capability": "engineering.documented-decision-interview",
-      "owner": "engineering/architecture",
-      "boundary": "Interviews a technical decision and aligns its documents; it is not an architecture audit."
-    },
-    {
-      "path": "engineering/commands/harness-loop.md",
-      "capability": "engineering.harness-hardening-loop",
-      "owner": "engineering/agent-harness",
-      "boundary": "Repeats repository harness improvements; it is not a general task or experiment loop."
-    },
-    {
-      "path": "engineering/commands/orchestrate.md",
-      "capability": "engineering.multi-workstream-orchestration",
-      "owner": "engineering/multi-agent",
-      "boundary": "Coordinates independent or dependency-shaped workstreams; it is not a single-agent loop."
-    },
-    {
-      "path": "engineering/commands/pr-merge.md",
-      "capability": "engineering.local-change-landing",
-      "owner": "engineering/release-landing",
-      "boundary": "Lands an approved change locally; it does not review, triage, or push by default."
-    },
-    {
-      "path": "engineering/commands/repo-review.md",
-      "capability": "engineering.repository-health-review",
-      "owner": "engineering/quality-assurance",
-      "boundary": "Audits current repository or subsystem state; it excludes change-set and architecture-only reviews."
-    },
-    {
-      "path": "engineering/commands/retro.md",
-      "capability": "engineering.delivery-retrospective",
-      "owner": "engineering/agentic-development",
-      "boundary": "Analyzes a completed engineering window; it does not inspect only current state or capture one lesson."
-    },
-    {
-      "path": "engineering/commands/review-architecture.md",
-      "capability": "engineering.architecture-review",
-      "owner": "engineering/architecture",
-      "boundary": "Produces evidence-led architecture findings; it is not an interactive decision interview."
-    },
-    {
-      "path": "engineering/commands/review-pr.md",
-      "capability": "engineering.pull-request-review",
-      "owner": "engineering/prs",
-      "boundary": "Reviews one change set; it does not audit current repository state or triage a queue."
-    },
-    {
-      "path": "engineering/commands/triage-prs.md",
-      "capability": "engineering.pull-request-queue-triage",
-      "owner": "engineering/prs",
-      "boundary": "Classifies and routes a change queue; it does not perform full review or landing by default."
-    },
-    {
-      "path": "finances/commands/investor-messaging.md",
-      "capability": "finances.investor-narrative-draft",
-      "owner": "finances/fundraising",
+      "path": "finance/commands/investor-messaging.md",
+      "capability": "finance.investor-narrative-draft",
+      "owner": "finance/fundraising",
       "boundary": "Drafts investor narrative; it does not audit materials or diagnose pipeline speed."
     },
     {
-      "path": "finances/commands/materials-audit.md",
-      "capability": "finances.fundraising-materials-audit",
-      "owner": "finances/fundraising",
+      "path": "finance/commands/materials-audit.md",
+      "capability": "finance.fundraising-materials-audit",
+      "owner": "finance/fundraising",
       "boundary": "Audits fundraising materials; it does not draft messaging or analyze the raise process."
     },
     {
-      "path": "finances/commands/model-scenarios.md",
-      "capability": "finances.forward-scenario-modeling",
-      "owner": "finances/planning",
+      "path": "finance/commands/model-scenarios.md",
+      "capability": "finance.forward-scenario-modeling",
+      "owner": "finance/planning",
       "boundary": "Builds forward-looking scenarios; it does not reconcile or mutate books of record."
     },
     {
-      "path": "finances/commands/pipeline-diagnostics.md",
-      "capability": "finances.fundraising-pipeline-diagnostics",
-      "owner": "finances/fundraising",
+      "path": "finance/commands/pipeline-diagnostics.md",
+      "capability": "finance.fundraising-pipeline-diagnostics",
+      "owner": "finance/fundraising",
       "boundary": "Analyzes fundraising funnel process; it does not audit materials or draft investor copy."
     },
     {
-      "path": "finances/commands/reconcile-books.md",
-      "capability": "finances.books-reconciliation",
-      "owner": "finances/reconciliation",
+      "path": "finance/commands/reconcile-books.md",
+      "capability": "finance.books-reconciliation",
+      "owner": "finance/reconciliation",
       "boundary": "Matches historical financial records; it does not build forecasts or commit ledger changes implicitly."
     },
     {
@@ -145,6 +43,12 @@
       "capability": "marketing.content-brief",
       "owner": "marketing/context-to-content",
       "boundary": "Creates a reusable content brief; it does not draft the finished asset."
+    },
+    {
+      "path": "marketing/commands/launch-virality.md",
+      "capability": "marketing.x-launch-campaign",
+      "owner": "marketing/virality",
+      "boundary": "Coordinates an X launch campaign; standalone channel posts and public replies belong to Marketing."
     },
     {
       "path": "marketing/commands/linkedin-engage.md",
@@ -173,7 +77,7 @@
     {
       "path": "product/commands/product-review.md",
       "capability": "product.existing-surface-review",
-      "owner": "product/critique",
+      "owner": "design/critique",
       "boundary": "Reviews an existing product artifact or experience; it does not create commitments, a new PRD, or implementation."
     },
     {
@@ -197,7 +101,7 @@
     {
       "path": "sales/commands/account-brief.md",
       "capability": "sales.account-research-brief",
-      "owner": "productivity/prospect",
+      "owner": "sales/prospect",
       "boundary": "Produces one sales-ready account brief; it does not draft outreach or run broad research."
     },
     {
@@ -213,16 +117,82 @@
       "boundary": "Designs one customer or revenue growth experiment; marketing-content experiments belong to Marketing."
     },
     {
-      "path": "sales/commands/launch-virality.md",
-      "capability": "sales.x-launch-campaign",
-      "owner": "sales/virality",
-      "boundary": "Coordinates an X launch campaign; standalone channel posts and public replies belong to Marketing."
-    },
-    {
       "path": "sales/commands/meet-with-clients.md",
       "capability": "sales.customer-meeting-lifecycle",
       "owner": "sales/technical-sales",
       "boundary": "Prepares and follows through on a sales or customer meeting; general internal meetings belong to Productivity."
+    },
+    {
+      "path": "software-engineering/commands/browser-trace.md",
+      "capability": "software-engineering.browser-observability-capture",
+      "owner": "software-engineering/frontend-e2e",
+      "boundary": "Captures one browser trace; it does not perform a repository or change review."
+    },
+    {
+      "path": "software-engineering/commands/deslop.md",
+      "capability": "software-engineering.behavior-preserving-code-cleanup",
+      "owner": "software-engineering/simplify",
+      "boundary": "Removes maintainability noise without behavior changes; it does not redesign architecture."
+    },
+    {
+      "path": "software-engineering/commands/docs-pass.md",
+      "capability": "software-engineering.bounded-documentation-update",
+      "owner": "software-engineering/code-documentation",
+      "boundary": "Updates bounded technical documentation; it does not build a complete documentation site."
+    },
+    {
+      "path": "software-engineering/commands/docs-site.md",
+      "capability": "software-engineering.documentation-site-build",
+      "owner": "software-engineering/code-documentation",
+      "boundary": "Builds a complete documentation website; it is not a bounded docs patch."
+    },
+    {
+      "path": "software-engineering/commands/fix-ci.md",
+      "capability": "software-engineering.continuous-integration-repair",
+      "owner": "software-engineering/cicd",
+      "boundary": "Diagnoses and fixes failing CI; it does not perform general repository readiness or code review."
+    },
+    {
+      "path": "software-engineering/commands/grill-with-docs.md",
+      "capability": "software-engineering.documented-decision-interview",
+      "owner": "software-engineering/architecture",
+      "boundary": "Interviews a technical decision and aligns its documents; it is not an architecture audit."
+    },
+    {
+      "path": "software-engineering/commands/pr-merge.md",
+      "capability": "software-engineering.local-change-landing",
+      "owner": "software-engineering/release-landing",
+      "boundary": "Lands an approved change locally; it does not review, triage, or push by default."
+    },
+    {
+      "path": "software-engineering/commands/repo-review.md",
+      "capability": "software-engineering.repository-health-review",
+      "owner": "software-engineering/quality-assurance",
+      "boundary": "Audits current repository or subsystem state; it excludes change-set and architecture-only reviews."
+    },
+    {
+      "path": "software-engineering/commands/retro.md",
+      "capability": "software-engineering.delivery-retrospective",
+      "owner": "software-engineering/agentic-development",
+      "boundary": "Analyzes a completed engineering window; it does not inspect only current state or capture one lesson."
+    },
+    {
+      "path": "software-engineering/commands/review-architecture.md",
+      "capability": "software-engineering.architecture-review",
+      "owner": "software-engineering/architecture",
+      "boundary": "Produces evidence-led architecture findings; it is not an interactive decision interview."
+    },
+    {
+      "path": "software-engineering/commands/review-pr.md",
+      "capability": "software-engineering.pull-request-review",
+      "owner": "software-engineering/prs",
+      "boundary": "Reviews one change set; it does not audit current repository state or triage a queue."
+    },
+    {
+      "path": "software-engineering/commands/triage-prs.md",
+      "capability": "software-engineering.pull-request-queue-triage",
+      "owner": "software-engineering/prs",
+      "boundary": "Classifies and routes a change queue; it does not perform full review or landing by default."
     },
     {
       "path": "system/commands/ar-loop.md",
@@ -249,10 +219,34 @@
       "boundary": "Reports experiment state without mutation; it does not run, resume, or clean up the experiment."
     },
     {
+      "path": "system/commands/cancel-dev-loop.md",
+      "capability": "system.development-loop-cancel",
+      "owner": "system/agent-harness",
+      "boundary": "Cancels one development-loop state file; it does not alter experiment or orchestration state."
+    },
+    {
+      "path": "system/commands/check-agent-compat.md",
+      "capability": "system.agent-readiness-audit",
+      "owner": "system/agent-harness",
+      "boundary": "Audits readiness before autonomous work; it does not fix CI or review a code change."
+    },
+    {
       "path": "system/commands/compile-raw.md",
       "capability": "system.raw-knowledge-queue-compile",
       "owner": "system/brain",
       "boundary": "Compiles a queued raw corpus; it does not capture a new source."
+    },
+    {
+      "path": "system/commands/dev-loop.md",
+      "capability": "system.development-task-loop",
+      "owner": "system/agent-harness",
+      "boundary": "Converges on one implementation task; it is not a harness-hardening or measured-experiment loop."
+    },
+    {
+      "path": "system/commands/harness-loop.md",
+      "capability": "system.harness-hardening-loop",
+      "owner": "system/agent-harness",
+      "boundary": "Repeats repository harness improvements; it is not a general task or experiment loop."
     },
     {
       "path": "system/commands/ingest.md",
@@ -265,6 +259,12 @@
       "capability": "system.repository-lesson-capture",
       "owner": "system/learning",
       "boundary": "Captures reusable repository lessons; it is not broad memory review or one exact memory write."
+    },
+    {
+      "path": "system/commands/orchestrate.md",
+      "capability": "system.multi-workstream-orchestration",
+      "owner": "system/multi-agent",
+      "boundary": "Coordinates independent or dependency-shaped workstreams; it is not a single-agent loop."
     },
     {
       "path": "system/commands/si-extract.md",
@@ -295,43 +295,6 @@
       "capability": "system.memory-health-snapshot",
       "owner": "system/memory",
       "boundary": "Summarizes memory-store health; it does not perform candidate-level analysis or mutate records."
-    }
-  ],
-  "retired": [
-    {
-      "path": "marketing/commands/slides.md",
-      "replacement": "marketing/slides",
-      "reason": "The same-name local skill owns the public invocation and shadowed this command."
-    },
-    {
-      "path": "marketing/commands/video.md",
-      "replacement": "marketing/video",
-      "reason": "The same-name local skill owns the public invocation and shadowed this command."
-    },
-    {
-      "path": "productivity/commands/content-audit.md",
-      "replacement": "productivity/content-audit",
-      "reason": "The same-name local skill owns the public invocation and shadowed this command."
-    },
-    {
-      "path": "productivity/commands/documentation-drift.md",
-      "replacement": "productivity/documentation-drift",
-      "reason": "The same-name local skill owns the public invocation and shadowed this command."
-    },
-    {
-      "path": "productivity/commands/research.md",
-      "replacement": "productivity/research",
-      "reason": "The same-name local skill owns the public invocation and shadowed this command."
-    },
-    {
-      "path": "sales/commands/outreach.md",
-      "replacement": "sales/outreach",
-      "reason": "The same-name local router skill already owns outreach and its child workflow selection."
-    },
-    {
-      "path": "system/commands/update-memories.md",
-      "replacement": "system/si-review, system/si-promote, system/si-remember, or system/learning-sync",
-      "reason": "The convenience alias duplicated four narrower workflows and obscured their separate read and write authorization boundaries."
     }
   ]
 }

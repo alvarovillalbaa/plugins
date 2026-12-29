@@ -17,13 +17,26 @@ description: Router for product strategy, discovery, PRDs, experiments, and user
 
 | Request | Use |
 | --- | --- |
-| strategy requests | [`strategy`](../strategy/SKILL.md) |
-| discovery requests | [`discovery`](../discovery/SKILL.md) |
-| prds requests | [`prds`](../prds/SKILL.md) |
-| experiments requests | [`experiments`](../experiments/SKILL.md) |
-| user stories requests | [`user-stories`](../user-stories/SKILL.md) |
+| Decide where to invest limited product capacity | [`strategy`](../strategy/SKILL.md) |
+| Validate a need or investigate a new invention | [`discovery`](../discovery/SKILL.md) |
+| Specify an outcome, scope and acceptance criteria | [`prds`](../prds/SKILL.md) |
+| Test a risky assumption against a baseline | [`experiments`](../experiments/SKILL.md) |
+| Break an approved outcome into testable slices | [`user-stories`](../user-stories/SKILL.md) |
+
+## Project management
+
+- For one small change, confirm its owner and acceptance check. For larger
+  work, map deliverables to owners, prerequisites, milestones, capacity,
+  decision dates and evidence. Mark critical dependencies and uncertain dates.
+- Link parallel work to the same approved specification and version. On a
+  change, identify affected milestones, stale acceptance evidence and trade-offs.
+  Keep approved scope intact until the owner accepts the revision.
+- Report delivered, verified and blocked items separately. Link acceptance
+  evidence, residual risk and the next decision. Name who owns the handoff.
 
 ## Chain Rules
+
+- `design`
 
 Chain to these skills when the task crosses this skill's boundary:
 

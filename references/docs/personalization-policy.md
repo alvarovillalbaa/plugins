@@ -28,7 +28,9 @@ targets for `auto-improve`.
 - `.company/**`
 - `.user/**`
 - rendered files in `.generated/**`
-- private credentials, customer data, internal process details, and local paths
+- `.agents/personalization*.local.json` for approved, non-sensitive preferences
+
+Keep credentials, customer data and invocation-only values out of all these files.
 
 ## Rendering Contract
 
@@ -61,8 +63,10 @@ to `personalize`. It never edits a canonical plugin source checkout.
 
 ## Continuous Personalization
 
-When an agent learns a stable user or company preference, it may update the
-local project store only, with consent:
+After scope-specific opt-in, an agent may store explicit, low-risk corrections
+in the corresponding local store. Propose inferred preferences and behavior
+changes for human review with before/after checks. See
+[managed updates](managed-updates.md) for transfer and recovery.
 
 ```bash
 /path/to/plugins/scripts/plugins configure \
@@ -84,6 +88,7 @@ when resolving or running the component:
   --set content.topic="Agent workflows"
 ```
 
-Resolution order is invocation, session, project, then declared default.
+Mandatory restrictions always apply. Preference order is invocation, session,
+project, user, organization and upstream default.
 Required unresolved values fail closed in non-interactive flows. Sensitive
 values are always ephemeral.

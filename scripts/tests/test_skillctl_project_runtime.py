@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -267,6 +268,12 @@ class SkillctlProjectRuntimeTests(unittest.TestCase):
         installed_installation = (
             agents / "runtime-support" / "INSTALLATION.md"
         ).read_text(encoding="utf-8")
+        for guide in (agents / "runtime-support").glob("*.md"):
+            for link in re.findall(r"\]\(([^)#]+)", guide.read_text(encoding="utf-8")):
+                if "://" not in link:
+                    self.assertTrue((guide.parent / link).is_file(), (guide.name, link))
+        self.assertIn("](managed-updates.md)", installed_installation)
+        self.assertIn("/blob/main/references/docs/owner-migration.md)", installed_installation)
         self.assertIn(
             "python3 .agents/runtime-support/install-external-skills.py",
             installed_installation,

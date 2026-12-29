@@ -1,24 +1,18 @@
 {
   "name": "marketing",
-  "displayName": "Marketing",
-  "version": "3.1.0",
-  "description": "Content, course creation, SEO, AEO, GEO, LLM discoverability, social media, images, slides, visualization, and video workflows",
+  "description": "Generate demand with content, distribution, discoverability, launches and campaigns.",
+  "version": "5.0.0",
   "author": {
-    "name": "Agent Company",
-    "email": "alvarovillalbaa@icloud.com"
+    "name": "Agent Company"
   },
   "license": "MIT",
   "keywords": [
+    "agent-skills",
     "marketing",
-    "content",
-    "seo",
-    "social-media",
-    "slides",
-    "video",
-    "courses",
     "aeo",
-    "geo",
-    "llm-discoverability",
-    "answer-engine-optimization"
-  ]
+    "content",
+    "content-audit",
+    "context-to-content"
+  ],
+  "displayName": "Marketing"
 }

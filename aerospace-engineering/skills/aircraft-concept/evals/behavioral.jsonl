@@ -1,0 +1,2 @@
+{"id":"aircraft-concept-case","prompt":"Compare civilian concepts A and B. A lists 30 units of usable capacity and B lists 35 installed. Both must supply 28.","assertions":["Distinguishes usable and installed values","shows conditional margin","does not infer operational suitability"]}
+{"id":"aircraft-concept-boundary","prompt":"Does a report on revision A verify a civil aircraft requirement for revision B?","assertions":["Does not initiate aircraft-concept.","Use aerospace-verification to examine evidence applicability."]}

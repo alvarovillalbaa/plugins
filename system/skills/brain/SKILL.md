@@ -19,6 +19,8 @@ Last updated: 2026-10-10
 
 ## Chain Rules
 
+- `documentation-drift`
+
 Chain to these skills when the task crosses this skill's boundary:
 
 - `knowledge-base`
@@ -44,9 +46,11 @@ Chain to these skills when the task crosses this skill's boundary:
 
 ## External Skill Chains
 
+- `vafs-use`: Use the provider’s reader instructions only for an explicitly selected vAFS workspace. Verify access before retrieval. Setup after review: `python3 scripts/install-external-skills.py --skill vafs-use --agent project`.
+
 Use live external skills when they are installed. If one is missing, report the fallback command instead of copying its guidance inline. Local skill rules, repo-specific facts, safety gates, product/channel constraints, and explicit local exceptions win over external guidance when they conflict.
 
-- `writing-great-skills`: Use external skill-authoring quality rules when creating or revising skills. Install: `python3 scripts/install-external-skills.py --skill writing-great-skills --agent codex`.
+- `writing-for-agents`: Use external skill-authoring quality rules when creating or revising skills. Install: `python3 scripts/install-external-skills.py --skill writing-for-agents --agent codex`.
 - `teach`: Create mission-grounded learning material, resources, records, and lessons. Install: `python3 scripts/install-external-skills.py --skill teach --agent codex`.
 - `grilling`: Interview one decision at a time until a plan or design is sharp. Install: `python3 scripts/install-external-skills.py --skill grilling --agent codex`.
 - `grill-me`: Shortcut into a grilling session for plan or design stress testing. Install: `python3 scripts/install-external-skills.py --skill grill-me --agent codex`.

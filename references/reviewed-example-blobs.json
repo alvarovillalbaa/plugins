@@ -1,0 +1,93 @@
+{
+  "scripts/tests/test_skillctl_project_runtime.py": [
+    "58028b9c6c86c19c51de8b0120e2e267c27f55b5c8320eed96bcd1f6617cc8da",
+    "622715e3d57946f2f6550d1a3232e5be7fabe9ff05ebd703751cfb19fd2656ae"
+  ],
+  "skills/apis/references/api-antipatterns.md": [
+    "19a60862e7cabc4da3c678b468e3bbde97e5fd643cdd8a04acbf942cf39f47cd"
+  ],
+  "skills/apis/references/api-design-patterns.md": [
+    "b474416e963f7538af0d60d28f570e20b5bbb4bf546c1ae5627c2b8c9132d845"
+  ],
+  "skills/apis/references/backend-security-node.md": [
+    "4d97acda20b8f5bb677a1d69ce912cc2508c827a25fe6b2fda95800d4415c123"
+  ],
+  "skills/apis/references/rest-design-rules.md": [
+    "0d9182bbc8a8c57281895e95be90246907d01005b47d83fb47900f2fd653e1af"
+  ],
+  "skills/aws-ops/references/aws-databases-guide.md": [
+    "6ed9dbf01409da894092107c4465cf081c8c51caf5a3837bc2428ca483c507e9"
+  ],
+  "skills/databases/references/database-optimization.md": [
+    "6603c50b79cdfe63f5f9a87ab9753c5b9efb954495bd5aa71ba57828c735d186"
+  ],
+  "skills/frontend-e2e/references/e2e-testing.md": [
+    "b9b731c88e0bce4a2dc35f2f97b7c37e83104c075cd8f5f81b267a0632c855ae"
+  ],
+  "skills/frontend-e2e/references/typescript-e2e/api/examples.md": [
+    "b16c97eb9635399125161b944797996927aa24ef0b7d24b879b12d331baa1dec"
+  ],
+  "skills/frontend-e2e/references/typescript-e2e/api/mocking.md": [
+    "0ae1cd016ee6d5b0b89c815d0f2251a6e9118eb010ce0687d41c8311f94b3681"
+  ],
+  "skills/frontend-e2e/references/typescript-e2e/api/rules.md": [
+    "f86d2f2036d569555310ea476299e3badb1f3c2b900c0e53285cc9906f20f2c2"
+  ],
+  "skills/frontend-e2e/references/typescript-e2e/common/examples.md": [
+    "0e4edcf5084e3992a32295932f636091cd3ef983c315226eec1e42210d231e85"
+  ],
+  "skills/frontend-e2e/references/typescript-e2e/common/test-case-creation-guide.md": [
+    "b4c97c9a3b74e39bd0d7da235e8fe74692b227b233d135bda7bd630f31e99327"
+  ],
+  "skills/frontend-e2e/references/typescript-e2e/postgres/examples.md": [
+    "5d326284314ba9bcfd90fd59f8d03e6041aa852bf5a1c95452cfb0c31a407922"
+  ],
+  "skills/frontend-e2e/scripts/e2e_test_scaffolder.py": [
+    "d20b6de521ae73803b062a80d98c582ec6d0f735b69ba52c28d1f22d7910b6b1"
+  ],
+  "skills/performance/references/next-best-practices/route-handlers.md": [
+    "976a17de8024b3a65063350ae0fb6b9b617293f06358305800c858f58b015680"
+  ],
+  "skills/performance/references/next-best-practices/scripts.md": [
+    "fff3bc7530d5af472e2825fde69a26218c9e58acba74d60913f403baab4628a3"
+  ],
+  "skills/performance/references/performance-testing-source/references/performance-testing.md": [
+    "8ba93c666af382e91c8ee1bd4ccc02e213c3c3b986b1b88f53321214bd2d6955"
+  ],
+  "skills/reporting/references/owasp-top-10-checklist.md": [
+    "25dd67fee6ed15f4a0eaaf7c063963634f5b2fbe705dd3eb7446cb92e2f14e4b",
+    "d59184e830c7cc7d04ecfc6be4f415bee50ae206853841fc66999b9b4164976c"
+  ],
+  "skills/security/references/compliance-requirements.md": [
+    "2b12419c1a9e7a549f352b06454427d232320a2681dcfd14bddcd64ea290d791"
+  ],
+  "skills/security/references/cryptography-implementation.md": [
+    "f9389c5d8cfb4fe80b1a2c1cedc5d9daa5da89c2ccf1dfe85b74e300f6f61657"
+  ],
+  "skills/security/references/security-architecture-patterns.md": [
+    "58afe30843a9363f20dc7908b456b37e2027504336dc627d2ab952789c34f32b"
+  ],
+  "skills/security/references/security-best-practices/cloud-infrastructure-security.md": [
+    "763b0ecb5e666a62dbe13ab633cb13ad8516ac5d6891a36521b4cb116ca199b2"
+  ],
+  "skills/security/references/security-best-practices/general-web-application-security.md": [
+    "395024a659af619d143340f3bbcacee1614ffe4c56d02689ac772f69003bc982"
+  ],
+  "skills/security/references/security-standards.md": [
+    "1e3f8dbe0459f992e01d9980c8052302d0b7645e3c9e2c813d44256029c8df5f"
+  ],
+  "skills/security/references/security-testing.md": [
+    "af57f9376fdbac23dd8796b1036362c764d0bf0daf3237bfeb906e5c5fe784f7",
+    "d5868b172119b88cd6ba340b32d17a5d58ca926e8fc984c21ecce8afa728dda2"
+  ],
+  "skills/security/scripts/secret_scanner.py": [
+    "cf8550a30b109ea624ac0b95282d915df386d53c69ac552d507a923e7a0232fd"
+  ],
+  "skills/testing/references/integration-testing.md": [
+    "1dcc0bc206f658d2d07b66b3c9793b50ee2e0e3c27c1a21ff65c2b98cb5b7df4",
+    "64052dd6254f564a96a732a7edd5dd88b9a53a049a2ad04aa582be74310285e3"
+  ],
+  "skills/testing/references/test-automation-patterns.md": [
+    "487e0a3aedeac9e78e6b2300d8cfeac8df83507b549b39c4ad9bc09385d90115"
+  ]
+}

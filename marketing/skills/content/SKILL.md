@@ -7,6 +7,8 @@ description: Router for content creation, course design, adaptation, syndication
 
 ## Children
 
+- [`content-audit`](../content-audit/SKILL.md)
+
 - [`humanizing`](../humanizing/SKILL.md) - Humanizing work.
 - [`repurposing`](../repurposing/SKILL.md) - Repurposing work.
 - [`syndication`](../syndication/SKILL.md) - Syndication work.

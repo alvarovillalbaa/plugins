@@ -1,6 +1,6 @@
 ---
 name: growth
-description: Route revenue operations while directly owning customer growth, retention, expansion, churn-risk review, lifecycle nudges, and growth experiments.
+description: Evaluate commercial expansion, renewal terms and revenue experiments using verified account outcomes. Route adoption and churn diagnosis to Customer Success.
 ---
 
 # Growth Router
@@ -14,7 +14,9 @@ description: Route revenue operations while directly owning customer growth, ret
 | Request | Use |
 | --- | --- |
 | revenue ops requests | [`revenue-ops`](../revenue-ops/SKILL.md) |
-| Customer growth, retention, expansion, churn risk, lifecycle nudges, or customer-success GTM | Handle directly with this skill using `references/customer-growth-playbook.md` |
+| Expansion and renewal opportunities | Use `references/customer-growth-playbook.md` after confirming delivered value and the customer's commercial intent. |
+| Unmet commitments, adoption, or churn risk | [Customer health](../../../customer-success/skills/customer-health/SKILL.md) owns the diagnosis and recovery plan. Do not treat risk as a sales signal. |
+| New account handoff and first value | [Onboarding](../../../customer-success/skills/customer-onboarding/SKILL.md) owns milestones. |
 
 ## Chain Rules
 
@@ -28,6 +30,8 @@ Chain to these skills when the task crosses this skill's boundary:
 - `outreach`
 - `prospect`
 - `research`
+- `customer-health`
+- `customer-onboarding`
 
 ## Operating Rules
 

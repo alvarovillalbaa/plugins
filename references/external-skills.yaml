@@ -1,139 +1,140 @@
-# Live external skill registry. Entries intentionally track the configured ref,
-# usually main, instead of pinned commits. Reference-only sources live in
-# references/external-sources.yaml.
+# Full commit pins. Review provider, license and skill before approving setup.
+# Reading a citation never installs a skill. See external-sources.yaml.
 skills:
   use-afs:
+    provenance: owner-maintained
+    condition: afs-work
     owner: alvarovillalbaa
     repo: https://github.com/alvarovillalbaa/afs.git
-    ref: main
+    ref: c321afb00f6730b60ff8c6ea2648bfd88526b238
     path: skills/use-afs
     install_name: use-afs
-    homepage: https://github.com/alvarovillalbaa/afs/tree/main/skills/use-afs
+    homepage: https://github.com/alvarovillalbaa/afs/tree/c321afb00f6730b60ff8c6ea2648bfd88526b238/skills/use-afs
     domain: filesystem-standard
   clous-a2a-integration:
     owner: clous-ai
     repo: https://github.com/clous-ai/plugins.git
-    ref: main
+    ref: 29bc32d239c2a261149af5998a584dd89f646da2
     path: clous-development/skills/a2a-integration
     install_name: clous-a2a-integration
-    homepage: https://github.com/clous-ai/plugins/tree/main/clous-development/skills/a2a-integration
+    homepage: https://github.com/clous-ai/plugins/tree/29bc32d239c2a261149af5998a584dd89f646da2/clous-development/skills/a2a-integration
     domain: clous-integration
   clous-api-integration:
     owner: clous-ai
     repo: https://github.com/clous-ai/plugins.git
-    ref: main
+    ref: 29bc32d239c2a261149af5998a584dd89f646da2
     path: clous-development/skills/api-integration
     install_name: clous-api-integration
-    homepage: https://github.com/clous-ai/plugins/tree/main/clous-development/skills/api-integration
+    homepage: https://github.com/clous-ai/plugins/tree/29bc32d239c2a261149af5998a584dd89f646da2/clous-development/skills/api-integration
     domain: clous-integration
   clous-cli-integration:
     owner: clous-ai
     repo: https://github.com/clous-ai/plugins.git
-    ref: main
+    ref: 29bc32d239c2a261149af5998a584dd89f646da2
     path: clous-development/skills/cli-integration
     install_name: clous-cli-integration
-    homepage: https://github.com/clous-ai/plugins/tree/main/clous-development/skills/cli-integration
+    homepage: https://github.com/clous-ai/plugins/tree/29bc32d239c2a261149af5998a584dd89f646da2/clous-development/skills/cli-integration
     domain: clous-integration
   clous-oauth-integration:
     owner: clous-ai
     repo: https://github.com/clous-ai/plugins.git
-    ref: main
+    ref: 29bc32d239c2a261149af5998a584dd89f646da2
     path: clous-development/skills/oauth-integration
     install_name: clous-oauth-integration
-    homepage: https://github.com/clous-ai/plugins/tree/main/clous-development/skills/oauth-integration
+    homepage: https://github.com/clous-ai/plugins/tree/29bc32d239c2a261149af5998a584dd89f646da2/clous-development/skills/oauth-integration
     domain: clous-integration
   clous-remote-mcp-integration:
     owner: clous-ai
     repo: https://github.com/clous-ai/plugins.git
-    ref: main
+    ref: 29bc32d239c2a261149af5998a584dd89f646da2
     path: clous-development/skills/remote-mcp-integration
     install_name: clous-remote-mcp-integration
-    homepage: https://github.com/clous-ai/plugins/tree/main/clous-development/skills/remote-mcp-integration
+    homepage: https://github.com/clous-ai/plugins/tree/29bc32d239c2a261149af5998a584dd89f646da2/clous-development/skills/remote-mcp-integration
     domain: clous-integration
   clous-sdk-release:
     owner: clous-ai
     repo: https://github.com/clous-ai/plugins.git
-    ref: main
+    ref: 29bc32d239c2a261149af5998a584dd89f646da2
     path: clous-development/skills/sdk-release
     install_name: clous-sdk-release
-    homepage: https://github.com/clous-ai/plugins/tree/main/clous-development/skills/sdk-release
+    homepage: https://github.com/clous-ai/plugins/tree/29bc32d239c2a261149af5998a584dd89f646da2/clous-development/skills/sdk-release
     domain: clous-integration
   clous-webhook-integration:
     owner: clous-ai
     repo: https://github.com/clous-ai/plugins.git
-    ref: main
+    ref: 29bc32d239c2a261149af5998a584dd89f646da2
     path: clous-development/skills/webhook-integration
     install_name: clous-webhook-integration
-    homepage: https://github.com/clous-ai/plugins/tree/main/clous-development/skills/webhook-integration
+    homepage: https://github.com/clous-ai/plugins/tree/29bc32d239c2a261149af5998a584dd89f646da2/clous-development/skills/webhook-integration
     domain: clous-integration
   clous-agent-runs:
     owner: clous-ai
     repo: https://github.com/clous-ai/plugins.git
-    ref: main
+    ref: 29bc32d239c2a261149af5998a584dd89f646da2
     path: clous-use/skills/agent-runs
     install_name: clous-agent-runs
-    homepage: https://github.com/clous-ai/plugins/tree/main/clous-use/skills/agent-runs
+    homepage: https://github.com/clous-ai/plugins/tree/29bc32d239c2a261149af5998a584dd89f646da2/clous-use/skills/agent-runs
     domain: clous-use
   clous-api-use:
     owner: clous-ai
     repo: https://github.com/clous-ai/plugins.git
-    ref: main
+    ref: 29bc32d239c2a261149af5998a584dd89f646da2
     path: clous-use/skills/api-use
     install_name: clous-api-use
-    homepage: https://github.com/clous-ai/plugins/tree/main/clous-use/skills/api-use
+    homepage: https://github.com/clous-ai/plugins/tree/29bc32d239c2a261149af5998a584dd89f646da2/clous-use/skills/api-use
     domain: clous-use
   clous-cli-use:
     owner: clous-ai
     repo: https://github.com/clous-ai/plugins.git
-    ref: main
+    ref: 29bc32d239c2a261149af5998a584dd89f646da2
     path: clous-use/skills/cli-use
     install_name: clous-cli-use
-    homepage: https://github.com/clous-ai/plugins/tree/main/clous-use/skills/cli-use
+    homepage: https://github.com/clous-ai/plugins/tree/29bc32d239c2a261149af5998a584dd89f646da2/clous-use/skills/cli-use
     domain: clous-use
   clous-knowledge-retrieval:
     owner: clous-ai
     repo: https://github.com/clous-ai/plugins.git
-    ref: main
+    ref: 29bc32d239c2a261149af5998a584dd89f646da2
     path: clous-use/skills/knowledge-retrieval
     install_name: clous-knowledge-retrieval
-    homepage: https://github.com/clous-ai/plugins/tree/main/clous-use/skills/knowledge-retrieval
+    homepage: https://github.com/clous-ai/plugins/tree/29bc32d239c2a261149af5998a584dd89f646da2/clous-use/skills/knowledge-retrieval
     domain: clous-use
   clous-mcp-use:
     owner: clous-ai
     repo: https://github.com/clous-ai/plugins.git
-    ref: main
+    ref: 29bc32d239c2a261149af5998a584dd89f646da2
     path: clous-use/skills/mcp-use
     install_name: clous-mcp-use
-    homepage: https://github.com/clous-ai/plugins/tree/main/clous-use/skills/mcp-use
+    homepage: https://github.com/clous-ai/plugins/tree/29bc32d239c2a261149af5998a584dd89f646da2/clous-use/skills/mcp-use
     domain: clous-use
   clous-object-management:
     owner: clous-ai
     repo: https://github.com/clous-ai/plugins.git
-    ref: main
+    ref: 29bc32d239c2a261149af5998a584dd89f646da2
     path: clous-use/skills/object-management
     install_name: clous-object-management
-    homepage: https://github.com/clous-ai/plugins/tree/main/clous-use/skills/object-management
+    homepage: https://github.com/clous-ai/plugins/tree/29bc32d239c2a261149af5998a584dd89f646da2/clous-use/skills/object-management
     domain: clous-use
   clous-platform-operation:
     owner: clous-ai
     repo: https://github.com/clous-ai/plugins.git
-    ref: main
+    ref: 29bc32d239c2a261149af5998a584dd89f646da2
     path: clous-use/skills/platform-operation
     install_name: clous-platform-operation
-    homepage: https://github.com/clous-ai/plugins/tree/main/clous-use/skills/platform-operation
+    homepage: https://github.com/clous-ai/plugins/tree/29bc32d239c2a261149af5998a584dd89f646da2/clous-use/skills/platform-operation
     domain: clous-use
   clous-webhook-operations:
     owner: clous-ai
     repo: https://github.com/clous-ai/plugins.git
-    ref: main
+    ref: 29bc32d239c2a261149af5998a584dd89f646da2
     path: clous-use/skills/webhook-operations
     install_name: clous-webhook-operations
-    homepage: https://github.com/clous-ai/plugins/tree/main/clous-use/skills/webhook-operations
+    homepage: https://github.com/clous-ai/plugins/tree/29bc32d239c2a261149af5998a584dd89f646da2/clous-use/skills/webhook-operations
     domain: clous-use
   codex-loop:
     owner: aronprins
     repo: https://github.com/aronprins/codex-loop.git
-    ref: main
+    ref: 823c4c75dede036278ac6de71b138a3d2a799a64
     path: .
     install_name: codex-loop
     homepage: https://github.com/aronprins/codex-loop
@@ -141,7 +142,7 @@ skills:
   claude-loop:
     owner: aronprins
     repo: https://github.com/aronprins/claude-loop.git
-    ref: main
+    ref: ce73939cbc81e14d0f10e96487b207c03bfad746
     path: .
     install_name: claude-loop
     homepage: https://github.com/aronprins/claude-loop
@@ -149,26 +150,26 @@ skills:
   ralph:
     owner: snarktank
     repo: https://github.com/snarktank/ralph.git
-    ref: main
+    ref: 6c53cb0b831ebe8739c6a003e22af14902d8b0b5
     path: skills/ralph
     install_name: ralph
-    homepage: https://github.com/snarktank/ralph/tree/main/skills/ralph
+    homepage: https://github.com/snarktank/ralph/tree/6c53cb0b831ebe8739c6a003e22af14902d8b0b5/skills/ralph
     domain: agentic-execution
   ralph-prd:
     owner: snarktank
     repo: https://github.com/snarktank/ralph.git
-    ref: main
+    ref: 6c53cb0b831ebe8739c6a003e22af14902d8b0b5
     path: skills/prd
     install_name: ralph-prd
-    homepage: https://github.com/snarktank/ralph/tree/main/skills/prd
+    homepage: https://github.com/snarktank/ralph/tree/6c53cb0b831ebe8739c6a003e22af14902d8b0b5/skills/prd
     domain: product-specification
   unslop:
     owner: cursor
     repo: https://github.com/cursor/plugins.git
-    ref: main
+    ref: 21a2ea88a5d73022a8f8079f6a710399e343113b
     path: pstack/skills/unslop
     install_name: unslop
-    homepage: https://github.com/cursor/plugins/tree/main/pstack/skills/unslop
+    homepage: https://github.com/cursor/plugins/tree/21a2ea88a5d73022a8f8079f6a710399e343113b/pstack/skills/unslop
     domain: writing-prose
   deslop:
     owner: cursor
@@ -181,7 +182,7 @@ skills:
   stop-slop:
     owner: hardikpandya
     repo: https://github.com/hardikpandya/stop-slop.git
-    ref: main
+    ref: 8da1f030185bdfe8471220585162991eaeb970e9
     path: .
     install_name: stop-slop
     homepage: https://github.com/hardikpandya/stop-slop
@@ -189,18 +190,18 @@ skills:
   hallmark:
     owner: nutlope
     repo: https://github.com/nutlope/hallmark.git
-    ref: main
+    ref: 04977e15f3dfd6ee4b74c887dac3eb52665d6c92
     path: skills/hallmark
     install_name: hallmark
-    homepage: https://github.com/nutlope/hallmark/tree/main/skills/hallmark
+    homepage: https://github.com/nutlope/hallmark/tree/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills/hallmark
     domain: ui-design
   no-mistakes:
     owner: kunchenguid
     repo: https://github.com/kunchenguid/no-mistakes.git
-    ref: main
+    ref: e3df839d43b04122fcdddf32748158ec818e5e3c
     path: skills/no-mistakes
     install_name: no-mistakes
-    homepage: https://github.com/kunchenguid/no-mistakes/tree/main/skills/no-mistakes
+    homepage: https://github.com/kunchenguid/no-mistakes/tree/e3df839d43b04122fcdddf32748158ec818e5e3c/skills/no-mistakes
     domain: quality-gate
   thermo-nuclear-code-quality-review:
     owner: cursor
@@ -213,416 +214,331 @@ skills:
   improve:
     owner: shadcn
     repo: https://github.com/shadcn/improve.git
-    ref: main
+    ref: cac56e1ebd3c279aa9153616cfeac7b174ab90f9
     path: skills/improve
     install_name: improve
-    homepage: https://github.com/shadcn/improve/tree/main/skills/improve
+    homepage: https://github.com/shadcn/improve/tree/cac56e1ebd3c279aa9153616cfeac7b174ab90f9/skills/improve
     domain: codebase-advisor
-  writing-great-skills:
+  writing-for-agents:
     owner: mattpocock
     repo: https://github.com/mattpocock/skills.git
-    ref: main
-    path: skills/productivity/writing-great-skills
-    install_name: writing-great-skills
-    homepage: https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-great-skills
+    ref: 558baad362af1352fb24c7998d758ba15ed8d581
+    path: skills/productivity/writing-for-agents
+    install_name: writing-for-agents
+    homepage: https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/writing-for-agents
     domain: skill-authoring
   teach:
     owner: mattpocock
     repo: https://github.com/mattpocock/skills.git
-    ref: main
+    ref: 558baad362af1352fb24c7998d758ba15ed8d581
     path: skills/productivity/teach
     install_name: teach
-    homepage: https://github.com/mattpocock/skills/tree/main/skills/productivity/teach
+    homepage: https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/teach
     domain: learning
   grill-me:
     owner: mattpocock
     repo: https://github.com/mattpocock/skills.git
-    ref: main
+    ref: 558baad362af1352fb24c7998d758ba15ed8d581
     path: skills/productivity/grill-me
     install_name: grill-me
-    homepage: https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me
+    homepage: https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/grill-me
     domain: critique
   grilling:
     owner: mattpocock
     repo: https://github.com/mattpocock/skills.git
-    ref: main
+    ref: 558baad362af1352fb24c7998d758ba15ed8d581
     path: skills/productivity/grilling
     install_name: grilling
-    homepage: https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling
+    homepage: https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/grilling
     domain: critique
   tdd:
     owner: mattpocock
     repo: https://github.com/mattpocock/skills.git
-    ref: main
+    ref: 558baad362af1352fb24c7998d758ba15ed8d581
     path: skills/engineering/tdd
     install_name: tdd
-    homepage: https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd
+    homepage: https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/tdd
     domain: testing
   improve-codebase-architecture:
     owner: mattpocock
     repo: https://github.com/mattpocock/skills.git
-    ref: main
+    ref: 558baad362af1352fb24c7998d758ba15ed8d581
     path: skills/engineering/improve-codebase-architecture
     install_name: improve-codebase-architecture
-    homepage: https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture
+    homepage: https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/improve-codebase-architecture
     domain: architecture
   grill-with-docs:
     owner: mattpocock
     repo: https://github.com/mattpocock/skills.git
-    ref: main
+    ref: 558baad362af1352fb24c7998d758ba15ed8d581
     path: skills/engineering/grill-with-docs
     install_name: grill-with-docs
-    homepage: https://github.com/mattpocock/skills/tree/main/skills/engineering/grill-with-docs
+    homepage: https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/grill-with-docs
     domain: critique
   codebase-design:
     owner: mattpocock
     repo: https://github.com/mattpocock/skills.git
-    ref: main
+    ref: 558baad362af1352fb24c7998d758ba15ed8d581
     path: skills/engineering/codebase-design
     install_name: codebase-design
-    homepage: https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design
+    homepage: https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/codebase-design
     domain: architecture
   office-hours:
     owner: garrytan
     repo: https://github.com/garrytan/gstack.git
-    ref: main
+    ref: 9bceba9f04e897dfdb61251ef4aa19e97024be86
     path: office-hours
     install_name: office-hours
-    homepage: https://github.com/garrytan/gstack/tree/main/office-hours
+    homepage: https://github.com/garrytan/gstack/tree/9bceba9f04e897dfdb61251ef4aa19e97024be86/office-hours
     domain: startup-coaching
   frontend-slides:
     owner: zarazhangrui
     repo: https://github.com/zarazhangrui/frontend-slides.git
-    ref: main
+    ref: 9906a34d640d2111f724544cbc50f7f130569ae1
     path: plugins/frontend-slides/skills/frontend-slides
     install_name: frontend-slides
-    homepage: https://github.com/zarazhangrui/frontend-slides/tree/main/plugins/frontend-slides/skills/frontend-slides
+    homepage: https://github.com/zarazhangrui/frontend-slides/tree/9906a34d640d2111f724544cbc50f7f130569ae1/plugins/frontend-slides/skills/frontend-slides
     domain: slides
   animate-text:
     owner: pixel-point
     repo: https://github.com/pixel-point/animate-text.git
-    ref: main
+    ref: 0f783e459d62d851b7e5308e0596fa5fbac00c7e
     path: skills/animate-text
     install_name: animate-text
-    homepage: https://github.com/pixel-point/animate-text/tree/main/skills/animate-text
+    homepage: https://github.com/pixel-point/animate-text/tree/0f783e459d62d851b7e5308e0596fa5fbac00c7e/skills/animate-text
     domain: motion
   transitions-dev:
     owner: Jakubantalik
     repo: https://github.com/Jakubantalik/transitions.dev.git
-    ref: main
+    ref: cc33d357f8b58122b30d722fd08468a16ca30716
     path: skills/transitions-dev
     install_name: transitions-dev
-    homepage: https://github.com/Jakubantalik/transitions.dev/tree/main/skills/transitions-dev
+    homepage: https://github.com/Jakubantalik/transitions.dev/tree/cc33d357f8b58122b30d722fd08468a16ca30716/skills/transitions-dev
     domain: motion
   browserbase-agent-experience:
     owner: browserbase
     repo: https://github.com/browserbase/skills.git
-    ref: main
+    ref: bac30e266488dc133cb8fa6d45638a05600acfe4
     path: skills/agent-experience
     install_name: browserbase-agent-experience
-    homepage: https://github.com/browserbase/skills/tree/main/skills/agent-experience
+    homepage: https://github.com/browserbase/skills/tree/bac30e266488dc133cb8fa6d45638a05600acfe4/skills/agent-experience
     domain: browser-automation
   browserbase-autobrowse:
     owner: browserbase
     repo: https://github.com/browserbase/skills.git
-    ref: main
+    ref: bac30e266488dc133cb8fa6d45638a05600acfe4
     path: skills/autobrowse
     install_name: browserbase-autobrowse
-    homepage: https://github.com/browserbase/skills/tree/main/skills/autobrowse
+    homepage: https://github.com/browserbase/skills/tree/bac30e266488dc133cb8fa6d45638a05600acfe4/skills/autobrowse
     domain: browser-automation
   browserbase-browser-to-api:
     owner: browserbase
     repo: https://github.com/browserbase/skills.git
-    ref: main
+    ref: bac30e266488dc133cb8fa6d45638a05600acfe4
     path: skills/browser-to-api
     install_name: browserbase-browser-to-api
-    homepage: https://github.com/browserbase/skills/tree/main/skills/browser-to-api
+    homepage: https://github.com/browserbase/skills/tree/bac30e266488dc133cb8fa6d45638a05600acfe4/skills/browser-to-api
     domain: browser-automation
   browserbase-browser-trace:
     owner: browserbase
     repo: https://github.com/browserbase/skills.git
-    ref: main
+    ref: bac30e266488dc133cb8fa6d45638a05600acfe4
     path: skills/browser-trace
     install_name: browserbase-browser-trace
-    homepage: https://github.com/browserbase/skills/tree/main/skills/browser-trace
+    homepage: https://github.com/browserbase/skills/tree/bac30e266488dc133cb8fa6d45638a05600acfe4/skills/browser-trace
     domain: browser-testing
   browserbase-browser-use-to-stagehand:
     owner: browserbase
     repo: https://github.com/browserbase/skills.git
-    ref: main
+    ref: bac30e266488dc133cb8fa6d45638a05600acfe4
     path: skills/browser-use-to-stagehand
     install_name: browserbase-browser-use-to-stagehand
-    homepage: https://github.com/browserbase/skills/tree/main/skills/browser-use-to-stagehand
+    homepage: https://github.com/browserbase/skills/tree/bac30e266488dc133cb8fa6d45638a05600acfe4/skills/browser-use-to-stagehand
     domain: browser-automation
   browserbase-browser:
     owner: browserbase
     repo: https://github.com/browserbase/skills.git
-    ref: main
+    ref: bac30e266488dc133cb8fa6d45638a05600acfe4
     path: skills/browser
     install_name: browserbase-browser
-    homepage: https://github.com/browserbase/skills/tree/main/skills/browser
+    homepage: https://github.com/browserbase/skills/tree/bac30e266488dc133cb8fa6d45638a05600acfe4/skills/browser
     domain: browser-automation
-  browserbase-cli:
-    owner: browserbase
-    repo: https://github.com/browserbase/skills.git
-    ref: main
-    path: skills/browserbase-cli
-    install_name: browserbase-cli
-    homepage: https://github.com/browserbase/skills/tree/main/skills/browserbase-cli
-    domain: browser-tools
   browserbase-company-research:
     owner: browserbase
     repo: https://github.com/browserbase/skills.git
-    ref: main
+    ref: bac30e266488dc133cb8fa6d45638a05600acfe4
     path: skills/company-research
     install_name: browserbase-company-research
-    homepage: https://github.com/browserbase/skills/tree/main/skills/company-research
+    homepage: https://github.com/browserbase/skills/tree/bac30e266488dc133cb8fa6d45638a05600acfe4/skills/company-research
     domain: research-automation
   browserbase-competitor-analysis:
     owner: browserbase
     repo: https://github.com/browserbase/skills.git
-    ref: main
+    ref: bac30e266488dc133cb8fa6d45638a05600acfe4
     path: skills/competitor-analysis
     install_name: browserbase-competitor-analysis
-    homepage: https://github.com/browserbase/skills/tree/main/skills/competitor-analysis
+    homepage: https://github.com/browserbase/skills/tree/bac30e266488dc133cb8fa6d45638a05600acfe4/skills/competitor-analysis
     domain: research-automation
   browserbase-cookie-sync:
     owner: browserbase
     repo: https://github.com/browserbase/skills.git
-    ref: main
+    ref: bac30e266488dc133cb8fa6d45638a05600acfe4
     path: skills/cookie-sync
     install_name: browserbase-cookie-sync
-    homepage: https://github.com/browserbase/skills/tree/main/skills/cookie-sync
+    homepage: https://github.com/browserbase/skills/tree/bac30e266488dc133cb8fa6d45638a05600acfe4/skills/cookie-sync
     domain: browser-automation
   browserbase-event-prospecting:
     owner: browserbase
     repo: https://github.com/browserbase/skills.git
-    ref: main
+    ref: bac30e266488dc133cb8fa6d45638a05600acfe4
     path: skills/event-prospecting
     install_name: browserbase-event-prospecting
-    homepage: https://github.com/browserbase/skills/tree/main/skills/event-prospecting
+    homepage: https://github.com/browserbase/skills/tree/bac30e266488dc133cb8fa6d45638a05600acfe4/skills/event-prospecting
     domain: research-automation
   browserbase-fetch:
     owner: browserbase
     repo: https://github.com/browserbase/skills.git
-    ref: main
+    ref: bac30e266488dc133cb8fa6d45638a05600acfe4
     path: skills/fetch
     install_name: browserbase-fetch
-    homepage: https://github.com/browserbase/skills/tree/main/skills/fetch
+    homepage: https://github.com/browserbase/skills/tree/bac30e266488dc133cb8fa6d45638a05600acfe4/skills/fetch
     domain: browser-tools
   browserbase-functions:
     owner: browserbase
     repo: https://github.com/browserbase/skills.git
-    ref: main
+    ref: bac30e266488dc133cb8fa6d45638a05600acfe4
     path: skills/functions
     install_name: browserbase-functions
-    homepage: https://github.com/browserbase/skills/tree/main/skills/functions
+    homepage: https://github.com/browserbase/skills/tree/bac30e266488dc133cb8fa6d45638a05600acfe4/skills/functions
     domain: browser-tools
   browserbase-safe-browser:
     owner: browserbase
     repo: https://github.com/browserbase/skills.git
-    ref: main
+    ref: bac30e266488dc133cb8fa6d45638a05600acfe4
     path: skills/safe-browser
     install_name: browserbase-safe-browser
-    homepage: https://github.com/browserbase/skills/tree/main/skills/safe-browser
+    homepage: https://github.com/browserbase/skills/tree/bac30e266488dc133cb8fa6d45638a05600acfe4/skills/safe-browser
     domain: browser-automation
   browserbase-search:
     owner: browserbase
     repo: https://github.com/browserbase/skills.git
-    ref: main
+    ref: bac30e266488dc133cb8fa6d45638a05600acfe4
     path: skills/search
     install_name: browserbase-search
-    homepage: https://github.com/browserbase/skills/tree/main/skills/search
+    homepage: https://github.com/browserbase/skills/tree/bac30e266488dc133cb8fa6d45638a05600acfe4/skills/search
     domain: browser-tools
   browserbase-ui-test:
     owner: browserbase
     repo: https://github.com/browserbase/skills.git
-    ref: main
+    ref: bac30e266488dc133cb8fa6d45638a05600acfe4
     path: skills/ui-test
     install_name: browserbase-ui-test
-    homepage: https://github.com/browserbase/skills/tree/main/skills/ui-test
+    homepage: https://github.com/browserbase/skills/tree/bac30e266488dc133cb8fa6d45638a05600acfe4/skills/ui-test
     domain: browser-testing
   browserbase-webmcp-gen:
     owner: browserbase
     repo: https://github.com/browserbase/skills.git
-    ref: main
+    ref: bac30e266488dc133cb8fa6d45638a05600acfe4
     path: skills/webmcp-gen
     install_name: browserbase-webmcp-gen
-    homepage: https://github.com/browserbase/skills/tree/main/skills/webmcp-gen
+    homepage: https://github.com/browserbase/skills/tree/bac30e266488dc133cb8fa6d45638a05600acfe4/skills/webmcp-gen
     domain: browser-tools
   emil-design-eng:
     owner: emilkowalski
     repo: https://github.com/emilkowalski/skills.git
-    ref: main
+    ref: 3ee2f065beba5b627beba0217d79d17b9c2a8423
     path: skills/emil-design-eng
     install_name: emil-design-eng
-    homepage: https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng
+    homepage: https://github.com/emilkowalski/skills/tree/3ee2f065beba5b627beba0217d79d17b9c2a8423/skills/emil-design-eng
     domain: ui-design
-  review-animations:
+  improve-animations:
     owner: emilkowalski
     repo: https://github.com/emilkowalski/skills.git
-    ref: main
-    path: skills/review-animations
-    install_name: review-animations
-    homepage: https://github.com/emilkowalski/skills/tree/main/skills/review-animations
+    ref: 3ee2f065beba5b627beba0217d79d17b9c2a8423
+    path: skills/improve-animations
+    install_name: improve-animations
+    homepage: https://github.com/emilkowalski/skills/tree/3ee2f065beba5b627beba0217d79d17b9c2a8423/skills/improve-animations
     domain: motion
   userinterface-wiki:
     owner: raphaelsalaja
     repo: https://github.com/raphaelsalaja/userinterface-wiki.git
-    ref: main
+    ref: 256a954080c8bcf1b1ceb1e2a4079d1f24cf593a
     path: skills
     install_name: userinterface-wiki
-    homepage: https://github.com/raphaelsalaja/userinterface-wiki/tree/main/skills
-    domain: ui-design
-  brandkit:
-    owner: Leonxlnx
-    repo: https://github.com/Leonxlnx/taste-skill.git
-    ref: main
-    path: skills/brandkit
-    install_name: brandkit
-    homepage: https://github.com/Leonxlnx/taste-skill/tree/main/skills/brandkit
-    domain: brand-design
-  brutalist-skill:
-    owner: Leonxlnx
-    repo: https://github.com/Leonxlnx/taste-skill.git
-    ref: main
-    path: skills/brutalist-skill
-    install_name: brutalist-skill
-    homepage: https://github.com/Leonxlnx/taste-skill/tree/main/skills/brutalist-skill
-    domain: ui-design
-  gpt-tasteskill:
-    owner: Leonxlnx
-    repo: https://github.com/Leonxlnx/taste-skill.git
-    ref: main
-    path: skills/gpt-tasteskill
-    install_name: gpt-tasteskill
-    homepage: https://github.com/Leonxlnx/taste-skill/tree/main/skills/gpt-tasteskill
-    domain: ui-design
-  image-to-code-skill:
-    owner: Leonxlnx
-    repo: https://github.com/Leonxlnx/taste-skill.git
-    ref: main
-    path: skills/image-to-code-skill
-    install_name: image-to-code-skill
-    homepage: https://github.com/Leonxlnx/taste-skill/tree/main/skills/image-to-code-skill
-    domain: image-to-code
-  imagegen-frontend-mobile:
-    owner: Leonxlnx
-    repo: https://github.com/Leonxlnx/taste-skill.git
-    ref: main
-    path: skills/imagegen-frontend-mobile
-    install_name: imagegen-frontend-mobile
-    homepage: https://github.com/Leonxlnx/taste-skill/tree/main/skills/imagegen-frontend-mobile
-    domain: ui-design
-  imagegen-frontend-web:
-    owner: Leonxlnx
-    repo: https://github.com/Leonxlnx/taste-skill.git
-    ref: main
-    path: skills/imagegen-frontend-web
-    install_name: imagegen-frontend-web
-    homepage: https://github.com/Leonxlnx/taste-skill/tree/main/skills/imagegen-frontend-web
-    domain: ui-design
-  minimalist-skill:
-    owner: Leonxlnx
-    repo: https://github.com/Leonxlnx/taste-skill.git
-    ref: main
-    path: skills/minimalist-skill
-    install_name: minimalist-skill
-    homepage: https://github.com/Leonxlnx/taste-skill/tree/main/skills/minimalist-skill
-    domain: ui-design
-  output-skill:
-    owner: Leonxlnx
-    repo: https://github.com/Leonxlnx/taste-skill.git
-    ref: main
-    path: skills/output-skill
-    install_name: output-skill
-    homepage: https://github.com/Leonxlnx/taste-skill/tree/main/skills/output-skill
-    domain: ui-design
-  redesign-skill:
-    owner: Leonxlnx
-    repo: https://github.com/Leonxlnx/taste-skill.git
-    ref: main
-    path: skills/redesign-skill
-    install_name: redesign-skill
-    homepage: https://github.com/Leonxlnx/taste-skill/tree/main/skills/redesign-skill
-    domain: ui-design
-  soft-skill:
-    owner: Leonxlnx
-    repo: https://github.com/Leonxlnx/taste-skill.git
-    ref: main
-    path: skills/soft-skill
-    install_name: soft-skill
-    homepage: https://github.com/Leonxlnx/taste-skill/tree/main/skills/soft-skill
-    domain: ui-design
-  stitch-skill:
-    owner: Leonxlnx
-    repo: https://github.com/Leonxlnx/taste-skill.git
-    ref: main
-    path: skills/stitch-skill
-    install_name: stitch-skill
-    homepage: https://github.com/Leonxlnx/taste-skill/tree/main/skills/stitch-skill
-    domain: image-to-code
-  taste-skill-v1:
-    owner: Leonxlnx
-    repo: https://github.com/Leonxlnx/taste-skill.git
-    ref: main
-    path: skills/taste-skill-v1
-    install_name: taste-skill-v1
-    homepage: https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill-v1
+    homepage: https://github.com/raphaelsalaja/userinterface-wiki/tree/256a954080c8bcf1b1ceb1e2a4079d1f24cf593a/skills
     domain: ui-design
   taste-skill:
     owner: Leonxlnx
     repo: https://github.com/Leonxlnx/taste-skill.git
-    ref: main
+    ref: 033b4aa63209158a6a8dd90c8a20bc2e782efbca
     path: skills/taste-skill
     install_name: taste-skill
-    homepage: https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill
+    homepage: https://github.com/Leonxlnx/taste-skill/tree/033b4aa63209158a6a8dd90c8a20bc2e782efbca/skills/taste-skill
     domain: ui-design
   impeccable:
     owner: pbakaus
     repo: https://github.com/pbakaus/impeccable.git
-    ref: main
+    ref: 98b3a9d307d5e2477bac5fba66b557c8728bf3ad
     path: plugin/skills/impeccable
     install_name: impeccable
-    homepage: https://github.com/pbakaus/impeccable/tree/main/plugin/skills/impeccable
+    homepage: https://github.com/pbakaus/impeccable/tree/98b3a9d307d5e2477bac5fba66b557c8728bf3ad/plugin/skills/impeccable
     domain: ui-design
   last30days:
     owner: mvanhorn
     repo: https://github.com/mvanhorn/last30days-skill.git
-    ref: main
+    ref: 9e8da8e096b8c15d1e93406d649b7ca80a78f94c
     path: skills/last30days
     install_name: last30days
-    homepage: https://github.com/mvanhorn/last30days-skill/tree/main/skills/last30days
+    homepage: https://github.com/mvanhorn/last30days-skill/tree/9e8da8e096b8c15d1e93406d649b7ca80a78f94c/skills/last30days
     domain: current-research
   visual-explainer:
     owner: nicobailon
     repo: https://github.com/nicobailon/visual-explainer.git
-    ref: main
+    ref: 916b21212eac7ed002d00ef5dd12695099775521
     path: plugins/visual-explainer
     install_name: visual-explainer
-    homepage: https://github.com/nicobailon/visual-explainer/tree/main/plugins/visual-explainer
+    homepage: https://github.com/nicobailon/visual-explainer/tree/916b21212eac7ed002d00ef5dd12695099775521/plugins/visual-explainer
     domain: visual-explanation
   manim-video:
     owner: browser-use
     repo: https://github.com/browser-use/video-use.git
-    ref: main
+    ref: 43cfc566833548093455c9d4a46bd69913b7e552
     path: skills/manim-video
     install_name: manim-video
-    homepage: https://github.com/browser-use/video-use/tree/main/skills/manim-video
+    homepage: https://github.com/browser-use/video-use/tree/43cfc566833548093455c9d4a46bd69913b7e552/skills/manim-video
     domain: video-explainer
   hyperframes:
     owner: heygen-com
     repo: https://github.com/heygen-com/hyperframes.git
-    ref: main
+    ref: 3988c11e48ba743bba870e5d46c39b879d1c1568
     path: skills/hyperframes
     install_name: hyperframes
-    homepage: https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes
+    homepage: https://github.com/heygen-com/hyperframes/tree/3988c11e48ba743bba870e5d46c39b879d1c1568/skills/hyperframes
     domain: video
   remotion:
     owner: remotion-dev
     repo: https://github.com/remotion-dev/remotion.git
-    ref: main
+    ref: 3b429f66b4ec08f6441b3515cd95f11549b2329a
     path: packages/skills/skills/remotion-best-practices
     install_name: remotion-best-practices
-    homepage: https://github.com/remotion-dev/remotion/tree/main/packages/skills/skills/remotion-best-practices
+    homepage: https://github.com/remotion-dev/remotion/tree/3b429f66b4ec08f6441b3515cd95f11549b2329a/packages/skills/skills/remotion-best-practices
     domain: video
+  deslop-ui:
+    condition: relevant UI cleanup within local design constraints
+    owner: gwevans
+    repo: https://github.com/gwevans/skills.git
+    ref: 2eed0ee47cc1e4589e5b97510f3ddd85b7001b61
+    path: skills/deslop-ui
+    install_name: deslop-ui
+    homepage: https://github.com/gwevans/skills/tree/2eed0ee47cc1e4589e5b97510f3ddd85b7001b61/skills/deslop-ui
+    domain: ui-cleanup
+  vafs-use:
+    provenance: owner-maintained
+    condition: selected vAFS workspace
+    owner: alvarovillalbaa
+    repo: https://github.com/alvarovillalbaa/vafs.git
+    ref: ca8886ab713e356f86a677f536db5ef1a93a757b
+    path: packages/skills/vafs-use
+    install_name: vafs-use
+    homepage: https://github.com/alvarovillalbaa/vafs/tree/ca8886ab713e356f86a677f536db5ef1a93a757b/packages/skills/vafs-use
+    domain: virtual-workspace

@@ -9,7 +9,7 @@
     "scripts/tests"
   ],
   "rules": [
-    "The checked-in catalog currently indexes 7 plugins, 147 skills, 49 commands, and 26 agents.",
+    "The checked-in catalog currently indexes 21 plugins, 171 skills, 49 commands, and 38 agents.",
     "Read catalog.json or llms-full.txt for current component paths, ownership, and descriptions.",
     "Read AGENTS.md for repository and installed-runtime invariants before modifying components.",
     "Treat each department profile.yaml as the canonical ordered inventory for its skills, commands, and agents.",

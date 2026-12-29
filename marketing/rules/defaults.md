@@ -4,7 +4,7 @@ Runtime-neutral policy for the Marketing plugin. These rules apply to every mark
 
 ## Department boundary
 
-Marketing owns content creation, adaptation, distribution, SEO/AEO/GEO discoverability, social publishing, marketing-channel experiments, and growth visuals (slides, images, video). Product owns positioning, packaging, and pricing strategy; Finances validates pricing economics; Sales owns one-to-one prospect outreach and deal execution. Marketing communicates approved decisions and optimizes channel performance without taking over those decisions.
+Generate demand with content, distribution, discoverability, launches and campaigns. Product owns positioning. Sales owns one-to-one outreach and deals.
 
 ## Routing constraints
 
@@ -28,7 +28,14 @@ Route to the **narrowest** owning skill. The `content` router selects writing ch
 
 Default chain for a campaign: `context-to-content` → `content`/`copywrite` → `humanizing` → channel skill → `syndication`. Default course chain: `coursify` → the minimum required teaching, content, media, or code-production skills.
 
+- `content-audit` — Use for content audits, quality checks, decay diagnosis, content refresh plans, and publishing quality gates.
+- `launches` — Router for launch motions and virality systems.
+- `seo-competitor-gap` — Use for SEO competitor gap audits, SERP comparison, content gap analysis, authority benchmarking, and opportunity prioritization.
+- `virality` — Use for viral X launch systems, launch threads, controversy research, sequence planning, and performance-oriented post variants.
+
 ## Operating defaults
+
+Use a direct skill for one step, a bounded loop for serial refinement and `system/agentic-graphs` for selected branches, approvals, joins or resumable handoffs. The host owns the definition, budget and evidence. A link alone never starts work.
 
 - **Voice first.** Pull tone, audience, brand, and approved positioning facts from user-provided or workspace-local sources. Never invent positioning or claims.
 - **No fabricated proof.** Do not cite stats, customers, awards, or quotes that are not in source material. Mark placeholders explicitly.
@@ -45,7 +52,7 @@ The request may authorize content creation and local asset production. Confirm f
 - **Claims about the product, customers, security, or compliance**: must be verifiable and approved before they ship.
 - **Competitor or comparison claims**: keep factual and sourced; flag anything that could be disparaging or legally sensitive.
 - **Third-party tools**: uploading drafts or assets to external renderers/pastebins publishes them — confirm nothing sensitive is included.
-- **Paid spend**: confirm the exact budget and destination and coordinate financial guardrails with the Finances plugin before committing spend.
+- **Paid spend**: confirm the exact budget and destination and coordinate financial guardrails with the Finance plugin before committing spend.
 
 ## Quality bar
 

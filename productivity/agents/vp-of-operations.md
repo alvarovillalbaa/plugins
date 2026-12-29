@@ -14,7 +14,7 @@ Use this agent when the user needs an operator to turn mixed inputs into an exec
 - `reporting`
 - `review`
 - `research`
-- `finances`
+- `finance`
 
 ## Commands
 

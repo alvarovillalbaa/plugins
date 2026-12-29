@@ -1,40 +1,38 @@
 slug: sales
-version: 3.0.0
-mission: Run go-to-market, pipeline, outreach, launches, virality, and revenue growth workflows.
+version: 5.0.0
+mission: Research and qualify prospects, manage deals and grow commercial relationships.
 platforms:
   - claude
   - codex
   - cursor
 skills:
-  - go-to-market
-  - first-customers
-  - technical-sales
-  - lead-signals
-  - revenue-intelligence
-  - sales-pipeline
-  - commercial-docs
   - collateral
-  - outreach
-  - initial
-  - sequence
+  - commercial-docs
+  - first-customers
   - follow-up
-  - linkedin-dms
-  - x-dms
-  - launches
-  - virality
+  - go-to-market
   - growth
+  - initial
+  - lead-signals
+  - linkedin-dms
+  - outreach
+  - prospect
+  - revenue-intelligence
   - revenue-ops
+  - sales-pipeline
+  - sequence
+  - technical-sales
+  - x-dms
 commands:
   - account-brief
-  - meet-with-clients
   - competitor-scan
-  - launch-virality
   - growth-experiment
+  - meet-with-clients
 agents:
+  - account-executive
   - cso
   - gtm-engineer
   - sdr
-  - account-executive
 team:
   - CSO
   - GTM Engineer

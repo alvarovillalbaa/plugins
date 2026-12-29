@@ -1,0 +1,16 @@
+slug: career
+version: 1.0.0
+mission: Assess role fit and prepare evidence-backed application materials and interviews.
+platforms:
+  - claude
+  - codex
+  - cursor
+skills:
+  - application-prep
+  - career-fit
+commands:
+agents:
+  - career-coach
+team:
+  - Career Coach
+  - Applicant

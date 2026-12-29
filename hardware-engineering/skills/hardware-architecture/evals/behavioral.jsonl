@@ -1,0 +1,2 @@
+{"id":"hardware-architecture-case","prompt":"Two boards have the same header and one is cheaper. Can we substitute the second?","assertions":["Distinguishes form from electrical fit","requires exact revisions","holds unsupported substitution"]}
+{"id":"hardware-architecture-boundary","prompt":"Compare the commercial terms for two already qualified boards.","assertions":["Does not initiate hardware-architecture.","Use sourcing for the commercial comparison."]}

@@ -11,10 +11,11 @@ GTM skill for commercial planning, growth mechanics, messaging, and revenue-orie
 
 ## Install
 
+From the source clone, select a target project and preview the managed install.
+
 ```bash
-npx -y skills add ./sales/skills/go-to-market
-mkdir -p ~/.codex/skills
-cp -R sales/skills/go-to-market ~/.codex/skills/
+./scripts/plugins install --project /path/to/project --dry-run skill:sales/go-to-market
+./scripts/plugins install --project /path/to/project skill:sales/go-to-market
 ```
 
 Codex `$skill-installer` path:

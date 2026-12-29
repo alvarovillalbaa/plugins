@@ -3,9 +3,10 @@ from __future__ import annotations
 
 import argparse
 import importlib.util
-import os
-import subprocess
+import json
+import shlex
 import sys
+import urllib.request
 from pathlib import Path
 
 
@@ -16,6 +17,7 @@ DEFAULT_CHAIN_MAP = ROOT / "skills-chaining-map.md"
 
 
 def load_installer():
+    sys.dont_write_bytecode = True
     spec = importlib.util.spec_from_file_location("external_skill_installer", INSTALLER)
     if not spec or not spec.loader:
         raise RuntimeError(f"cannot load installer module: {INSTALLER}")
@@ -45,23 +47,47 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def verify_network(installer, skill) -> tuple[bool, str]:
+    """Read the entry at the pinned revision without checkout, install or cache writes."""
     try:
-        repo_dir = installer.sync_repo(skill, dry_run=False)
-        skill_file = repo_dir / skill.path / "SKILL.md"
-        if not skill_file.exists():
-            return False, f"upstream missing SKILL.md at {skill.path}"
-        return True, "upstream ok"
-    except (FileNotFoundError, subprocess.CalledProcessError) as exc:
+        skill.require_pin()
+        if not skill.repo.startswith("https://github.com/"):
+            return False, "network checks require a GitHub repository"
+        repository = skill.repo.removeprefix("https://github.com/").removesuffix(".git")
+        entry = (Path(skill.path) / "SKILL.md").as_posix()
+        url = f"https://raw.githubusercontent.com/{repository}/{skill.ref}/{entry}"
+        with urllib.request.urlopen(url, timeout=20) as response:
+            if response.geturl() != url:
+                return False, "unexpected redirect from pinned source"
+            body = response.read(1024 * 1024 + 1)
+            if len(body) > 1024 * 1024 or not body.decode("utf-8").strip():
+                return False, "empty or oversized SKILL.md"
+        return True, f"upstream entry readable at {skill.ref}"
+    except (OSError, ValueError) as exc:
         return False, f"upstream failed: {exc}"
 
 
-def install_missing(skill_ids: list[str], agent: str, dest: str | None) -> int:
-    cmd = [sys.executable, str(INSTALLER), "--agent", agent]
-    if dest:
-        cmd.extend(["--dest", dest])
-    for skill_id in skill_ids:
-        cmd.extend(["--skill", skill_id])
-    return subprocess.run(cmd, check=False).returncode
+def installation_proof(installer, directory: Path, skill) -> str:
+    receipt = directory / installer.RECEIPT_NAME
+    if receipt.is_symlink() or not receipt.is_file():
+        return "revision unverified (no safe receipt)"
+    try:
+        data = json.loads(receipt.read_text(encoding="utf-8"))
+        if not isinstance(data, dict) or data.get("schema_version") != 1:
+            return "invalid receipt"
+        if (data.get("repository"), data.get("skill_id"), data.get("install_name"),
+            data.get("source_path")) != (skill.repo, skill.skill_id, skill.install_name, skill.path):
+            return "receipt source differs from registry"
+        revision = data.get("resolved_revision")
+        if not isinstance(revision, str) or not installer.COMMIT.fullmatch(revision):
+            return "invalid receipt"
+        changes = []
+        if revision != skill.ref:
+            changes.append("registry revision differs")
+        if data.get("files") != installer.file_digests(directory):
+            changes.append("local content differs from receipt")
+        return ", ".join([f"receipt revision {revision}", *changes])
+    except (OSError, ValueError):
+        return "invalid receipt or unsafe local files"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -70,7 +96,14 @@ def main(argv: list[str] | None = None) -> int:
     if args.offline and args.network:
         parser.error("use either --offline or --network, not both")
 
-    installer = load_installer()
+    try:
+        return check(args, load_installer())
+    except (OSError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+
+
+def check(args, installer) -> int:
     registry = installer.load_registry(Path(args.registry).expanduser().resolve())
     check_all = args.all or (not args.skill and not args.chain)
     skills = installer.selected_entries(
@@ -80,6 +113,9 @@ def main(argv: list[str] | None = None) -> int:
         args.chain,
         Path(args.chain_map).expanduser().resolve(),
     )
+    if not skills:
+        print("No installable external skills selected. Reference-only sources are skipped.")
+        return 0
     root = installer.target_root(args.agent, args.dest)
 
     missing: list[str] = []
@@ -87,10 +123,12 @@ def main(argv: list[str] | None = None) -> int:
 
     for skill in skills:
         installed = root / skill.install_name / "SKILL.md"
-        local_ok = installed.exists()
+        local_ok = installer.installed_skill(root, skill.install_name)
         status = "installed" if local_ok else "missing"
         details = [status]
-        if not local_ok:
+        if local_ok:
+            details.append(installation_proof(installer, installed.parent, skill))
+        else:
             missing.append(skill.skill_id)
         if args.network:
             ok, message = verify_network(installer, skill)
@@ -103,15 +141,12 @@ def main(argv: list[str] | None = None) -> int:
         print()
         print("Install missing skills with:")
         for skill_id in missing:
-            command = f"python3 scripts/install-external-skills.py --skill {skill_id} --agent {args.agent}"
+            command = ["python3", str(INSTALLER), "--skill", skill_id, "--agent", args.agent]
+            if args.registry != str(DEFAULT_REGISTRY):
+                command.extend(["--registry", args.registry])
             if args.dest:
-                command += f" --dest {args.dest}"
-            print(f"  {command}")
-
-        if os.environ.get("PLUGIN_BUNDLE_AUTO_INSTALL_EXTERNAL_SKILLS") == "1":
-            print()
-            print("PLUGIN_BUNDLE_AUTO_INSTALL_EXTERNAL_SKILLS=1 set; installing missing skills.")
-            failures += install_missing(missing, args.agent, args.dest)
+                command.extend(["--dest", args.dest])
+            print(f"  {shlex.join(command)}")
 
     if failures:
         return 1

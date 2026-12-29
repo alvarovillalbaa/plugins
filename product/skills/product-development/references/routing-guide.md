@@ -11,8 +11,6 @@ Router for product development work. Routes to the appropriate product skill.
 | `experiments` | Feature experiments and A/B tests |
 | `user-stories` | User story writing and story mapping |
 | `strategy` | Product strategy, vision, OKRs |
-| `direction` | Product direction memos and focus decisions |
-| `design` | Product design (UX, UI, design system) |
 
 ## Routing Decision Tree
 
@@ -20,7 +18,7 @@ Router for product development work. Routes to the appropriate product skill.
 Is this about understanding what to build and why?
   → discovery (user research)
   → strategy (market and competitive context)
-  → direction (internal product direction decisions)
+  → strategy (internal product direction decisions)
 
 Is this about specifying what to build?
   → prds (formal requirement document)
@@ -30,7 +28,7 @@ Is this about validating an idea before building?
   → experiments (A/B test or feature flag experiment)
 
 Is this about designing how to build it?
-  → design
+  → hand off to the design plugin for visual direction and interaction work
 ```
 
 ## Product Development Principles
@@ -38,5 +36,5 @@ Is this about designing how to build it?
 - **Problem before solution**: Define the problem with evidence before specifying solutions.
 - **Smallest slice**: Ship the smallest version that validates the core hypothesis.
 - **Metrics first**: Define success metrics before writing the PRD.
-- **Customer evidence**: Every major product decision should reference at least 3 customer data points.
+- Check that the evidence represents the audience affected by the decision. Explain gaps and selection bias.
 - **Time-boxed discovery**: Discovery phases have a fixed end date — avoid indefinite research loops.

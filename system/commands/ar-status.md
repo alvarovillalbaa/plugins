@@ -47,9 +47,10 @@ Use skill: **loops** — `skills/loops/SKILL.md`.
    ```
 
 4. **Offer next action** based on status:
-   - `active` → "Continue with `/ar:loop {name}`"
-   - `paused` → "Resume with `/ar:loop {name}`"
-   - `done` → "View final diff with `git diff autoresearch/{name} main -- {target}`"
+   - `active` → show remaining budget and the next approved hypothesis.
+   - `paused` → report the blocker and who may resume it.
+   - `done` → show the accepted candidate digest and verification evidence.
+   - If the host's status is unknown, say so. A result row only records a metric.
 
 ## Boundary
 
