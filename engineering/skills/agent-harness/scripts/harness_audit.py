@@ -168,6 +168,7 @@ def research_sections(text: str) -> dict[str, str]:
     sections = {}
     for part in re.split(r"^##[ \t]+", "\n".join(lines), flags=re.MULTILINE)[1:]:
         heading, _, body = part.partition("\n")
+        heading = re.sub(r"[ \t]+#+[ \t]*$", "", heading)
         sections.setdefault(heading.strip(), body.strip())
     return sections
 

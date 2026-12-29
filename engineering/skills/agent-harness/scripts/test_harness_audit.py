@@ -76,7 +76,7 @@ class MemoryQualityTests(unittest.TestCase):
         self.write("docs/research/2026/README.md", body)
         self.write("docs/research/links/README.md", body.split("## Method")[0])
         self.assertEqual(self.score().score, 0)
-        self.write("docs/research/links/README.md", body)
+        self.write("docs/research/links/README.md", body.replace("## Method", "## Method ##  "))
         self.assertEqual(self.score().evidence, ["Research unit definitions: docs/research/links/README.md"])
 
     def test_examples_and_unordered_questions_are_not_research(self) -> None:
