@@ -156,14 +156,34 @@ def dated_record(path: Path, directory: Path, *, domain: bool = False) -> bool:
 def research_sections(text: str) -> dict[str, str]:
     lines = []
     fence = ""
-    for line in re.sub(r"<!--[\s\S]*?(?:-->|\Z)", "", text).splitlines():
+    comment = False
+
+    def strip_comment(match: re.Match[str]) -> str:
+        nonlocal comment
+        if match[1]:
+            return match[0]
+        comment = not match[2]
+        return ""
+
+    for line in text.splitlines():
         marker = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
         if fence:
             if marker and marker[1].startswith(fence) and not marker[2].strip():
                 fence = ""
+            continue
+        if comment:
+            _, end, line = line.partition("-->")
+            if not end:
+                continue
+            comment = False
         elif marker:
             fence = marker[1]
-        elif not re.match(r"^ {0,3}#{3,6}(?:\s|$)", line):
+            continue
+        elif line.startswith(("    ", "\t")):
+            continue
+        # Match inline code first, so literal HTML tokens stay inside it.
+        line = re.sub(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)|<!--.*?(-->|$)", strip_comment, line)
+        if not re.match(r"^ {0,3}#{3,6}(?:\s|$)", line):
             lines.append(line)
     sections = {}
     for part in re.split(r"^ {0,3}##[ \t]+", "\n".join(lines), flags=re.MULTILINE)[1:]:
