@@ -39,7 +39,7 @@ posts remain unverified leads.
 
 ## Local checks
 
-- The bundled runner discovered 454 tests across 35 files. Locally, 453
+- The bundled runner discovered 453 tests across 35 files. Locally, 452
   passed and one disk-backed test was reserved for CI. Source structure,
   ownership conflicts, metadata, agent coverage, skill validation, JSON,
   the runtime and graph schemas, routes and generated discovery checks passed.
@@ -56,8 +56,8 @@ posts remain unverified leads.
   The authorized host remains responsible for durable claims and actual effects.
 - Storage tests covered a synthetic adapter and bounded in-memory SQLite.
   Success, a SQL exception, cancellation and interruption closed the owned
-  connection and preserved an unrelated one. The hosted runner checks a
-  separate disk-backed fixture and reports remaining bytes for each case.
+  connection and preserved an unrelated one. The hosted trial below used
+  a separate disk-backed fixture and measured remaining bytes for each case.
 - [Package checks](../../../../references/docs/portable-plugins.md) included
   schema validation, standalone skill exports and isolated native installs
   and updates in Codex and Claude. Vercel Skills copied the graph skill into
@@ -81,9 +81,9 @@ posts remain unverified leads.
   and interruption. The unrelated database remained readable.
 - Compare overlapping AFS changes with the current source. Preserve existing
   local work and re-run the checks on the final revision.
-- Both workflow filters include all current disciplines. Confirm the
-  checks on the final pull request head. Existing publication targets and
-  permissions remain unchanged.
+- Review the workflow filters and their coverage test separately. The
+  original path lists miss renamed and new disciplines. Check publication
+  targets before expanding push triggers.
 - The [source review](../../../../references/docs/PRIVACY.md#reviewing-source-moves)
   checked 29 existing files containing credential-like examples. The
   reviewed hashes cover full file contents. Both endpoints still require

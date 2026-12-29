@@ -236,9 +236,15 @@ every index entry to a matching plugin inside its marketplace.
   Each installed checkpoint validator completed the release example.
 - Cursor's [official validator](https://github.com/cursor/plugin-template/blob/46216072ac5750f782f95bb325b4d12b7c3ae9c9/scripts/validate-template.mjs)
   accepted the native export with 21 packages and 171 skill entry points.
-  The export omits the optional hook and MCP files. Independent discovery
-  inside Cursor, OpenClaw and Hermes and live imports into Paperclip and
-  Cloudflare still need verification on those hosts.
+  The export omits the optional hook and MCP files. Cursor application
+  discovery and marketplace acceptance require separate checks.
+
+The disposable runner scripts use the [OpenClaw CLI](../../scripts/check_openclaw_import.sh),
+[Hermes discovery functions](../../scripts/check_hermes_import.sh)
+and [Paperclip and Cloudflare imports](host-imports.md#verification-boundary)
+with one exported skill. The [Vercel Skills check](../../scripts/check_skills_import.sh)
+also runs Cursor's validator. These checks cover resource availability and
+loading. They do not measure model performance or exercise hosted accounts.
 
 ### Career installation and update on 29 December 2026
 

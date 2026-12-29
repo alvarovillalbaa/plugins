@@ -112,11 +112,10 @@ can activate and read the resources directly. No script runner, model,
 bucket or deployment is involved.
 
 ```js
-import { skills } from "@cloudflare/think";
-import { loadSkillCatalog, renderSkillResource } from "agents/skills";
+import { loadSkillCatalog, manifest, renderSkillResource } from "agents/skills";
 
 export async function checkCareerImport(input) {
-  const catalog = await loadSkillCatalog([skills.manifest(input)]);
+  const catalog = await loadSkillCatalog([manifest(input)]);
   const name = "career-fit";
   if (catalog.diagnostics.length || catalog.skills.length !== 1 ||
       catalog.skills[0].skill.name !== name) throw new Error("Check catalog diagnostics");
@@ -141,7 +140,10 @@ a changed resource. Keep the prior JSON until the replacement passes.
 
 ## Verification boundary
 
-The local check on 29 December 2026 covered the standalone export, manifest
-conversion, resource links and example syntax. The Paperclip importer and
-Cloudflare SDK were unavailable locally. Company import, adapter assignment
-and SDK execution remain unverified.
+The [Paperclip check](../../scripts/check_paperclip_import.sh) reads a
+local directory with the server importer and compares its source and file
+inventory. The [Cloudflare check](../../scripts/check_cloudflare_import.sh)
+activates a manifest through the Agents SDK, reads all four resources and
+checks that the omitted skill is unavailable. Use disposable runners with
+no account credentials. Neither check writes a company record, assigns an
+agent, calls a model or deploys a Worker.

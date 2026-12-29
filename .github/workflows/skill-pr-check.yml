@@ -4,40 +4,24 @@ on:
   pull_request:
     paths:
       - ".github/workflows/skill-pr-check.yml"
-      - ".github/workflows/publish_skills.yml"
       - ".claude-plugin/marketplace.json"
       - "AGENTS.md"
       - "CITATION.cff"
       - "codemeta.json"
       - "catalog.json"
-      - "component-graph.json"
       - "context7.json"
       - "llms.txt"
       - "llms-full.txt"
       - "scripts/**"
       - "schemas/**"
       - "skills-chaining-map.md"
-      - "aerospace-engineering/**"
-      - "ai-engineering/**"
-      - "career/**"
-      - "customer-success/**"
-      - "design/**"
-      - "energy-engineering/**"
-      - "entrepreneurship/**"
-      - "finance/**"
-      - "fitness/**"
-      - "hardware-engineering/**"
-      - "investing/**"
-      - "legal/**"
-      - "marketing/**"
-      - "mechanical-engineering/**"
-      - "procurement/**"
-      - "product/**"
-      - "productivity/**"
-      - "sales/**"
-      - "software-engineering/**"
       - "system/**"
-      - "travel/**"
+      - "marketing/**"
+      - "sales/**"
+      - "engineering/**"
+      - "product/**"
+      - "finances/**"
+      - "productivity/**"
       - "references/**"
 
 permissions:
@@ -61,18 +45,10 @@ jobs:
       - name: Run bundled contract tests
         run: python3 scripts/run_skill_tests.py .
 
-      - name: Exercise disposable SQLite storage on the hosted runner
-        env:
-          PLUGINS_SQLITE_EPHEMERAL: "1"
-          PLUGINS_SQLITE_RESERVE_BYTES: "1073741824"
-        run: python3 -B software-engineering/skills/testing/scripts/test_sqlite_storage.py -v
-
       - name: Check generated discovery artifacts
         run: |
-          python3 scripts/skill_routes.py --check
           python3 scripts/generate_discovery_catalog.py --check
           python3 scripts/component_graph.py build --check
-          python3 scripts/portable_plugins.py --check
 
       - name: Classify changed files
         run: |

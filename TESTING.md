@@ -42,17 +42,21 @@ validate distribution packages separately from the native source tree.
 
 ## Client import checks
 
-The [client workflow](.github/workflows/client-imports.yml) runs when its
-scripts, workflow or exporter change. Each matrix job gets a fresh hosted
-runner and a temporary home. It checks out source without persisting Git
-credentials. Client package versions and the Cursor validator revision are
-pinned in the scripts. Use the job logs to confirm what each client loaded.
+Run the `scripts/check_*_import.sh` checks on separate disposable GitHub
+runners with temporary homes, read-only repository access, no persisted
+Git credentials and no secrets. Each script pins the client or validator
+it uses. See the [host checks](references/docs/portable-plugins.md) and
+use the job logs to confirm what each client loaded.
 Do not pass account credentials or assign an agent to a production workspace.
 
-The normal [PR check](.github/workflows/skill-pr-check.yml) exercises SQLite
-on the runner's temporary volume. The local suite uses in-memory SQLite and
-skips the hosted disk case. Inspect all four cleanup records in the job log.
-Require the fixture directory to be absent in each case.
+The local suite uses in-memory SQLite and skips the hosted disk case.
+On an approved disposable runner, run the following command and inspect
+all four cleanup records. Require the fixture directory to be absent in each case.
+
+```sh
+PLUGINS_SQLITE_EPHEMERAL=1 PLUGINS_SQLITE_RESERVE_BYTES=1073741824 \
+  python3 -B software-engineering/skills/testing/scripts/test_sqlite_storage.py -v
+```
 
 ## Hook and Script Boundary Audit
 

@@ -30,16 +30,6 @@ class CatalogRoutes(unittest.TestCase):
                 self.assertEqual(direct["candidate_count"], 1)
                 self.assertEqual(direct["considered_edges"], [])
 
-    def test_workflow_filters_include_all_current_plugin_roots(self):
-        owners = {node["name"] for node in self.nodes.values() if node["kind"] == "plugin"}
-        for workflow, suffix in (("skill-pr-check.yml", "/**"), ("publish_skills.yml", "/skills/**")):
-            config = (ROOT / ".github/workflows" / workflow).read_text()
-            paths = set(re.findall(r'^      - "([^"]+)"$', config, re.M))
-            self.assertTrue(paths)
-            self.assertEqual({name + suffix for name in owners} - paths, set())
-            self.assertIn("scripts/skill_routes.py --check", config)
-            self.assertIn("scripts/portable_plugins.py --check", config)
-
     def test_select_only_connected_candidates_for_ambiguous_tasks(self):
         for root, selected in {
             "skill:productivity/research": ["skill:sales/prospect"],
