@@ -14,7 +14,8 @@
 - Added a read-only [binding audit](../../../../scripts/audit_skill_bindings.py). Host definitions remain under their existing owners.
 - Verified the candidate against the [catalog and installer checks](../../../results/2026/12-29/plugin-architecture.md). Publication remains separate.
 - Checked both Git endpoints and [reviewed existing examples](../../../../references/docs/PRIVACY.md#reviewing-source-moves). Preserved the privacy gate.
-- Extended both CI filters and added route, packaging and isolated database checks.
+- Prepared a separate workflow patch covering discipline paths, package checks and isolated database tests.
 - Added review by exact merged component digest and declared cases for high-impact local policies.
 - Rehearsed isolated native installs, updates and graph replay. Documented [host-specific behavior](../../../../references/docs/portable-plugins.md).
 - Verified [hosted SQLite cleanup](https://github.com/alvarovillalbaa/plugins/actions/runs/52585022309/job/162711539705) under four outcomes and added separate client import checks.
+- Verified [five isolated client jobs](https://github.com/alvarovillalbaa/plugins/actions/runs/52587811867). Kept workflow changes separate from the plugin distribution.

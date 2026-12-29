@@ -218,7 +218,9 @@ dependency.
 | Agent Plugins directory | Isolated assembly, fixed skill discovery, local link checks and optional official manifest validation |
 | Managed flat installation | Separate [installation](INSTALLATION.md) and [update](managed-updates.md) checks |
 | Native Codex, Claude Code and Cursor | Local marketplace paths and native manifests in separate exports. Career install and update checks on Codex and Claude Code below |
-| OpenClaw, Hermes, Paperclip, Vercel and Cloudflare | Candidate bundle or standalone skill. Check actual import, resources, permissions and updates individually |
+| OpenClaw and Hermes | Standalone skill discovery on a disposable Linux runner |
+| Paperclip and Cloudflare | Local server importer and in-memory SDK catalog, with no hosted writes |
+| Vercel Skills | Project copies and example replay in five client layouts |
 
 ### Local verification on 29 December 2026
 
@@ -239,12 +241,23 @@ every index entry to a matching plugin inside its marketplace.
   The export omits the optional hook and MCP files. Cursor application
   discovery and marketplace acceptance require separate checks.
 
-The disposable runner scripts use the [OpenClaw CLI](../../scripts/check_openclaw_import.sh),
-[Hermes discovery functions](../../scripts/check_hermes_import.sh)
-and [Paperclip and Cloudflare imports](host-imports.md#verification-boundary)
-with one exported skill. The [Vercel Skills check](../../scripts/check_skills_import.sh)
-also runs Cursor's validator. These checks cover resource availability and
-loading. They do not measure model performance or exercise hosted accounts.
+### Disposable runner checks on 29 December 2026
+
+The [client jobs](https://github.com/alvarovillalbaa/plugins/actions/runs/52587811867)
+ran at `5fcd1c8` with isolated homes and no account credentials. The first
+four checks used the standalone `career-fit` export.
+
+| Client and pinned revision | Observed result |
+| --- | --- |
+| [OpenClaw 2026.12.23](../../scripts/check_openclaw_import.sh) | The CLI marked the workspace skill eligible. The file, description and graph matched. |
+| [Hermes fe2b0d8](../../scripts/check_hermes_import.sh) | The discovery and platform functions found the skill. Its parsed frontmatter matched the upstream YAML reader. |
+| [Paperclip server 2026.1221.0](../../scripts/check_paperclip_import.sh) | The local directory importer returned the original Markdown and six files, including the graph, worksheet and example. |
+| [Cloudflare Agents 0.38.1](../../scripts/check_cloudflare_import.sh) | The SDK activated the converted manifest, read four resources and rejected the omitted sibling. |
+| [Vercel Skills 1.13.1 and Cursor 4621607](../../scripts/check_skills_import.sh) | Five project copies replayed the graph example. Cursor's validator accepted all 21 packages. |
+
+These are loading checks. [Company assignment and Worker deployment](host-imports.md#verification-boundary),
+OpenClaw plugin installation, the Hermes interactive shell, the Cursor editor,
+model selection and marketplace publication remain separate.
 
 ### Career installation and update on 29 December 2026
 

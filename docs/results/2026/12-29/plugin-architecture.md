@@ -79,6 +79,9 @@ posts remain unverified leads.
   passed at `c021af5`. SQLite reported zero remaining fixture bytes and
   no fixture directory after success, a SQL exception, cancellation
   and interruption. The unrelated database remained readable.
+- The [client jobs](https://github.com/alvarovillalbaa/plugins/actions/runs/52587811867)
+  at `5fcd1c8` passed. See the [loading results](../../../../references/docs/portable-plugins.md#disposable-runner-checks-on-29-december-2026)
+  for the exact clients, versions and limits.
 - Compare overlapping AFS changes with the current source. Preserve existing
   local work and re-run the checks on the final revision.
 - Review the workflow filters and their coverage test separately. The
