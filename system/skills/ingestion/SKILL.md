@@ -8,14 +8,14 @@ description: >-
 
 # Raw Ingestion
 
-Last updated: 2026-11-18
+Last updated: 2026-12-29
 
-This child skill owns Drive source ingestion, transcript or artifact parsing, canonical page promotion, unreadable-source preservation, and AGENTS.md-guided cleanup. It carries the detailed assets for this lane after the corrected fragmentation split.
+This child skill owns local and external source ingestion, transcript or artifact parsing, canonical page promotion, unreadable-source preservation, and AGENTS.md-guided cleanup. It carries the detailed assets for this lane after the corrected fragmentation split.
 
 ## Use When
 
 - The request is primarily about source ingestion, transcript or artifact parsing, canonical page promotion, unreadable-source preservation, and AGENTS.md-guided cleanup.
-- The request asks to process Drive RAW entries, source URLs, local files, transcripts, PDFs, screenshots, structured exports, or repo-local Memory into the appropriate maintained owner pages.
+- The request asks to process temporary `raw/` entries, Slack #raw, Drive RAW entries, source URLs, local files, transcripts, PDFs, screenshots, structured exports, or repo-local Memory into the appropriate maintained owner pages.
 - The parent router [`../brain/SKILL.md`](../brain/SKILL.md) selects this child.
 - The work needs this lane's references, scripts, examples, or templates.
 

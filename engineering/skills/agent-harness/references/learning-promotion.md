@@ -1,6 +1,6 @@
 # Identity And Documentation Promotion
 
-Last updated: 2026-11-18
+Last updated: 2026-12-29
 
 Use learning artifacts to improve the right source of truth. Do not promote everything everywhere.
 
@@ -22,7 +22,8 @@ If the knowledge is useful only as session memory, stop at `learning/`.
 | `USER.md` | User context, roles, and interaction patterns | When a durable fact about the user changes how agents work |
 | `LOOPS.md` | Repo-wide operational processes — how planning and spec-writing are done, and other feedback cycles | Durable process guidance, not one feature's transient plan |
 | `TASTE.md` | Quality standards, decision heuristics, constraints, trade-off rules, and the design language | Rare, heuristic or standard clearly needed |
-| `VISION.md` | Strategic direction for the workspace | When durable direction changes |
+| `COMPANY.md`, `PRODUCT.md` or `ICP.md` | Vision for the relevant owner | When durable direction changes |
+| `ROADMAP.md` | Priorities, sequencing and links to Notion goals | When focus changes |
 | `GAPS.md` | Unresolved gaps in human or agent understanding | When a gap is worth tracking until closed |
 | `README.md` | Human-facing overview or usage facts | When a teammate would need it |
 | `ARCHITECTURE.md` | Structural decisions, ownership, boundaries | When architecture changed or was clarified |

@@ -39,15 +39,28 @@ REPO_ROOT=$(find_repo_root)
 # AFS installs the shell at the root for empty or sparse folders, and inside docs/
 # for application repositories. A populated docs/ is the application-profile signal.
 detect_shell() {
-    if [[ -d "$REPO_ROOT/docs" ]] && find "$REPO_ROOT/docs" -mindepth 1 -maxdepth 1 -type d \
-        -not -name '.*' | read -r _; then
-        echo "$REPO_ROOT/docs docs"
+    if [[ -L "$REPO_ROOT/.afs-profile.json" || -L "$REPO_ROOT/docs" ]]; then
+        echo "Linked AFS profile or docs directory requires owner review" >&2
+        return 1
+    elif [[ -f "$REPO_ROOT/.afs-profile.json" ]]; then
+        python3 -c 'import json, sys
+with open(sys.argv[1]) as source:
+    marker = json.load(source)
+if marker.get("version") != 1 or marker.get("profile") not in {"root", "docs"}:
+    sys.exit("Invalid AFS profile marker")
+print(marker["profile"])' "$REPO_ROOT/.afs-profile.json"
+    elif [[ "${REPO_ROOT##*/}" == agents-fs || -f "$REPO_ROOT/knowledge/INDEX.md" ]]; then
+        echo root
+    elif [[ -d "$REPO_ROOT/docs" ]] && [[ -n "$(find "$REPO_ROOT/docs" -mindepth 1 -maxdepth 1 -type d -not -name '.*' -print -quit)" ]]; then
+        echo docs
     else
-        echo "$REPO_ROOT root"
+        echo root
     fi
 }
 
-read -r SHELL_ROOT INSTALL_PROFILE <<<"$(detect_shell)"
+INSTALL_PROFILE=$(detect_shell)
+SHELL_ROOT="$REPO_ROOT"
+if [[ "$INSTALL_PROFILE" == docs ]]; then SHELL_ROOT="$REPO_ROOT/docs"; fi
 
 print_separator() {
     echo "────────────────────────────────────────────────"
@@ -112,8 +125,9 @@ print_legacy_conflicts() {
     for legacy in \
         "$REPO_ROOT/docs/memories" \
         "$REPO_ROOT/docs/guides" \
-        "$REPO_ROOT/docs/cookbook" \
-        "$REPO_ROOT/context"
+        "$SHELL_ROOT"/{cookbook,context,sources,templates,goals,problems,models/goals,models/problems,models/decisions} \
+        "$REPO_ROOT"/{BRAIN,FRICTION,PREDICTION,REGRESSIONS,VISION,FOCUS,RUNBOOK,DECISIONS}.md \
+        "$PWD"/{RUNBOOK,DECISIONS}.md
     do
         if [[ -e "$legacy" ]]; then
             if [[ $found -eq 0 ]]; then
@@ -158,6 +172,11 @@ case "$cmd" in
             echo "Usage: ./find-docs.sh dated <surface>" >&2
             exit 2
         fi
+        case "$surface" in
+            research|decisions|facts|specs|knowledge|runbooks|cookbooks)
+                echo "$surface is living documentation. $AFS_HINT" >&2
+                exit 2 ;;
+        esac
         if base=$(find_surface "$surface"); then
             if latest=$(latest_dated_file "$base"); then
                 echo "Latest: $latest"

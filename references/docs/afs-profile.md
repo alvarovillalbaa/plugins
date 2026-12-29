@@ -1,6 +1,6 @@
 # AFS Profile
 
-Last updated: 2026-10-10
+Last updated: 2026-12-29
 
 AFS (the Agentic File System) is defined **externally** and is deliberately not restated here or in
 any skill in this repo. Duplicating it caused drift; this file exists so there is exactly one place
@@ -48,8 +48,8 @@ writing; do not migrate a repo between profiles without an explicit request.
 
 ### In-folder documentation contract
 
-This contract is **not part of AFS** — it is owned here. Outside the AFS shell, every meaningful
-code folder can carry its own documentation.
+Follow the [AFS folder documentation contract](https://github.com/alvarovillalbaa/afs/blob/main/skills/use-afs/references/afs-standard.md#folder-documentation)
+when deciding which files a code folder needs.
 
 **Core** — consider first:
 
@@ -74,8 +74,20 @@ Use the smallest set that makes the folder legible.
 Folder workflows belong in living `runbooks/` and decisions in `decisions/`,
 linked from the closest owner README. Use one `REFERENCES.md` catalog for links;
 existing authored technical guides and machine-readable registries retain
-their owner paths. Preserve raw sources in private Drive and catalog them in
-`SOURCES.md`. Templates stay beside the skill or content they serve.
+their owner paths. Use the selected shell's `raw/` for temporary intake only.
+Keep restricted sources in Slack #raw, Drive or their existing system and record
+provenance and processing status in `SOURCES.md`. Templates stay beside the skill or
+content they serve.
+
+Cite claims where they appear. Use relative links within the repo, pinned commit
+URLs for versioned evidence, and stable internal or external links within the
+reader's access boundary. Verify inbound links, outbound links and fragments after
+moves. Track unresolved evidence in `GAPS.md`. Link each source to its destination.
+
+Keep goals in Notion (Clous Goals, Clous KPIs/metrics or Personal Goals) linked
+from `ROADMAP.md`. Route actionable problems to Notion or Linear tasks and
+analytical findings to dated repository audits. Record friction in brief logs
+and regression prevention with the fix.
 
 ### Living-doc freshness
 

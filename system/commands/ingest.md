@@ -1,11 +1,11 @@
 ---
 name: ingest
-description: Preserve one source in private Drive, catalog its provenance, and optionally compile readable evidence into maintained owner pages.
+description: Catalog one local or external source, verify any authorized Drive transfer and optionally compile readable evidence into maintained pages.
 argument-hint: "[URL, tweet ID, file path, or paste raw text]"
 allowed-tools: [Read, Write, Bash, WebFetch, AskUserQuestion, Skill]
 ---
 
-Last updated: 2026-11-18
+Last updated: 2026-12-29
 
 The `allowed-tools` field retains its existing built-in pre-approvals. In current
 Claude Code, unlisted connector tools still use the client's normal permission
@@ -24,9 +24,11 @@ Also read:
 
    Select the requested workspace; read root and applicable scoped `AGENTS.md`,
    indexes, and owner pages. Nested instructions do not create competing roots.
-   Resolve the source's ownership and verify the connected private Drive account
-   and destination. If that access is missing, report the exact blocker and keep
-   the source untouched.
+   Resolve ownership and the intended destination. Use the workspace's `raw/`
+   for temporary material that may be shared there. Keep external originals in
+   place and record a stable source link. For Drive preservation, verify the
+   account and destination first. Missing access blocks that transfer. Never
+   substitute a repository copy for a denied remote operation.
 
 2. **Classify the source**
 
@@ -36,7 +38,7 @@ Also read:
    - LinkedIn URL → use `defuddle` or `agent-browser`
    - Any other web URL → use `defuddle parse <URL> --md`
    - Local file path (`.pdf`, `.md`, `.txt`, `.srt`, `.vtt`, `.json`, `.csv`, image, archive, office file) → use the matching source rule
-   - Pasted raw text → capture in temporary staging, then preserve in Drive
+   - Pasted raw text → capture in temporary staging, then follow the approved retention route
 
 3. **Fetch or extract the content**
 
@@ -51,13 +53,14 @@ Also read:
 
    If the source yields only metadata, a preview, a login wall, deleted media, unsupported binary data, or unreadable text, save or update the raw entry with `status: blocked` and `blocked_reason`. Do not promote it to canonical knowledge.
 
-4. **Preserve in private Drive and catalog**
+4. **Preserve and catalog**
 
-   Preserve the original and extracted content with the authorized Drive
+   For a Drive transfer, preserve the original and extracted content with the authorized Drive
    connector. Verify the uploaded bytes by remote download and SHA256 before
    removing an explicitly migrated original. Record stable artifact URL, member
-   path, size, checksum, and reading status in `SOURCES.md`. Never create a
-   repository raw folder or commit a temporary path or signed URL. Extraction
+   path, size, checksum, and reading status in `SOURCES.md`. For local intake or
+   Slack #raw, record the relative path or accessible permalink and status.
+   Never commit a temporary path, restricted content or signed URL. Extraction
    metadata uses:
    ```
    source: <type>
@@ -76,13 +79,13 @@ Also read:
      appropriate maintained surfaces. Copied source summaries stay source material.
    - Refresh `INDEX.md` and the current dated log or local equivalent.
    - Mark the source catalog entry `status: processed` after successful writes;
-     retain the preserved Drive artifact.
+     retain the original in its approved location.
 
 6. **Report**
 
    Tell the user:
    - What was fetched and from where.
-   - The stable Drive artifact and source catalog location.
+   - The source location, preservation status and catalog entry.
    - If compiled: which canonical pages were created or updated and what contradictions or open threads were found.
    - If blocked: which source could not be extracted and the exact reason.
    - If queued: confirm the file is ready for the next `compile-raw` pass.

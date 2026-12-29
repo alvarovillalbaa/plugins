@@ -1,6 +1,6 @@
 # Agent guidance
 
-Last updated: 2026-10-10
+Last updated: 2026-12-29
 
 This repository is the canonical source for the Agent Company plugin catalog.
 Before changing a component, identify its source owner in `catalog.json`, its
@@ -67,12 +67,13 @@ take precedence over an older installed revision. Local ownership rules are in
 [`promotion matrix`](references/docs/promotion-matrix.md) before making a
 learning, fact, fix, rule, source, or generated artifact durable.
 
-Preserve raw intake in the ownership-appropriate private Drive account and
-record its provenance in `SOURCES.md`. `REFERENCES.md` is the reference catalog;
+Use `docs/raw/` for temporary intake suitable for this repository. Leave private
+originals in Slack #raw, the correct private Drive or their authorized system.
+Record provenance in `SOURCES.md` and catalog links in `REFERENCES.md`.
 `GAPS.md` records unresolved evidence. Knowledge contains unique generalized
 synthesis. Repo operations belong to their technical guides. Research uses
 living unit folders with ordered questions, hypotheses, reasoning, method,
 evidence, status, and next action. Goals remain canonical in Notion, linked from
-`ROADMAP.md` where relevant. Keep logs to at most two lines per change; link
+`ROADMAP.md` where relevant. Route actionable problems to Notion or Linear and analytical findings to dated audits. Keep logs to at most two lines per change; link
 longer evidence from dated results or audits. Templates stay with their skill or
 content owner; never introduce a global template intake directory.

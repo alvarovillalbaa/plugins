@@ -1,6 +1,6 @@
 # Wiki Compiler Playbook
 
-Last updated: 2026-10-10
+Last updated: 2026-12-29
 
 Use this reference when the user wants the second brain to behave like an actively maintained wiki compiler rather than a passive note store.
 
@@ -19,7 +19,7 @@ The job is not to ask, "Where should this fact go?" The job is to ask:
 - which existing pages should become richer
 - which new pages are justified by repeated evidence
 
-Readable sources may change maintained owner pages. Unique generalized synthesis belongs in knowledge; people and project context, facts, decisions, operations, source summaries, and research keep their appropriate owners. Preserve copied material in Drive, with `SOURCES.md` provenance. "Absorbed" does not mean appended to the nearest page. It means interpreted, connected, and woven into the maintained wiki.
+Readable sources may change maintained owner pages. Unique generalized synthesis belongs in knowledge; people and project context, facts, decisions, operations, source summaries, and research keep their appropriate owners. Preserve originals in place and record provenance in `SOURCES.md`. "Absorbed" does not mean appended to the nearest page. It means interpreted, connected, and woven into the maintained wiki.
 
 ## When to load this reference
 
@@ -42,7 +42,7 @@ Goal: convert or preserve source material so it can be compiled predictably.
 
 Rules:
 
-- preserve original bytes in the ownership-appropriate private Drive account; verify remote size and SHA256 before removing explicitly migrated local originals
+- for authorized transfers, preserve original bytes in the ownership-appropriate private Drive account and verify remote size and SHA256 before removing explicitly migrated local originals
 - normalize dates, names, and source labels early
 - split compound exports into logical entries when that improves retrieval
 - keep the ingest step mechanical where possible

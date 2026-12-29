@@ -1,11 +1,11 @@
 ---
 name: brain
-description: Route and maintain AGENTS.md-guided second-brain workflows — Drive source ingestion, folder adaptation, memory-to-knowledge compilation, and canonical knowledge updates.
+description: Route AGENTS.md-guided workflows for local and external intake, folder adaptation, memory compilation and maintained knowledge.
 ---
 
 # Brain Router
 
-Last updated: 2026-10-10
+Last updated: 2026-12-29
 
 ## Children
 

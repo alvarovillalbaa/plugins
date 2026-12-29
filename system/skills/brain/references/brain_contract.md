@@ -1,6 +1,6 @@
 # Brain Contract
 
-Last updated: 2026-10-10
+Last updated: 2026-12-29
 
 Use this reference before any second-brain run that may write, reorganize, or compile knowledge. It defines the storage contract that the `brain` and `ingestion` skills must preserve.
 
@@ -60,8 +60,7 @@ Examples:
 - A repo has continuous research: use living unit folders with ordered questions,
   hypotheses, reasoning, method, evidence, status, and next action. Existing
   notes become evidence without inventing a completed experiment.
-- A repo has a source-material catalog: maintain `SOURCES.md` with Drive
-  provenance rather than scattering duplicate source pages.
+- A repo has a source-material catalog: maintain `SOURCES.md` with origin, status and destination links.
 
 ### native
 
@@ -95,10 +94,15 @@ Do not read global agent memory outside the repo unless the user explicitly asks
 
 ## Raw Status Contract
 
-Preserve raw entries in the ownership-appropriate private Drive account. Select
-and verify the connected account and destination before upload. Use temporary
-staging for extraction; do not create a durable repository `raw/` folder. Keep
-original bytes, record size and SHA256, and verify the remote download before
+Use the selected AFS shell's `raw/` for temporary intake when the workspace
+permits the material. Leave externally managed sources in their approved
+system, including Slack #raw or Drive. Link the original and the resulting
+owner page in `SOURCES.md`. Cite evidence inline and index reusable links in
+`REFERENCES.md`. Record missing understanding in `GAPS.md`.
+
+For Drive preservation, select and verify the connected account and destination
+before upload. Use temporary staging for extraction. Keep original bytes,
+record size and SHA256, and verify the remote download before
 removing an explicitly migrated local original. `SOURCES.md` records the stable
 artifact URL, archive member path when applicable, checksum, and reading status.
 Do not commit local absolute paths, signed download URLs, or authentication data.
