@@ -132,9 +132,9 @@ Before creating or expanding docs:
 
 1. Check whether the topic already exists in both a historical path and a living path.
 2. Decide which file should own the current truth.
-3. Check code, scripts, indexes and other repositories for consumers. Move misplaced files only after identifying their owner and checking for collisions.
+3. Check scripts, package file lists, study manifests, indexes and other repositories for consumers. Search by path and digest before moving files. Keep frozen inputs at their registered paths and record unresolved conflicts in `GAPS.md`.
 4. Rebase relative paths, verify incoming links and anchors, and update the reference catalog and source destinations. Preserve unread material and immutable records.
-5. Cite non-obvious claims inline. Use stable internal and external references and pin version-specific evidence to the relevant commit.
+5. Cite non-obvious claims inline. Check commit-specific links at the cited revision. Check replay and packaged documentation against the proposed revision.
 6. Keep timestamped evidence distinct from living guidance. Organize ongoing research by subject with ordered questions, hypotheses, reasoning, method, evidence and status.
 
 Examples:
