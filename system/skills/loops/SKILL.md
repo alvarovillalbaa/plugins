@@ -9,6 +9,10 @@ Use this skill for a recurring improvement program with a metric, baseline,
 feedback and stop rule. A single correction goes to its domain owner. A serial
 investigation of one task goes to `agentic-loops`.
 
+For a recurring work queue, apply the [automation node rules](references/automation-node-operation.md)
+to the selected profile and preserve its service entitlement. Keep paused
+bindings paused. Use the experiment steps below for improvement work.
+
 1. Identify the approved trigger, owner, measurement interval, allowed effects,
    resource limits and decision rule. Keep scheduling with the host. A proposed
    cadence never activates a job.

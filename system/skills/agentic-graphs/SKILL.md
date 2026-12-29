@@ -13,6 +13,13 @@ definition determines which branches to take.
 Use the domain skill directly for a single step and a bounded loop for serial
 refinement. Multiple references alone do not justify a Work Graph.
 
+For a reusable route, read the [operating graph contract](references/operating-graph-contract.md)
+and [schema 2.0 example](templates/operating-work-graph.json). Validate a JSON
+representation with `python3 scripts/validate_graph.py <graph.json>`. Check
+source parity and cross-graph targets separately. A bounded reopen starts a
+new iteration within the same budget. Keep the selected episode acyclic as
+described below for schema 1.0. Validation never starts work.
+
 ## Select the work
 
 1. Read the current definition, intent owner and source version from the
