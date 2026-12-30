@@ -1,0 +1,18 @@
+{
+  "contract_version": "work-evidence/1",
+  "work_id": null,
+  "finding_id": null,
+  "source_versions": [],
+  "artifact_version": null,
+  "owner": null,
+  "next_owner": null,
+  "scope": null,
+  "acceptance_criteria": [],
+  "approval_gates": [],
+  "verification": [],
+  "artifacts": [],
+  "unresolved": [],
+  "handoff_acceptance": null,
+  "writeback": {"destination": null, "authorization": null, "readback": null, "outcome": "not_attempted"},
+  "privacy": {"subject": null, "organization": null, "purpose": null, "recipients": [], "freshness": null, "promotion_destination": null}
+}

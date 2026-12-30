@@ -1,0 +1,9 @@
+{
+  "contract_version": "claim-ledger/1",
+  "artifact_version": null,
+  "assessor_session": null,
+  "claims": [{"claim_id": null, "claim": null, "source": null, "source_version": null, "status": "uncertain", "counterevidence": [], "reason": null, "invalidated_by": null}],
+  "disposition": "requires_assessment",
+  "unresolved": [],
+  "next_owner": null
+}

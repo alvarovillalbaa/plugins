@@ -11,7 +11,10 @@ investigation of one task goes to `agentic-loops`.
 
 For a recurring work queue, apply the [automation node rules](references/automation-node-operation.md)
 to the selected profile and preserve its service entitlement. Keep paused
-bindings paused. Use the experiment steps below for improvement work.
+bindings paused. For handoffs, independent assessments and operating records,
+follow the [work evidence contract](references/docs/work-evidence.md).
+Verify the recipient's acceptance separately from the producer's report.
+Use the experiment steps below for improvement work.
 
 1. Identify the approved trigger, owner, measurement interval, allowed effects,
    resource limits and decision rule. Keep scheduling with the host. A proposed
