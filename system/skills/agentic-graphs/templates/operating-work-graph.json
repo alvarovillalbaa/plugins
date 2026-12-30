@@ -1,0 +1,46 @@
+{
+  "schema_version": "2.0",
+  "kind": "operating_graph",
+  "id": "reviewed-work",
+  "version": "draft-1",
+  "definition_status": "draft",
+  "canonical_source": "Replace with the native reviewed intent record.",
+  "goal": "Deliver useful work and return outcome evidence to the next decision.",
+  "integration_owner": "work-owner",
+  "acceptance": ["The authorized result meets its current acceptance criteria."],
+  "entry_nodes": ["explore", "assess"],
+  "budget": {"max_iterations": 3, "max_node_runs": 12, "on_exhaustion": "block_and_escalate"},
+  "nodes": [
+    {
+      "id": "explore", "role": "explore", "owner": "evidence-owner", "capability": "research",
+      "inputs": ["A current question or changed source"], "outputs": ["Versioned primary evidence"],
+      "acceptance": ["Evidence and counterevidence have provenance."], "writes": ["evidence/discovery"],
+      "automation_ids": [], "manual_fallback": "Gather and record the evidence manually.", "join": null
+    },
+    {
+      "id": "assess", "role": "assess", "owner": "decision-owner", "capability": "quality-assurance",
+      "inputs": ["Primary evidence and current criteria"], "outputs": ["Ready, rejected or needs-evidence disposition"],
+      "acceptance": ["The decision challenges the finding and records its basis."], "writes": ["evidence/decisions"],
+      "automation_ids": [], "manual_fallback": "Assess independently and record required human gates.", "join": null
+    },
+    {
+      "id": "work", "role": "work", "owner": "artifact-owner", "capability": "bounded-execution",
+      "inputs": ["An authorized ready input"], "outputs": ["Owned artifact and verification evidence"],
+      "acceptance": ["The scoped artifact meets current criteria."], "writes": ["artifacts/result"],
+      "automation_ids": [], "manual_fallback": "Execute the same reviewed method with owner permissions.", "join": null
+    },
+    {
+      "id": "review", "role": "verify", "owner": "independent-reviewer", "capability": "quality-assurance",
+      "inputs": ["Artifact, source versions and acceptance criteria"], "outputs": ["Verified result or evidenced reopening"],
+      "acceptance": ["The author does not certify its own result."], "writes": ["evidence/review"],
+      "automation_ids": [], "manual_fallback": "Review independently and return proof or a blocker.", "join": null
+    }
+  ],
+  "edges": [
+    {"id": "evidence-ready", "from": "explore", "to": "assess", "kind": "forward", "event": "Current evidence is ready", "evidence": ["Source IDs and versions"], "gates": [], "iteration_limit": 0},
+    {"id": "approved-work", "from": "assess", "to": "work", "kind": "forward", "event": "The selected work is ready and authorized", "evidence": ["Disposition and current criteria"], "gates": ["Applicable owner and human approvals"], "iteration_limit": 0},
+    {"id": "artifact-review", "from": "work", "to": "review", "kind": "forward", "event": "The owned artifact is reviewable", "evidence": ["Artifact version and performed checks"], "gates": [], "iteration_limit": 0},
+    {"id": "need-evidence", "from": "assess", "to": "explore", "kind": "reopen", "event": "Missing or conflicting evidence changes the assessment", "evidence": ["Unresolved question and invalidated result"], "gates": [], "iteration_limit": 3},
+    {"id": "revise-work", "from": "review", "to": "work", "kind": "reopen", "event": "Current verification failed", "evidence": ["Failed criterion and new iteration identity"], "gates": ["Original scope and authority remain valid"], "iteration_limit": 3}
+  ]
+}

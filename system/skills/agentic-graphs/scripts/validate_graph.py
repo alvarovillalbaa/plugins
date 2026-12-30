@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate an Agentic Graphs v1 manifest with strict lifecycle checks."""
+"""Validate cyclic operating definitions and bounded dependency episodes."""
 
 from __future__ import annotations
 
@@ -171,10 +171,168 @@ def _handoff(value: Any, artifacts: list[str], path: str, errors: list[str]) -> 
     return bool(verification and changed)
 
 
+def _validate_operating_graph(data: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+    _reject_non_finite(data, "$", errors)
+    _unknown(data, {
+        "schema_version", "kind", "id", "version", "definition_status", "canonical_source",
+        "goal", "integration_owner", "acceptance", "entry_nodes", "budget", "nodes", "edges",
+    }, "$", errors)
+    if data.get("kind") != "operating_graph":
+        errors.append("$.kind: must equal `operating_graph`")
+    for field in ("id", "version", "canonical_source", "goal", "integration_owner"):
+        _text(data.get(field), f"$.{field}", errors)
+    if data.get("definition_status") not in ("draft", "reviewed"):
+        errors.append("$.definition_status: must be draft or reviewed")
+    _strings(data.get("acceptance"), "$.acceptance", errors, non_empty=True)
+    entries = _strings(data.get("entry_nodes"), "$.entry_nodes", errors, non_empty=True)
+
+    budget = data.get("budget")
+    max_iterations = 0
+    if not isinstance(budget, dict):
+        errors.append("$.budget: must be an object")
+    else:
+        _unknown(budget, {"max_iterations", "max_node_runs", "on_exhaustion"}, "$.budget", errors)
+        for field in ("max_iterations", "max_node_runs"):
+            value = budget.get(field)
+            if not isinstance(value, int) or isinstance(value, bool) or value < 1:
+                errors.append(f"$.budget.{field}: must be a positive integer")
+            elif field == "max_iterations":
+                max_iterations = value
+        if budget.get("on_exhaustion") != "block_and_escalate":
+            errors.append("$.budget.on_exhaustion: must equal `block_and_escalate`")
+
+    raw_nodes = data.get("nodes")
+    nodes: dict[str, dict[str, Any]] = {}
+    if not isinstance(raw_nodes, list) or not raw_nodes:
+        errors.append("$.nodes: must be a non-empty array")
+        raw_nodes = []
+    for index, item in enumerate(raw_nodes):
+        path = f"$.nodes[{index}]"
+        if not isinstance(item, dict):
+            errors.append(f"{path}: must be an object")
+            continue
+        _unknown(item, {
+            "id", "role", "owner", "capability", "inputs", "outputs", "acceptance", "writes",
+            "automation_ids", "manual_fallback", "join",
+        }, path, errors)
+        node_id = item.get("id")
+        id_valid = _text(node_id, f"{path}.id", errors)
+        if id_valid and node_id != node_id.strip():
+            errors.append(f"{path}.id: must not have surrounding whitespace")
+        for field in ("role", "owner", "capability", "manual_fallback"):
+            _text(item.get(field), f"{path}.{field}", errors)
+        for field in ("inputs", "outputs", "acceptance"):
+            _strings(item.get(field), f"{path}.{field}", errors, non_empty=True)
+        _strings(item.get("automation_ids"), f"{path}.automation_ids", errors)
+        _scopes(item.get("writes"), f"{path}.writes", errors)
+        join = item.get("join")
+        if join is not None:
+            if not isinstance(join, dict):
+                errors.append(f"{path}.join: must be null or an object")
+            else:
+                _unknown(join, {"mode", "version_rule", "quorum"}, f"{path}.join", errors)
+                if join.get("mode") not in ("all_selected", "any_selected", "quorum"):
+                    errors.append(f"{path}.join.mode: must be all_selected, any_selected or quorum")
+                if join.get("version_rule") != "current":
+                    errors.append(f"{path}.join.version_rule: must equal `current`")
+                quorum = join.get("quorum")
+                if join.get("mode") == "quorum":
+                    if not isinstance(quorum, int) or isinstance(quorum, bool) or quorum < 1:
+                        errors.append(f"{path}.join.quorum: must be a positive integer")
+                elif quorum is not None:
+                    errors.append(f"{path}.join.quorum: only quorum joins may declare a count")
+        if id_valid:
+            if node_id in nodes:
+                errors.append(f"{path}.id: duplicate node id `{node_id}`")
+            else:
+                nodes[node_id] = {"dependencies": [], "routes": [], "join": join}
+
+    for entry in entries:
+        if entry not in nodes:
+            errors.append(f"$.entry_nodes: unknown node `{entry}`")
+    raw_edges = data.get("edges")
+    edge_ids: set[str] = set()
+    if not isinstance(raw_edges, list) or not raw_edges:
+        errors.append("$.edges: must be a non-empty array")
+        raw_edges = []
+    for index, item in enumerate(raw_edges):
+        path = f"$.edges[{index}]"
+        if not isinstance(item, dict):
+            errors.append(f"{path}: must be an object")
+            continue
+        _unknown(item, {"id", "from", "to", "kind", "event", "evidence", "gates", "iteration_limit"}, path, errors)
+        edge_id = item.get("id")
+        if _text(edge_id, f"{path}.id", errors):
+            if edge_id in edge_ids:
+                errors.append(f"{path}.id: duplicate edge id `{edge_id}`")
+            edge_ids.add(edge_id)
+        _text(item.get("event"), f"{path}.event", errors)
+        _strings(item.get("evidence"), f"{path}.evidence", errors, non_empty=True)
+        _strings(item.get("gates"), f"{path}.gates", errors)
+        source = item.get("from")
+        source_valid = _text(source, f"{path}.from", errors)
+        if source_valid and source not in nodes:
+            errors.append(f"{path}.from: unknown node `{source}`")
+        kind = item.get("kind")
+        if kind not in ("forward", "reopen", "handoff"):
+            errors.append(f"{path}.kind: must be forward, reopen or handoff")
+        limit = item.get("iteration_limit")
+        if not isinstance(limit, int) or isinstance(limit, bool):
+            errors.append(f"{path}.iteration_limit: must be an integer")
+        elif kind == "reopen":
+            if limit < 1 or limit > max_iterations:
+                errors.append(f"{path}.iteration_limit: reopening requires a positive limit within max_iterations")
+        elif limit != 0:
+            errors.append(f"{path}.iteration_limit: non-reopening edges must use zero")
+        target = item.get("to")
+        if kind == "handoff":
+            if not isinstance(target, dict):
+                errors.append(f"{path}.to: handoff requires a graph/node/version object")
+            else:
+                _unknown(target, {"graph_id", "node_id", "version"}, f"{path}.to", errors)
+                for field in ("graph_id", "node_id", "version"):
+                    _text(target.get(field), f"{path}.to.{field}", errors)
+                if target.get("graph_id") == data.get("id"):
+                    errors.append(f"{path}.to: use a local edge for the same graph")
+        elif _text(target, f"{path}.to", errors):
+            if target not in nodes:
+                errors.append(f"{path}.to: unknown node `{target}`")
+            elif source_valid and source in nodes and kind in ("forward", "reopen"):
+                nodes[source]["routes"].append(target)
+                if kind == "forward":
+                    nodes[target]["dependencies"].append(source)
+
+    cycle = _cycle(nodes)
+    if cycle:
+        errors.append(f"$.edges: forward dependency cycle detected; declare an evidence-backed reopening: {' -> '.join(cycle)}")
+    for node_id, node in nodes.items():
+        join = node["join"]
+        route_count = len(node["dependencies"])
+        if route_count > 1 and not isinstance(join, dict):
+            errors.append(f"$.nodes[{node_id}].join: multiple forward routes require an explicit join")
+        if isinstance(join, dict) and join.get("mode") == "quorum":
+            quorum = join.get("quorum")
+            if isinstance(quorum, int) and not isinstance(quorum, bool) and quorum > route_count:
+                errors.append(f"$.nodes[{node_id}].join.quorum: exceeds available forward routes")
+    reachable: set[str] = set()
+    pending = [entry for entry in entries if entry in nodes]
+    while pending:
+        node_id = pending.pop()
+        if node_id not in reachable:
+            reachable.add(node_id)
+            pending.extend(nodes[node_id]["routes"])
+    for node_id in sorted(set(nodes) - reachable):
+        errors.append(f"$.nodes[{node_id}]: unreachable from declared entry nodes")
+    return errors
+
+
 def validate(data: Any) -> list[str]:
     errors: list[str] = []
     if not isinstance(data, dict):
         return ["$: must be an object"]
+    if data.get("schema_version") == "2.0":
+        return _validate_operating_graph(data)
     _reject_non_finite(data, "$", errors)
     _unknown(
         data,
@@ -193,7 +351,7 @@ def validate(data: Any) -> list[str]:
         errors,
     )
     if data.get("schema_version") != "1.0":
-        errors.append("$.schema_version: must equal `1.0`")
+        errors.append("$.schema_version: must equal `1.0` or `2.0`")
     _text(data.get("goal"), "$.goal", errors)
     _text(data.get("integration_owner"), "$.integration_owner", errors)
     graph_status = data.get("status")
@@ -464,7 +622,7 @@ def validate(data: Any) -> list[str]:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Validate an Agentic Graphs v1 JSON manifest.")
+    parser = argparse.ArgumentParser(description="Validate a bounded episode (1.0) or operating graph (2.0).")
     parser.add_argument("graph", type=Path, help="Path to the work-graph JSON file")
     return parser
 
