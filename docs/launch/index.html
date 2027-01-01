@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Company · Skill planner</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1220px;padding:32px 38px;background:#f4f3ee;color:#192923;font:16px/1.5 system-ui,sans-serif}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid #c5ccc6;padding-bottom:19px;font-size:19px}
+small,.meta{font:600 12px/1.5 monospace;letter-spacing:1px;text-transform:uppercase}
+.logo{background:#193329;color:#cdff83;padding:6px 9px;border-radius:6px;margin-right:8px}
+h1{font-size:clamp(34px,4.2vw,55px);line-height:1.12;letter-spacing:-.05em;margin:28px 0 8px}
+p{margin:0;color:#51605b}
+nav{display:flex;gap:9px;flex-wrap:wrap;margin:23px 0 16px}
+button,input,label{cursor:pointer}
+button{color:inherit;background:transparent;font:600 15px system-ui;border:1px solid #c9cfc9;border-radius:8px;padding:12px 16px}
+button[aria-pressed=true]{background:#233e34;color:white;border-color:#233e34}
+button:hover{border-color:#237d50}
+main{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+section{min-width:0;background:white;border-radius:18px;padding:26px;border:1px solid #e0e1da}
+h2{font-size:25px;letter-spacing:-.04em;margin:7px 0 20px}
+label{display:flex;gap:12px;border-top:1px solid #dfe4de;padding:19px 0}
+input{width:21px;height:21px;accent-color:#216b46;flex-shrink:0;margin:3px 0}
+label b{font:600 18px monospace;overflow-wrap:anywhere}
+label span span{display:block;color:#4d5b55;margin-top:3px}
+#panel{background:#16352b;color:#f1f6f0;display:flex;flex-direction:column}
+#panel small,#panel .meta{color:#caff80}
+#list{margin:10px 0 24px;min-height:145px}
+article{border-left:2px solid #caff80;padding:2px 0 2px 15px;margin-bottom:16px;font:16px/1.6 monospace;overflow-wrap:anywhere}
+article div{color:#adc9ba;font-size:14px}
+#panel .row:last-child{margin-top:auto}
+#save{background:#caff80;border:none;color:#193329}
+#save:disabled{opacity:.5;cursor:default}
+footer{margin-top:19px;font-size:14px;color:#51605b}
+@media(max-width:850px){body{padding:22px 14px}main{grid-template-columns:1fr}section{padding:20px}button{padding:10px}header{font-size:15px}header small{font-size:10px}footer{flex-wrap:wrap}}
+</style>
+<header><strong><span class="logo">A/</span> Agent Company</strong><small>Offline planner</small></header>
+<h1>What will your agent do?</h1>
+<p>Choose a workflow. Mix individual skills across teams to create a project selection.</p>
+<nav aria-label="Workflows"></nav>
+<main>
+<section>
+<small id="team"></small>
+<h2 id="goal"></h2>
+<div id="skills"></div>
+</section>
+<section id="panel" aria-label="Your selection">
+<div class="row"><small>Project selection</small><span id="count" class="meta" aria-live="polite"></span></div>
+<div id="list"></div>
+<div class="row"><button id="clear">Clear all</button><button id="save">Save selectors ↓</button></div>
+</section>
+</main>
+<footer><span>Sample of 10 catalog skills · Exports plain text only</span><span>Review the full plan in the installer before applying.</span></footer>
+<script>
+const groups = [
+  ["AI release","engineering","Compare two model versions",[
+    ["ai-evals","Score paired answers against a reference set."],
+    ["ai-evals-observability","Find missing traces and compare latency."]]],
+  ["Discovery","product","Go from interviews to a brief",[
+    ["discovery","Group customer pain points by evidence."],
+    ["prds","Write testable requirements and boundaries."]]],
+  ["Browser QA","engineering","Test a keyboard-only journey",[
+    ["frontend-e2e","Replay a dialog flow and capture the browser trace."],
+    ["accessibility","Check focus, keyboard behavior and semantics."]]],
+  ["Site migration","marketing","Check a documentation move",[
+    ["seo","Review search visibility across the migrated site."],
+    ["technical-seo","Inspect sitemap, metadata and crawl directives."]]],
+  ["Review notes","productivity","Prepare a weekly brief",[
+    ["meetings","Identify decisions, owners and open questions."],
+    ["reporting","Organize evidence into a project update."]]]
+];
+const get = id => document.getElementById(id);
+const chosen = new Map(groups[0][3].map(([name])=>[name,groups[0][1]]));
+function render(){
+  get("count").textContent=chosen.size+(chosen.size===1?" skill":" skills");
+  get("save").disabled=!chosen.size;
+  get("list").replaceChildren();
+  if(!chosen.size) get("list").textContent="Select a skill to preview its project path.";
+  for(const [name,team] of chosen){
+    const row=document.createElement("article");
+    row.textContent="skill:"+team+"/"+name;
+    const dest=document.createElement("div");
+    dest.textContent=".agents/skills/"+name+"/";
+    row.append(dest);
+    get("list").append(row);
+  }
+}
+function select(index){
+  const [,team,goal,skills]=groups[index];
+  document.querySelectorAll("nav button").forEach((btn,i)=>btn.setAttribute("aria-pressed",i===index));
+  get("team").textContent=team;
+  get("goal").textContent=goal;
+  get("skills").replaceChildren();
+  for(const [name,detail] of skills){
+    const label=document.createElement("label");
+    const box=document.createElement("input");
+    box.type="checkbox";
+    box.id=name;
+    box.checked=chosen.has(name);
+    box.onchange=()=>{
+      if(box.checked) chosen.set(name,team);
+      else chosen.delete(name);
+      render();
+    };
+    const info=document.createElement("span");
+    const title=document.createElement("b");
+    const text=document.createElement("span");
+    title.textContent=name;
+    text.textContent=detail;
+    info.append(title,text);
+    label.append(box,info);
+    get("skills").append(label);
+  }
+}
+groups.forEach(([label],i)=>{
+  const button=document.createElement("button");
+  button.textContent=label;
+  button.onclick=()=>select(i);
+  document.querySelector("nav").append(button);
+});
+get("clear").onclick=()=>{
+  chosen.clear();
+  document.querySelectorAll("input").forEach(box=>box.checked=false);
+  render();
+};
+get("save").onclick=()=>{
+  const text=Array.from(chosen,([name,team])=>"skill:"+team+"/"+name).join("\n")+"\n";
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(new Blob([text],{type:"text/plain"}));
+  link.download="skill-selectors.txt";
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+select(0);
+render();
+</script>
+</html>
