@@ -1,5 +1,7 @@
 # Agent Company
 
+Last updated: 2027-01-01
+
 <!-- project-family:start -->
 > **Project family:** [Agent Infrastructure](https://github.com/alvarovillalbaa#agent-infrastructure) · **Area:** Agent workflows
 <!-- project-family:end -->
@@ -7,6 +9,24 @@
 This repository is a company package with department-level plugins and a
 runtime-neutral project installer for Claude, Codex, Cursor, OpenClaw, and other
 agents that read the shared `.agents` standard.
+
+**Give a project just the agent skills it needs.** Start with a workflow, select the components, and review their destinations before installing.
+
+[Plan a selection offline](docs/launch/index.html) · [Watch the 30-second walkthrough](docs/launch/demo.mp4) · [Five workflows](docs/launch/use-cases.md) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
+
+[![Agent Company planner showing the skills behind an AI release check, with selectors and project paths](docs/launch/preview.png)](docs/launch/demo.mp4)
+
+### Start with one project
+
+From the target project, **with Git installed and a fresh destination for the source clone**, run one command in a POSIX shell.
+
+```bash
+git clone --depth 1 https://github.com/alvarovillalbaa/plugins.git "$HOME/.local/share/clous-plugins" && "$HOME/.local/share/clous-plugins/scripts/plugins" install
+```
+
+Already have the clone? Run just the installer from [Install](#install). Confirm the project and review the plan before accepting. A typical selection takes `skill:engineering/ai-evals` to `.agents/skills/ai-evals/`.
+
+For a dry exercise, download [index.html](docs/launch/index.html) with **Download raw file** and open it locally. Try mixing an evaluation with a keyboard audit. The planner exports a text selection from ten catalog entries and makes no project changes. It runs without a login, network connection or API key. The installer remains authoritative for dependencies, naming and conflicts.
 
 ## Active Plugins
 
